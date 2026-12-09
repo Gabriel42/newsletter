@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletters</title>
+<style>
+:root{--bg:#faf8f4;--fg:#222;--mut:#6b6b6b;--card:#fff;--line:#e6e1d8;--acc:#8a4b2a}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--fg:#e8e6e1;--mut:#9a978f;--card:#1f1f24;--line:#2e2e35;--acc:#e0a27a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:1.8em;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 18px;font-size:.9em}
+#q{width:100%;font:inherit;font-size:.95em;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:inherit;font-size:.85em;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip span{color:var(--mut)} .chip.on{border-color:var(--acc);color:var(--acc)}
+h2{font-size:1em;color:var(--mut);font-weight:normal;margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+ul{list-style:none;margin:0;padding:0}
+.ed>a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:var(--fg)}
+.ed>a:hover{border-color:var(--acc)}
+.nl{display:block;font:700 .72em/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.ti{display:block;font-size:1.05em;margin-top:2px}
+.heads{margin-top:6px;font-size:.85em;color:var(--mut)} .heads li:before{content:"· "}
+.by{font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--mut)}
+.empty{color:var(--mut)}
+</style></head><body><main>
+<h1>Newsletters</h1>
+<p class="sub">2 editions from 2 newsletters. Newest first.</p>
+<input id="q" type="search" placeholder="Search titles and headlines…" aria-label="Search">
+<div class="chips"><button class="chip on" data-f="*">All</button><button class="chip" data-f="Sisyphe heureux">Sisyphe heureux <span>1</span></button><button class="chip" data-f="The Game Loop">The Game Loop <span>1</span></button></div>
+<section><h2>Wednesday 9 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — wednesday 9 december 2026 game developers use generative ai more than ever, and like it less than ever arkham horror: the card game is going digital, card for card godot 4.8 is one step from stable"><a href="the-game-loop/2026-12-09.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Wednesday 9 December 2026</span><ul class=heads><li>Game developers use generative AI more than ever, and like it less than ever</li><li>Arkham Horror: The Card Game is going digital, card for card</li><li>Godot 4.8 is one step from stable</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — issue 001 attention is a form of generosity is leisure becoming morally suspicious? can ai actually be conscious?"><a href="sisyphe-heureux/2026-12-09.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Issue 001</span><ul class=heads><li>Attention is a form of generosity</li><li>Is leisure becoming morally suspicious?</li><li>Can AI actually be conscious?</li></ul></a></li></ul></section>
+<p class="empty" id="none" hidden>Nothing matches.</p>
+</main>
+<script>
+var f='*',q=document.getElementById('q');
+function apply(){
+ var t=q.value.trim().toLowerCase(),shown=0;
+ document.querySelectorAll('li.ed').forEach(function(li){
+  var ok=(f==='*'||li.dataset.n===f)&&(!t||li.dataset.s.indexOf(t)>=0);li.hidden=!ok;if(ok)shown++});
+ document.querySelectorAll('section').forEach(function(s){
+  s.hidden=![].some.call(s.querySelectorAll('li.ed'),function(li){return !li.hidden})});
+ document.getElementById('none').hidden=shown>0||!document.querySelector('li.ed');
+}
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');f=b.dataset.f;apply()})});
+q.addEventListener('input',apply);
+</script>
+</body></html>

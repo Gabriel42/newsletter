@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Wednesday 9 December 2026</title>
+<style>
+  :root{--bg:#faf7f2;--fg:#1f1d1a;--muted:#6b645a;--accent:#b4532a;--card:#ffffff;--line:#e6dfd4;--box:#f3eee6}
+  @media (prefers-color-scheme: dark){:root{--bg:#171513;--fg:#ece6dc;--muted:#a59c8f;--accent:#e08a5c;--card:#201d1a;--line:#36312b;--box:#26221e}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif;-webkit-text-size-adjust:100%}
+  main{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+  header{border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:22px}
+  h1{font-size:1.75em;line-height:1.2;margin:0 0 4px}
+  .tag{font-style:italic;color:var(--muted);margin:0}
+  h2{font:700 .82em/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:38px 0 12px}
+  h3{font-size:1.18em;line-height:1.3;margin:0 0 6px}
+  article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;margin:0 0 18px}
+  .meta{font:.8em/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);margin:0 0 10px}
+  .why{border-left:3px solid var(--accent);padding-left:10px;margin:10px 0}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px;word-break:break-word}
+  details{background:var(--box);border-radius:8px;margin:8px 0;padding:8px 12px;font:.86em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  summary{cursor:pointer;font-weight:600}
+  details ul{padding-left:18px;margin:8px 0 4px}
+  details li{margin-bottom:6px}
+  .finds li{margin-bottom:10px}
+  .question{font-size:1.15em;font-style:italic;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  footer{margin-top:40px;font:.78em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+  .label{display:inline-block;font:600 .7em/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--box);color:var(--muted);padding:4px 7px;border-radius:5px;margin-right:4px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>The Game Loop — Wednesday 9 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #1 · about a 9-minute read (plus the Sources and Read more boxes)</p>
+</header>
+
+<!-- ===================== 1. HIGHLIGHTS ===================== -->
+<h2>1 · The highlights</h2>
+
+<article>
+  <h3>Game developers use generative AI more than ever, and like it less than ever</h3>
+  <p class="meta"><span class="label">AI &amp; games</span> GDC report released 12 Nov 2026 · press coverage through 4 Dec 2026</p>
+  <p>GDC has published its second <em>State of the Game Industry</em> report of 2026, based on more than 2,600 game professionals. About 40% now say they use generative AI in some way, up from 36% in the previous survey. Over the same period, opinion has soured: 55% now think the technology is bad for the industry. In 2024 the split was roughly 21% positive, 57% mixed and 18% negative. This time it's 8% positive, 35% mixed and 55% negative. About one respondent in ten opposes any use at all.</p>
+  <p>What people actually use it for matters more than the headline. Among users, the top uses are research and brainstorming (73%), data analysis and summaries (62%) and code generation or debugging (56%). Use for promotional images (11%) and final, shipped game assets (8%) is far rarer. So the documented pattern is AI as a back-office assistant, not as a maker of what players see. GDC's own summary also says creative, player-facing content is still largely off-limits for most respondents.</p>
+  <p><strong>A word of caution:</strong> this is a self-selected survey, and about 63% of respondents are US-based. Use was higher outside the US (44%) and among men (45%) than among women (33%). It shows the mood of the industry, not a census of it. The report also has grim figures on layoffs, separate from the AI questions.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the best available picture of how AI is <em>actually</em> used in production, compared with the hype. It also feeds into today's deep dive: the most popular use, brainstorming, is the one creativity research is most cautious about.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/business/layoffs-ai-and-next-gen-what-2-600-game-professionals-told-gdc-this-year">Layoffs, AI, and next-gen: what 2,600 game professionals told GDC this year</a>, Game Developer (GDC staff), 12 Nov 2026 (primary summary, with a link to the free full report)</li>
+    <li><a href="https://www.gamesradar.com/games/more-game-devs-are-using-gen-ai-compared-to-last-year-but-survey-finds-most-still-think-it-has-a-negative-impact-on-the-industry/">GDC report finds 40% of game devs are using AI in some way</a>, Austin Wood, GamesRadar+, 4 Dec 2026 (detailed figures and use cases)</li>
+    <li><a href="https://gamesbeat.com/gdc-survey-captures-changing-game-professional-views-of-ai-adoption-labor-and-mental-health">GDC survey captures changing game professional views of AI adoption, labor, and mental health</a>, GamesBeat, Nov 2026 (interview with the survey lead; confirms 40% and that 57% of users use it daily)</li>
+    <li><a href="https://www.tweaktown.com/news/114686/nearly-half-of-game-developers-now-use-generative-ai-even-though-most-arent-happy-about-it/index.html">Nearly half of game developers now use generative AI…</a>, TweakTown, Nov 2026 (corroborates 40% / 55%)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://www.hachettebookgroup.com/titles/jason-schreier/press-reset/9781538735480/">Press Reset: Ruin and Recovery in the Video Game Industry</a></strong>, Jason Schreier, 2021 (book). Reported stories of studio closures and layoffs. It gives the human background to the job insecurity behind many respondents' fear of AI.</li>
+    <li><strong>Blood, Sweat, and Pixels</strong>, Jason Schreier, 2017 (book). His earlier book on how real games get made, crunch included. It's a useful reality check on which production tasks AI might plausibly touch.</li>
+    <li><strong><a href="https://www.gamedeveloper.com/production/genai-using-developers-say-they-mostly-use-it-for-research-and-brainstorming-">GenAI-using developers say they mostly employ it for 'research and brainstorming'</a></strong>, Game Developer (article). A closer look at the use-case breakdown, including developers who say it improved their programming.</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3><em>Arkham Horror: The Card Game</em> is going digital, card for card</h3>
+  <p class="meta"><span class="label">Tabletop</span> Announced 4 Dec 2026 at PAX Unplugged</p>
+  <p>Fantasy Flight Games, developer Tree Fort Games and publisher Secret Plan have announced <em>Arkham Horror: The Card Game – Digital Edition</em> for PC and Mac in 2027. It's a faithful adaptation of the 2016 cooperative "living card game". At launch it will include the Revised Core Set and the first deluxe expansion, <em>The Dunwich Legacy</em>, with full deckbuilding and online co-op. According to the Steam page, there are no microtransactions, booster packs or random card pulls: each campaign or investigator set is a fixed bundle you get in full. A playtest waitlist is open.</p>
+  <p>The timing is interesting. Fantasy Flight had already retired older physical expansions, which have become hard to find. A digital edition is one way to keep a long campaign game playable, and to let groups who live far apart play together.</p>
+  <p class="why"><strong>Why it may interest you:</strong> turning a rules-heavy tabletop game into software is a design problem in its own right. It means automating upkeep without losing the table's sense of agency, and deciding which rulings the code takes over. It's also a business-model statement: no loot boxes in a genre built on them.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamespress.com/ARKHAM-HORROR-THE-CARD-GAME-DIGITAL-EDITION-BRINGS-CO-OP-COSMIC-HORROR">Official press release</a>, Secret Plan / Tree Fort Games via GamesPress, 4 Dec 2026 (primary)</li>
+    <li><a href="https://store.steampowered.com/app/5285870">Steam page: Arkham Horror: The Card Game – Digital Edition</a> (no booster packs or random pulls)</li>
+    <li><a href="https://www.wargamer.com/arkham-horror-card-game/digital-version">Digital version of Arkham Horror LCG coming next year</a>, Wargamer, 4 Dec 2026</li>
+    <li><a href="https://games.gg/news/arkham-horror-the-card-game-digital-edition-reveal/">Arkham Horror: The Card Game goes digital in 2027</a>, GAMES.GG (launch investigators listed)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://penguinrandomhouse.com/books/655769/characteristics-of-games-by-george-skaff-elias-richard-garfield-and-k-robert-gutschera-foreword-by-eric-zimmerman-and-peter-whitley">Characteristics of Games</a></strong>, George Skaff Elias, Richard Garfield &amp; K. Robert Gutschera, MIT Press, 2012 (book). Co-written by <em>Magic</em>'s designer, it compares card, board and video games on shared traits. That's exactly the lens you need for a tabletop-to-digital port.</li>
+    <li><strong><a href="https://gutenberg.org/ebooks/68283">The Call of Cthulhu</a></strong>, H. P. Lovecraft, 1928 (short story, free on Project Gutenberg). This is the source of the game's mythos: an investigation pieced together from fragments, which is also how an <em>Arkham</em> campaign is structured.</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>Godot 4.8 is one step from stable</h3>
+  <p class="meta"><span class="label">Programming</span> RC 2 released 4 Dec 2026</p>
+  <p>The Godot team released <strong>Godot 4.8 RC 2</strong>, the second release candidate. Testing after RC 1 turned up a handful of critical regressions, and this build fixes them: 28 fixes from 19 contributors. A release candidate means features are frozen, so stable 4.8 should follow soon if nothing else breaks.</p>
+  <p>According to secondary coverage, the headline features of 4.8 include faster property access (about 1.6×), mip-level texture streaming and a large editor redesign. The same coverage notes that support for packed-scene metadata has been removed, so <strong>back up your projects</strong> before opening them in an RC. For the official feature list, see the 4.8 beta 1 post linked below.</p>
+  <p class="why"><strong>Why it may interest you:</strong> if you prototype in Godot alongside Unity, this is the moment to test your projects against 4.8 and report regressions, before stable ships.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/article/release-candidate-godot-4-8-rc-2/">Release candidate: Godot 4.8 RC 2</a>, Godot Engine blog (primary)</li>
+    <li><a href="https://godotengine.org/article/dev-snapshot-godot-4-8-beta-1/">Dev snapshot: Godot 4.8 beta 1</a>, Godot Engine blog (official feature overview and breaking changes)</li>
+    <li><a href="https://www.linuxcompatible.org/story/godot-48-rc-2-released-regressions-fixed-three-changes-reverted/">Godot 4.8 RC 2 released: regressions fixed, three changes reverted</a>, LinuxCompatible, 4 Dec 2026 (secondary summary of features)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://gameprogrammingpatterns.com/">Game Programming Patterns</a></strong>, Robert Nystrom, 2014 (book, free online). A clear, friendly guide to the patterns behind game engines, such as game loops, components and event queues. It makes Godot's node and signal design easier to reason about.</li>
+    <li><strong><a href="https://godotengine.org/blog/">Godot Engine blog</a></strong> (developer diaries). The dev-snapshot posts are good short reads on <em>why</em> engine features change, not just what changed.</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 2. INDIE DISCOVERY ===================== -->
+<h2>2 · Indie discovery</h2>
+
+<article>
+  <h3><em>The Retrospection of Tomorrow</em>: a solo time-loop visual novel, with its numbers on the table</h3>
+  <p class="meta"><span class="label">Indie</span> Launched 26 Nov 2026 on Steam · postmortem published 5 Dec 2026</p>
+  <p><em>The Retrospection of Tomorrow</em> (明日追忆, "TROT") is a time-travel mystery visual novel with romance and psychological-horror elements. Its heroine, Fay, sees a friend die at a seminar and gets stuck in a recurring dream. She goes back into her past to change what happened. It's available in English and Simplified Chinese. Before launch, it had 250+ itch.io ratings averaging 4.9/5 and a successful Kickstarter.</p>
+  <p>What makes it worth your attention is the developer, Cherish Fan. She made it alongside a day job and published an unusually candid one-week postmortem. She sold about 3,900 copies in the first week, from roughly 26,100 wishlists at launch, with about 110 Steam reviews. Asia brought 73% of units and 58% of revenue, partly because she set a lower price for China. She took two days off work for launch, which she believes was the right call.</p>
+  <p>A quick calculation of my own: about 3,900 copies against about 26,100 launch wishlists gives a first-week ratio of about <strong>0.15×</strong>. That's almost exactly the median that GameDiscoverCo reported for 2024–25 games with at least 25,000 wishlists. In other words, it's a very "normal" good launch, which makes it a useful benchmark.</p>
+  <p class="why"><strong>Why it may interest you:</strong> a time-loop mechanic, a small scope, two languages and transparent numbers. It's a realistic model of what one person with a day job can ship.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://cherishfangames.substack.com/p/my-first-indie-game-launch-postmortem">My First Indie Game Launch Postmortem</a>, Cherish Fan, Substack, 5 Dec 2026 (primary)</li>
+    <li><a href="https://store.steampowered.com/app/3376860/">The Retrospection of Tomorrow on Steam</a> (description, tags, languages)</li>
+    <li><a href="https://www.invenglobal.com/articles/27273/steam-wishlist-inflation-value-of-1-wishlist-cut-in-half-but-predictive-power-remains-unchanged">Steam wishlist inflation…</a>, Inven Global (GameDiscoverCo 0.15× median, for comparison)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong>Replay</strong>, Ken Grimwood, 1986 (novel, World Fantasy Award 1988). A man dies at 43 and wakes up at 18, again and again. It's a classic of the time-loop story and shows how repetition can carry hope rather than horror.</li>
+    <li><strong><a href="https://howtomarketagame.com/">How To Market A Game</a></strong>, Chris Zukowski (blog). The standard reference on Steam wishlists and launches. Recent posts argue that wishlists have "inflated" but still predict sales well.</li>
+    <li><strong><a href="https://gamedevreports.substack.com/p/how-to-market-a-game-steam-wishlists">Summary of Zukowski's wishlist study (160 games, 2020–2025)</a></strong>, Game Dev Reports (article). A quick digest if you want the data without the full post.</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 3. DEEP DIVE ===================== -->
+<h2>3 · The deep dive</h2>
+
+<article>
+  <h3>The brainstorming paradox: AI can make you more creative and everyone more alike</h3>
+  <p class="meta"><span class="label">Creativity · AI · Design</span> Research from 2024 and March 2026</p>
+  <p>Go back to the GDC figure: among developers who use generative AI, almost three in four use it for <em>research and brainstorming</em>. That's the use most people see as harmless, since the AI isn't making the art, just helping with ideas. Two studies suggest the story is more complicated.</p>
+  <p><strong>Study 1: better individuals, narrower crowd.</strong> In 2024, Anil Doshi and Oliver Hauser ran an online experiment where some writers could get story ideas from an LLM. Stories written with AI ideas were judged more creative, better written and more enjoyable. The boost was biggest for the <em>least</em> creative writers. But the AI-assisted stories were also measurably more similar to each other. The authors describe it as a social dilemma: each writer gains, while the group loses variety.</p>
+  <p><strong>Study 2: the models think alike.</strong> In March 2026, Emily Wenger (Duke) and Yoed Kenett (Technion) tested 22 language models against more than 100 people on standard creativity tasks. These included finding unusual uses for objects, naming ten unrelated words and free association. Some models beat some individual humans. But <em>as a group</em>, the models' answers were far more alike than people's answers. Prompting them to "be more creative" only slightly increased variety. Wenger's practical advice: for original ideas, brainstorm with a diverse group of <em>people</em>.</p>
+  <p><strong>Why this matters for game design.</strong> Games already tend to converge on proven loops and genres. If thousands of designers ask similar models for "five twists on a roguelike deckbuilder", some of those suggestions will be good, but many will overlap. The value of an indie game often lies in the idea that <em>nobody else</em> had. That's exactly the collective novelty these studies suggest is at risk.</p>
+  <p><strong>What's established and what isn't.</strong> Both studies use lab tasks such as short stories and word lists, not months of game design. Neither shows that AI-assisted games are worse. A Max Planck researcher who worked on a related study has said that games would be a logical next setting to test. So treat this as a well-supported warning, not a verdict.</p>
+  <p><strong>A practical takeaway</strong> (my interpretation, not the studies'): diverge first, then converge. Generate your own odd ideas, or use human-made randomness such as Eno and Schmidt's <em>Oblique Strategies</em> cards. Bring in AI later, to stress-test, organize or find holes. That keeps the strangeness yours and uses the tool where it seems to help without flattening anything.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532">Generative AI enhances individual creativity but reduces the collective diversity of novel content</a>, Anil R. Doshi &amp; Oliver P. Hauser, <em>Science Advances</em> 10(28), 12 Jul 2024 (primary, open access)</li>
+    <li><a href="https://www.eurekalert.org/news-releases/1123936">Widespread AI use narrows society's creative space</a>, Duke University via EurekAlert!, Mar 2026 (on Wenger &amp; Kenett, "Large language models are homogeneously creative", <em>PNAS Nexus</em> 5, pgag042, DOI <a href="http://dx.doi.org/10.1093/pnasnexus/pgag042">10.1093/pnasnexus/pgag042</a>)</li>
+    <li><a href="https://www.psypost.org/scientists-tested-the-creativity-of-ai-models-and-the-results-were-surprisingly-homogeneous/">Scientists tested the creativity of AI models, and the results were surprisingly homogeneous</a>, Eric W. Dolan, PsyPost, 18 Apr 2026 (corroborating summary)</li>
+    <li><a href="https://www.mpg.de/24536998/almost-like-us-creativity-in-artificial-intelligence">Creativity in Artificial Intelligence</a>, Max Planck Society (related study; researcher suggests games as a next test setting)</li>
+    <li><a href="https://www.gamesradar.com/games/more-game-devs-are-using-gen-ai-compared-to-last-year-but-survey-finds-most-still-think-it-has-a-negative-impact-on-the-industry/">GamesRadar+, 4 Dec 2026</a> (73% brainstorming figure)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong>The Creative Mind: Myths and Mechanisms</strong>, Margaret A. Boden, 1990; 2nd ed. Routledge 2004 (book). The classic account of <em>combinational</em>, <em>exploratory</em> and <em>transformational</em> creativity. It gives you words for exactly what AI-assisted brainstorming may be good or bad at.</li>
+    <li><strong><a href="https://www.enoshop.co.uk/product/oblique-strategies">Oblique Strategies: Over One Hundred Worthwhile Dilemmas</a></strong>, Brian Eno &amp; Peter Schmidt, 1975 (card deck). Prompt cards for getting unstuck, made by humans with no model involved. Great for design sessions.</li>
+    <li><strong><a href="https://arxiv.org/abs/2312.00506v2">Doshi &amp; Hauser, preprint on arXiv</a></strong> (paper). The full study, free and readable even if you skip the statistics.</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 4. INTERESTING FINDS ===================== -->
+<h2>4 · Interesting finds</h2>
+<ul class="finds">
+  <li><strong><a href="https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced">The Game Awards are tomorrow, Thursday 10 December</a></strong>. The Best Independent Game nominees are <em>Big Walk</em>, <em>Cairn</em>, <em>Denshattack!</em>, <em>Mewgenics</em> and <em>Mina the Hollower</em>. If you only follow one category, this one is a good map of the year in indie games. (The ceremony is broadcast live from Los Angeles, so expect the results while you're asleep.)</li>
+  <li><strong><a href="https://reg.gdconf.com/soti-nov-2026">GDC State of the Game Industry, November 2026 (free report)</a></strong>. The full report behind highlight #1, with charts and many anonymous quotes from respondents. Worth skimming for the layoffs and mental-health sections too.</li>
+  <li><strong><a href="https://gameworldobserver.com/?p=29455">"Are Steam wishlists inflated?"</a></strong>, Game World Observer on Chris Zukowski's analysis. Short version: a wishlist is worth less than it used to be, but wishlist totals <em>and</em> the speed at which they arrive still predict sales. Pairs well with today's indie discovery.</li>
+  <li><strong><a href="https://subs.beaucoup.studio/artiste/collectif-sous-les-neons">What is a "playformance"?</a></strong> A one-paragraph intro to the Lyon collective Sous les néons, who treat playing a game in front of an audience as a performance art. It's a good primer before their festival this weekend (see below).</li>
+</ul>
+
+<!-- ===================== 5. LOCAL ===================== -->
+<h2>5 · Around Grenoble and Lyon</h2>
+
+<article>
+  <h3>“5 ans sous les néons” — Lyon, 11–13 December 2026</h3>
+  <p class="meta"><span class="label">Lyon</span> Théâtre de l'Élysée, 14 rue Basse Combalot, Lyon 7e</p>
+  <p>The Lyon collective <strong>Sous les néons</strong> has spent five years experimenting with how video games are played and shown, especially through "playformances", where someone plays a game live for an audience. To mark the anniversary, they're putting on three days of events:</p>
+  <ul>
+    <li><strong>Fri 11 Dec, morning (free, registration required):</strong> professional meetings on cultural programming and video game practices.</li>
+    <li><strong>Fri 11 Dec, 19:30–22:30 (€6):</strong> <em>Best Of 3</em>, five playformances. They include <em>Cookie Clicker</em>, a <em>Euro Truck Simulator 2</em> road trip, <em>Superhot</em> in VR, and a piece where audience members are invited to play.</li>
+    <li><strong>Sat 12 Dec:</strong> the Libération podcast <em>Silence on joue</em>, now 20 years old, records live. There's a round table on video games and theatre at 15:00, one on <em>GTA VI</em> at 17:00, and the weekly show at 19:30. ⚠️ The city's page lists these as free with registration, but also mentions €6 for the Saturday evening. Check before you go.</li>
+    <li><strong>Sun 13 Dec (free):</strong> 11:00–16:00, Diane Landais drives French roads in <em>Euro Truck Simulator 2</em> for five hours and invites you along. At 16:00, <em>Jeux-vidiots</em>, short 5–15 minute talks on unusual video game topics.</li>
+  </ul>
+  <p>The venue is step-free. For access: publics@lelysee.com · 04 78 58 88 25.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.lyon.fr/node/952700">5 ans sous les néons</a>, Ville de Lyon event page (primary; full programme and prices)</li>
+    <li><a href="https://subs.beaucoup.studio/artiste/collectif-sous-les-neons">Collectif Sous les néons</a>, presentation page (what a playformance is)</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>Coming up: PIXEL 2027 video game festival — Villard-Bonnot, 22 Jan – 6 Feb 2027</h3>
+  <p class="meta"><span class="label">Grenoble area</span> Espace Aragon, 19 boulevard Jules Ferry, 38190 Villard-Bonnot (Grésivaudan)</p>
+  <p>The Espace Aragon, in the Grésivaudan valley near Grenoble, is holding <strong>Pixel</strong>, a festival of video games, interactive works and digital art. It's pitched as a look at games as an art form rather than just a pastime. One highlight is an interactive exhibition called <em>Sous la map</em>, about how video game maps shape our imaginations and even the real world. The festival closes with a <strong>free concert of video game music</strong>. Booking is by email to espace-aragon@le-gresivaudan.fr; according to the listing, bookings opened in November 2026.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the closest game-culture event to Grenoble this winter, and the maps exhibition is a nice level-design topic. Book the concert early.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.alpes-isere.com/?p=133062">PIXEL 2027: Festival de jeux vidéo</a>, Alpes Isère tourism listing (dates, programme)</li>
+    <li><a href="https://www.alpes-isere.com/?p=133061">PIXEL 2027, second listing</a> (address, closing concert and booking; info updated 8 Sep 2026 by the Communauté de communes Le Grésivaudan)</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 6. QUESTION ===================== -->
+<h2>6 · One question to think about</h2>
+<p class="question">If a tool makes each of us a little more creative but all of us a little more alike, which parts of your own work would you protect from it, and why those parts?</p>
+
+<footer>
+  <p>The Game Loop · Edition #1 (first published as Sisyphe heureux) · Researched and written on 9 December 2026. Publication dates are given where the source shows them. Community and secondary sources are labelled as such. Recommended books were checked against publisher or library records.</p>
+</footer>
+</main>
+</body>
+</html>
