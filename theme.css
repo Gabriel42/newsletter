@@ -27,6 +27,8 @@ html body[data-newsletter="sisyphe-heureux"] h3{font-size:1.08em}
 html body[data-newsletter="sisyphe-heureux"] .deck{font-size:1.1em}
 html body[data-newsletter="sisyphe-heureux"] .lead{font-size:1.05em}
 html body[data-newsletter="sisyphe-heureux"] .question{font-size:1.12em}
+/* Per newsletter: The Game Loop's stories sit in the page, not in panels. */
+html body[data-newsletter="the-game-loop"] article{background:none;border:0;border-radius:0;padding:0;margin-bottom:30px}
 .site-home{max-width:820px;margin:0 auto;padding:14px 18px 0;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em}
 .site-home.bottom{padding:0 18px 32px}
 html body .site-home a{color:var(--acc);text-decoration:none}
