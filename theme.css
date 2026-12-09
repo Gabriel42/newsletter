@@ -14,8 +14,8 @@ html body img{max-width:100%;height:auto}
 /* Reading size: everything about 18% smaller (works whatever units an edition uses),
    in a narrower column with wider side margins. */
 html body{zoom:.82}
-html body main{max-width:640px;padding-left:clamp(30px,9vw,64px);padding-right:clamp(30px,9vw,64px)}
-html body .site-home{max-width:640px;padding-left:clamp(30px,9vw,64px);padding-right:clamp(30px,9vw,64px)}
+html body main{max-width:760px;padding-left:clamp(18px,5vw,44px);padding-right:clamp(18px,5vw,44px)}
+html body .site-home{max-width:760px;padding-left:clamp(18px,5vw,44px);padding-right:clamp(18px,5vw,44px)}
 /* Headings stay on the left edge; the text under them is indented. */
 html body[data-newsletter] main>:not(h1,h2,h3,h4,h5,h6,header,footer,nav,hr,section),
 html body[data-newsletter] section>:not(h1,h2,h3,h4,h5,h6,header,footer,section),
