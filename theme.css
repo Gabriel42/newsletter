@@ -11,11 +11,22 @@ html body .deck,html body .lead,html body .question{color:var(--fg)}
 html body table,html body th,html body td{border-color:var(--line)}
 html body code,html body pre{background:var(--box);color:var(--fg)}
 html body img{max-width:100%;height:auto}
-/* Reading size: everything about 12% smaller (works whatever units an edition uses),
+/* Reading size: everything about 18% smaller (works whatever units an edition uses),
    in a narrower column with wider side margins. */
-html body{zoom:.88}
+html body{zoom:.82}
 html body main{max-width:640px;padding-left:clamp(30px,9vw,64px);padding-right:clamp(30px,9vw,64px)}
 html body .site-home{max-width:640px;padding-left:clamp(30px,9vw,64px);padding-right:clamp(30px,9vw,64px)}
+/* Headings stay on the left edge; the text under them is indented. */
+html body[data-newsletter] main>:not(h1,h2,h3,h4,h5,h6,header,footer,nav,hr,section),
+html body[data-newsletter] section>:not(h1,h2,h3,h4,h5,h6,header,footer,section),
+html body[data-newsletter] article>:not(h1,h2,h3,h4,h5,h6,header,footer){margin-left:1.1em}
+/* Per newsletter: Sisyphe heureux's own headings are very large. */
+html body[data-newsletter="sisyphe-heureux"] h1{font-size:clamp(1.9em,6vw,2.5em)}
+html body[data-newsletter="sisyphe-heureux"] h2{font-size:1.35em}
+html body[data-newsletter="sisyphe-heureux"] h3{font-size:1.08em}
+html body[data-newsletter="sisyphe-heureux"] .deck{font-size:1.1em}
+html body[data-newsletter="sisyphe-heureux"] .lead{font-size:1.05em}
+html body[data-newsletter="sisyphe-heureux"] .question{font-size:1.12em}
 .site-home{max-width:820px;margin:0 auto;padding:14px 18px 0;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em}
 .site-home.bottom{padding:0 18px 32px}
 html body .site-home a{color:var(--acc);text-decoration:none}
