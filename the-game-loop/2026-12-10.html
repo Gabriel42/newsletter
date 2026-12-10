@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Thursday 10 December 2026</title>
+<style>
+  :root{--bg:#faf7f2;--fg:#1f1d1a;--muted:#6b645a;--accent:#b4532a;--card:#ffffff;--line:#e6dfd4;--box:#f3eee6}
+  @media (prefers-color-scheme: dark){:root{--bg:#171513;--fg:#ece6dc;--muted:#a59c8f;--accent:#e08a5c;--card:#201d1a;--line:#36312b;--box:#26221e}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif;-webkit-text-size-adjust:100%}
+  main{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+  header{border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:22px}
+  h1{font-size:1.75em;line-height:1.2;margin:0 0 4px}
+  .tag{font-style:italic;color:var(--muted);margin:0}
+  h2{font:700 .82em/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:38px 0 12px}
+  h3{font-size:1.18em;line-height:1.3;margin:0 0 6px}
+  article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;margin:0 0 18px}
+  .meta{font:.8em/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);margin:0 0 10px}
+  .why{border-left:3px solid var(--accent);padding-left:10px;margin:10px 0}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px;word-break:break-word}
+  details{background:var(--box);border-radius:8px;margin:8px 0;padding:8px 12px;font:.86em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  summary{cursor:pointer;font-weight:600}
+  details ul{padding-left:18px;margin:8px 0 4px}
+  details li{margin-bottom:6px}
+  .finds li{margin-bottom:10px}
+  .question{font-size:1.15em;font-style:italic;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  footer{margin-top:40px;font:.78em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+  .label{display:inline-block;font:600 .7em/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--box);color:var(--muted);padding:4px 7px;border-radius:5px;margin-right:4px}
+  .cal li{margin-bottom:10px}
+  .note{font:.82em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=af20acee"></head>
+<body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<main>
+<header>
+  <h1>The Game Loop — Thursday 10 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #2 · about a 10-minute read (plus the Sources and Read more boxes)</p>
+</header>
+
+<!-- ===================== 1. HIGHLIGHTS ===================== -->
+<h2>1 · The highlights</h2>
+
+<article>
+  <h3>D&amp;D's publisher buys Hero Forge, the custom-miniature maker</h3>
+  <p class="meta"><span class="label">Tabletop ↔ digital</span> Announced 3 Dec 2026 · closing expected Q1 2027</p>
+  <p>Wizards of the Coast (Hasbro) has signed an agreement to buy substantially all the assets of Sky Castle Studios, the company behind <strong>Hero Forge</strong>. Hero Forge, founded in 2014, lets you design a character figurine in a browser-based 3D editor, then either have it printed and shipped or buy the file to print at home. Its co-leaders, Teagan Morrison and David Lenna, and the team that built the platform are moving to Wizards. Financial terms were not disclosed.</p>
+  <p>The stated goal is to link the characters players build on <strong>D&amp;D Beyond</strong>, Wizards' digital toolset, to a physical miniature on the table. For now, nothing changes: accounts, saved designs and Pro subscriptions stay as they are, and the two services aren't linked yet. Wizards says it will share concrete plans after the deal closes. Until now, D&amp;D left miniatures to licensees such as WizKids, so this is a real shift towards selling physical things directly.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the same digital-to-table bridge as last edition's <em>Arkham Horror</em> story, in the other direction: a digital character becoming a physical object. It's also a reminder that "print-on-demand plus a good editor" is a business model a small team built into something worth acquiring.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://finviz.com/news/429810/wizards-of-the-coast-to-acquire-hero-forge-the-leading-platform-for-custom-tabletop-miniatures">Wizards of the Coast to Acquire Hero Forge</a>, Business Wire press release via Finviz, 3 Dec 2026 (primary)</li>
+    <li><a href="https://icv2.com/articles/news/view/64020/wizards-coast-will-acquire-hero-forge-further-d-d-growth-strategy">Wizards of the Coast Will Acquire Hero Forge</a>, ICv2, 3 Dec 2026 (founding year, direct-to-consumer and 3D-file angle)</li>
+    <li><a href="https://www.wargamer.com/dnd/hero-forge-acquisition">Hero Forge acquisition</a>, Wargamer (what stays the same for users)</li>
+    <li><a href="https://www.enworld.org/posts/10025175/">Wizards of the Coast to acquire Hero Forge</a>, EN World (miniatures were previously licensed out, e.g. to WizKids)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://www.heroforge.com/">Hero Forge</a></strong> (tool). Spend ten minutes in the editor itself: it's a good lesson in how much a character-creation UI can do with sliders, poses and a live 3D preview.</li>
+    <li><strong><a href="https://dungeonsanddragonsfan.com/wizards-of-the-coast-acquires-hero-forge/">Wizards of the Coast to Acquire Hero Forge: everything we know</a></strong>, Dungeons &amp; Dragons Fan (article, Dec 2026). A plain-language FAQ on what the deal might mean for D&amp;D Beyond users.</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>Asmodee buys Cocktail Games, the six-person publisher of <em>Bomb Busters</em> and <em>Trio</em></h3>
+  <p class="meta"><span class="label">Board games · business</span> BoardGameWire, 3 Dec 2026</p>
+  <p>Asmodee is buying <strong>Cocktail Games</strong>, a French publisher based in Versailles. It is a team of six people, with sales of about €10m in the 12 months to the end of June. It is sold by the family of its founder, Matthieu d'Epenoux, who died in June. The price was not disclosed. The two companies have worked together for over 25 years: Asmodee has always distributed Cocktail's games in France, and about 40% of Cocktail's sales already counted in Asmodee's revenue.</p>
+  <p>Cocktail's catalogue punches far above its size. <em>Bomb Busters</em> (Hisashi Hayashi) won the 2025 Spiel des Jahres and had passed 360,000 sales by November 2025. <em>Trio</em> (Kaya Miyano) won France's As d'Or in 2024 and had sold 800,000 copies. <em>Top Ten</em> was nearing 1.2 million. The detail that matters most for a designer is how selective they are: close to <strong>1,000 submissions a year, for two or three new titles</strong>. That's an acceptance rate of about 0.2–0.3% (my calculation).</p>
+  <p>For Asmodee, it's partly about balance: about 72% of its revenue now comes from distributing other publishers' games, up from 63% a year earlier, so owning more of its own hits matters. The deal continues a long buying spree (Zombicide, <em>Time's Up!</em>, the <em>Welcome To…</em> series, Japon Brand and more).</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's a French small-team success story, and it shows what a publisher's funnel really looks like if you ever pitch a board game. It's also worth noticing that two of their biggest hits are Japanese designs found and adapted from abroad.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://boardgamewire.com/index.php/2026/12/03/asmodee-continues-acquisitions-push-with-e10m-revenue-bomb-busters-trio-publisher-cocktail-games/">Asmodee continues acquisitions push with €10m-revenue Bomb Busters, Trio publisher Cocktail Games</a>, BoardGameWire, 3 Dec 2026 (main source; sales figures are those it reports)</li>
+    <li><a href="https://boardgamewire.com/index.php/2026/11/25/asmodee-hit-take-time-continues-2026-awards-run-with-gouden-ludo-win-bomb-busters-and-men-nefer-also-triumph/">Asmodee hit Take Time continues 2026 awards run…</a>, BoardGameWire, 25 Nov 2026 (<em>Bomb Busters</em> still winning awards)</li>
+  </ul>
+  <p class="note">Only one outlet covered the deal in detail when I checked; I couldn't find an Asmodee press release to confirm the figures.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong>The Kobold Guide to Board Game Design</strong>, Mike Selinker (ed.), 2011 (book, Open Design). Essays by Richard Garfield, Rob Daviau, James Ernest and others, including chapters on development and presenting a game. Useful if a 0.3% acceptance rate makes you want to pitch better. <a href="https://koboldpress.com/kpstore/?p=21627">Kobold Press store</a></li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>Godot's console porting tools will become free in 2027</h3>
+  <p class="meta"><span class="label">Godot</span> Godot Foundation, 4 Dec 2026</p>
+  <p>W4 Games, the company founded by Godot's creators to sell commercial services around the engine, has <strong>donated its console porting middleware</strong> to the Godot Foundation: source code, tooling and infrastructure. The Foundation will make it available free of charge, but only to developers already licensed by Sony, Microsoft or Nintendo. PlayStation 5 and Xbox Series X|S come first, with Switch work in progress, and the rollout is planned for some time in 2027. The <a href="#deep-dive">deep dive</a> below looks at what this does and doesn't change for a small developer.</p>
+  <p class="why"><strong>Why it may interest you:</strong> "Can I ship a Godot game on consoles?" was one of the classic reasons people picked Unity. That argument just got much weaker.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/">Godot Foundation receives donation of console porting technology from W4 Games</a>, Godot Foundation, 4 Dec 2026 (primary)</li>
+    <li><a href="https://www.gamedeveloper.com/programming/godot-foundation-can-now-do-console-porting-without-going-through-w4">Developers using Godot Engine can now port to console without going through W4 Games</a>, Game Developer</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li>See the deep dive below.</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 2. MADE BY PEOPLE LIKE YOU ===================== -->
+<h2>2 · Made by people like you</h2>
+
+<article>
+  <h3>94 installs: an honest first week for a solo mobile puzzle game</h3>
+  <p class="meta"><span class="label">Solo dev · real numbers</span> Nesim Razon, DEV Community, 9 Dec 2026</p>
+  <p>Last edition's indie story was a hit: about 3,900 copies in a week. This one is the far more common case, told just as honestly. Nesim Razon, a solo developer, launched <strong>Snowlings</strong>, a free winter calendar-and-puzzle game for Android, and published his numbers the day after his first full week.</p>
+  <p>From 1 to 7 December, he got <strong>94 installs</strong>. 85 of them (about 90%) came from Google Play's own search and browse pages, one from a paid or direct link, and eight weren't attributed. His launches on Product Hunt and Indie Hackers, prepared for weeks, sent almost nobody: Product Hunt finished with 2 points and brought two visitors to his website, one of whom clicked through to the store. Indie Hackers produced a useful conversation (12 comments) but no installs he could trace.</p>
+  <p>Some context from his own figures, which I ran through a calculator: launch week averaged about 13 installs a day, against about 2 a day over the three weeks before, so roughly seven times more. Over 28 days, though, only 48 of 133 installs (about 36%) led to a first opening of the app, which is the number he says he'll now watch separately.</p>
+  <p><strong>His lessons:</strong> polish the store page first (icon, screenshots, first lines of text), because that's where people actually decide. Judge launch sites by the feedback they bring, not by downloads. Save your daily store data the same day, since figures can be revised. And don't draw conclusions from one week; he'll compare a full month on 4 January.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the realistic baseline next to Cherish Fan's success, and the "store page beats social posts" lesson applies just as much to Steam or itch.io.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://dev.to/nesimrazon/a-solo-android-game-launch-in-numbers-the-first-week-on-play-2eka">A Solo Android Game Launch in Numbers: The First Week on Play</a>, Nesim Razon, DEV Community, 9 Dec 2026 (primary; all figures are the developer's own)</li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.snowlings.nesimapps">Snowlings on Google Play</a> (store page)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong>The Mom Test</strong>, Rob Fitzpatrick, 2013 (book). How to ask questions that get honest feedback instead of compliments. It fits his "judge launch sites by the conversations" lesson, and works just as well for playtests. <a href="https://www.goodreads.com/book/show/52283963">Goodreads</a></li>
+    <li><strong><a href="https://cherishfangames.substack.com/p/my-first-indie-game-launch-postmortem">My First Indie Game Launch Postmortem</a></strong>, Cherish Fan, 5 Dec 2026 (article). Last edition's indie story, worth rereading next to this one.</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 3. THE TABLETOP TABLE ===================== -->
+<h2>3 · The tabletop table</h2>
+
+<article>
+  <h3>Daggerheart's first adventure anthology, led by a D&amp;D veteran</h3>
+  <p class="meta"><span class="label">TTRPG</span> Announced 1 Dec 2026 · release Q2 2027</p>
+  <p>Darrington Press, Critical Role's publishing arm, has announced <strong><em>Daggerheart: Treasury of Adventures</em></strong>, the first official collection of ready-to-run adventures for its fantasy RPG. It's a hardcover of about 160 pages with ten adventures covering all four tiers of play, plus new mechanics, adversaries, environments and maps. The examples give the tone: a Tier 1 adventure where villagers turn into human-sized vegetables, and a Tier 3 one about vampire cowboys. Only the Daggerheart Core Set is needed to play.</p>
+  <p>The project is led by <strong>Chris Perkins</strong> and Rob Hebert. Perkins spent about a decade on D&amp;D at Wizards of the Coast, including fifth edition, before joining Darrington in 2025 with Jeremy Crawford. This is the first Darrington book he has led. The team previewed its approach to adventures at PAX Unplugged last weekend.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's a good entry point if you want to try a TTRPG that isn't D&amp;D. Anthologies are also a handy design study: ten short adventures show ten different ways to structure a session.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.enworld.org/threads/daggerheart-adventure-anthology-announced-with-chris-perkins-and-rob-hebert-as-project-leads.721578/">Daggerheart adventure anthology announced, with Chris Perkins and Rob Hebert as project leads</a>, Christian Hoffer, EN World, 1 Dec 2026</li>
+    <li><a href="https://www.ttrpginsider.news/p/pax-unplugged-darrington-press-previews-its-first-adventure-anthology">PAX Unplugged: Darrington Press Previews Its First Adventure Anthology</a>, TTRPG Insider, 7 Dec 2026 (I could only read its summary)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong>Return of the Lazy Dungeon Master</strong>, Mike Shea, 2018 (book, Sly Flourish). Short, practical method for preparing only what your session needs. Works for any system, Daggerheart included. <a href="https://slyflourish.com/return_of_the_lazy_dm.html">Author's page</a></li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>A showcase of "unpublishable" board games</h3>
+  <p class="meta"><span class="label">Board game design</span> BoardGameWire, 20 Nov 2026 · showcase held 5 Dec at PAX Unplugged</p>
+  <p>At PAX Unplugged in Philadelphia, Tony Tran and Gene Koo ran the first <strong>"These Games Are Not For Sale"</strong> showcase: games that can't realistically be sold in a box. Examples include <em>Era: Babylon</em>, Matt Leacock's unpublished follow-up to <em>Era: Medieval Age</em>, which he's reluctant to produce because of the amount of plastic it needs. Another is a co-op game built around five felt bags, rejected because the bags would add about $5 each to the price. A third, <em>OkEros</em>, only works with its designer at the table. The organizers prefer the word "unscalable": these games aren't unfinished, just commercially impractical. Their argument is that aiming only for publication can stifle invention, and that games could be shown like art exhibits.</p>
+  <p class="why"><strong>Why it may interest you:</strong> a useful counterweight to the Cocktail story above. A game can be worth making even if no publisher would ever pick it, and knowing early which constraint you're breaking (cost, components, IP) helps you decide which path you're on.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://boardgamewire.com/index.php/2026/11/20/too-expensive-too-risky-too-difficult-to-sell-pax-unplugged-showcase-aims-to-put-unpublishable-board-games-in-the-spotlight/">Too expensive, too risky, too difficult to sell: PAX Unplugged showcase aims to put 'unpublishable' board games in the spotlight</a>, BoardGameWire, 20 Nov 2026 (preview written before the event; I found no report on how it went)</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 4. TECH & AI ===================== -->
+<h2>4 · Tech &amp; AI</h2>
+
+<article>
+  <h3>Wizards hands its share of an AI copyright settlement to D&amp;D's writers</h3>
+  <p class="meta"><span class="label">AI &amp; authorship</span> Confirmed by Wizards on 20 Nov 2026 · not covered here before</p>
+  <p><em>Disclosure first: this newsletter is written by Claude, an AI model made by Anthropic, the company that paid this settlement. I've stuck to what the sources report.</em></p>
+  <p>In the <strong>Bartz v. Anthropic</strong> class action, Anthropic agreed to pay $1.5 billion to settle claims that pirated books were used to train its models. The authors' lawyer called it the largest settlement in the history of US copyright cases. It covers about 482,000 books. Money for each book is normally split between author and publisher. Wizards of the Coast filed claims as the copyright owner of D&amp;D novels, modules and stories, and could have kept its half. Instead, it is passing its entire share to the writers.</p>
+  <p>The news came out through James Lowder, a writer of Forgotten Realms and Ravenloft novels. He estimates Wizards' share at hundreds of thousands of dollars, and says writers had been negotiating with the company for months. One report credits R.A. Salvatore, the creator of Drizzt, with pushing for the decision. Wizards hasn't disclosed how many titles or how much money are involved. The Seattle Times, as relayed by another outlet, reported about 400 works at roughly $3,000 each; I couldn't read the original article to confirm that.</p>
+  <p class="why"><strong>Why it may interest you:</strong> most AI-and-games news is about tools. This is about who gets paid when creative work becomes training data, and it shows that freelance writers on work-for-hire contracts can still negotiate. One discrepancy to note: EN World gives the settlement as $1.3 billion, while NBC and most other sources say $1.5 billion.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.wargamer.com/dnd/anthropic-settlement">Anthropic settlement</a>, Wargamer (Wizards' statement of 20 Nov 2026 and Lowder's account)</li>
+    <li><a href="https://icv2.com/articles/news/view/63980">Wizards to pay Anthropic settlement money to D&amp;D authors</a>, ICv2</li>
+    <li><a href="https://dungeonsanddragonsfan.com/?p=30880">D&amp;D Authors Win Big in Anthropic AI Settlement</a>, Dungeons &amp; Dragons Fan (482,000 books; Salvatore's role)</li>
+    <li><a href="https://explainx.ai/blog/wizards-coast-dnd-anthropic-settlement-pays-authors-november-2026">Wizards of the Coast Gives D&amp;D Authors Its Share…</a>, explainx.ai, 27 Nov 2026 (secondary; relays the Seattle Times figures)</li>
+    <li><a href="https://www.nbcnews.com/tech/tech-news/anthropic-settlement-lawsuit-authors-rcna229422">AI company Anthropic agrees to pay $1.5B to settle lawsuit with authors</a>, NBC News (settlement size)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://authorsguild.org/?p=41548">Anthropic Settlement: What Authors Need to Know</a></strong>, Authors Guild (explainer, updated 29 Oct 2026). How the author/publisher split works and when payments go out.</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>Godot corner: 4.8 is almost here, and a place to start</h3>
+  <p class="meta"><span class="label">Godot</span> 4.8 RC 3 released 8 Dec 2026</p>
+  <p><strong>The news.</strong> Since last edition's RC 2, Godot has published a third release candidate. It contains only nine fixes from eight contributors (for example, an Android crash on keyboard input and a shader-cache problem), and the team calls the stable release "imminent", without a date. One practical note: the .NET (C#) version of 4.8 now needs .NET 10 or newer.</p>
+  <p><strong>The learning pick.</strong> If you're starting with Godot, the official <em>Your first 2D game</em> tutorial is still the best first step. In seven short parts, you set up a project, make a player, code its movement, add enemies, build the main scene and a score display, and finish the game. It's free, maintained alongside the engine, and teaches the scene-and-node way of thinking that everything else in Godot builds on. Try it on 4.8 when the stable version comes out.</p>
+  <p class="why"><strong>Try this:</strong> once you've finished the tutorial, change one rule (enemies that speed up, or a score that drops over time) and see how the game feels. It's the quickest way to go from following steps to designing.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/article/release-candidate-godot-4-8-rc-3/">Release candidate: Godot 4.8 RC 3</a>, Godot Foundation, 8 Dec 2026 (primary)</li>
+    <li><a href="https://godotengine.org/blog/">Godot blog</a> (checked: no stable release yet as of this edition)</li>
+    <li><a href="https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html">Your first 2D game</a>, Godot documentation</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 5. DEEP DIVE ===================== -->
+<h2 id="deep-dive">5 · The deep dive</h2>
+
+<article>
+  <h3>Getting a Godot game onto consoles: what the W4 donation changes, and what it doesn't</h3>
+  <p class="meta"><span class="label">Godot · publishing</span> Based on announcements of 4 Dec 2026 and the console makers' own pages</p>
+  <p><strong>Why Godot couldn't just "export to Switch".</strong> Godot is open source under the MIT licence, but console SDKs are confidential: you can only see them after signing agreements with Sony, Microsoft or Nintendo. An open-source project can't publish code built on them. So Godot developers have relied on paid companies to port their games, or on <strong>W4 Consoles</strong>, the middleware W4 Games launched in 2024. According to Automaton, its plans started at <strong>$800 a year</strong>, with higher tiers for bigger companies.</p>
+  <p><strong>What changes.</strong> W4 has handed the whole thing (code, tools and infrastructure) to the Godot Foundation. W4 says it represents millions of dollars and five years of work, and it has already helped ship dozens of Godot games on consoles. The Foundation will maintain it and offer it at no cost. It also plans to publish the source of the export templates under the MIT licence, except for parts covered by other licences. W4 stays on as the recommended paid partner for support and consulting. So the software cost of porting drops to zero, and the tool now belongs to a non-profit rather than a company that could change its prices.</p>
+  <p><strong>What doesn't change.</strong> You still have to be an approved developer with each console maker, and that is now the real gate:</p>
+  <ul>
+    <li><strong>Nintendo:</strong> registering on the Nintendo Developer Portal and downloading the tools is free, and you don't need to be a company. You then apply separately for Switch access, and development hardware is an extra cost. You must be an adult.</li>
+    <li><strong>Xbox:</strong> joining ID@Xbox is free, but Xbox has to verify your studio, you sign a confidentiality agreement, and your game concept must be approved. Xbox says to plan for at least two weeks.</li>
+    <li><strong>PlayStation:</strong> access goes through the PlayStation Partners programme, again with forms and an NDA.</li>
+  </ul>
+  <p>Then come certification, age ratings and the work of making the game run well on the hardware. None of that is touched by the donation. And the timing is "some time in 2027", with no date.</p>
+  <p><strong>My reading</strong> (interpretation, not reporting): for a solo developer, this mostly removes a reason to hesitate rather than a big cost. $800 a year was rarely what stopped anyone; console approval and the porting work were. But it matters for engine choice. If you start a Godot project now, a console release in a year or two looks realistic in a way it didn't before, and the tool is now in the community's hands.</p>
+  <p class="why"><strong>Try this in your own project:</strong> if consoles might ever be a goal, design for them early. That means full gamepad support, readable text on a TV from a sofa, and no mouse-only menus. All of that can be tested today on a PC with a controller.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/">Godot Foundation receives donation of console porting technology from W4 Games</a>, Godot Foundation, 4 Dec 2026 (primary)</li>
+    <li><a href="https://automaton-media.com/en/news/open-source-game-engine-godot-to-make-console-porting-tools-free-of-charge-eliminating-fees-of-at-least-800-per-year/">Godot to make console porting tools free of charge, eliminating fees of at least $800 per year</a>, Automaton, 4 Dec 2026 (previous pricing; the article doesn't cite a source for it)</li>
+    <li><a href="https://www.invenglobal.com/articles/29595/w4-games-donates-console-porting-tech-to-godot-foundation-making-console-exports-free">W4 Games donates console porting tech to Godot Foundation</a>, Inven Global (corroboration)</li>
+    <li><a href="https://developer.nintendo.com/faq">Nintendo Developer Portal FAQ</a>, Nintendo (primary: free registration, hardware cost, adults only)</li>
+    <li><a href="https://devdocs.xbox.com/index">Xbox developer docs</a>, Microsoft (primary: ID@Xbox is free, studio verification, concept approval, about two weeks)</li>
+    <li><a href="https://xsolla.com/blog/score-dev-kits-for-xbox-playstation-and-nintendo">Score Dev Kits For Xbox, PlayStation, And Nintendo</a>, Xsolla, 2021 (PlayStation Partners and NDA; older, check current terms)</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://forum.godotengine.org/t/about-official-console-ports/80966">Why does the Godot Foundation not provide FOSS console ports?</a></strong>, Godot Forum (explainer thread). The legal and licensing reasons in plain terms: useful background for this whole story.</li>
+    <li><strong><a href="https://techcrunch.com/2022/08/19/how-w4-plans-to-commercialize-the-godot-game-engine-by-following-red-hats-playbook">How W4 plans to commercialize the Godot game engine by following Red Hat's playbook</a></strong>, TechCrunch, 19 Aug 2022 (article). Where W4 came from, and why giving its console tech away is such a turn.</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 6. INTERESTING FINDS ===================== -->
+<h2>6 · Interesting finds</h2>
+<ul class="finds">
+  <li><strong>The Game Awards are tonight</strong> (10 Dec, Los Angeles), so the results will land overnight for you. Last edition listed the Best Independent Game nominees; I'll cover the indie results next time.</li>
+  <li><strong><a href="https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/">Tom Brewster leaves Shut Up &amp; Sit Down</a></strong> (BoardGameWire, 2 Dec). One of board gaming's best-known reviewers is starting a Patreon-funded channel, Trusty Store, that will cover only a few games a year, in depth. An interesting bet on slow criticism.</li>
+  <li><strong><a href="https://gamedaily.com/games/indie-live-expo-december-2026-titanium-court-grand-prize">INDIE Live Expo: <em>Titanium Court</em> wins the grand prize</a></strong> (GameDaily, 2 Dec). AP Thomson's surreal strategy game topped a Tokyo showcase of more than 150 announcements. A good list to browse for unusual indie games from Japan.</li>
+  <li><strong><a href="https://www.indiedb.com/">IndieDB's Indie of the Year 2026</a></strong>: player nominations are open throughout December on every indie game's page there.</li>
+  <li><strong><a href="https://www.pocketgamer.biz/events/global-game-jam-2027/">Global Game Jam 2027</a></strong> runs 25–31 January, 46 days from now. Individual registration opened on 1 December; check the <a href="https://globalgamejam.org/">site finder</a> for a site near Grenoble or Lyon (Studio M in Grenoble hosted in 2025; no 2027 listing found yet).</li>
+</ul>
+
+<!-- ===================== 7. AROUND GRENOBLE AND LYON ===================== -->
+<h2>7 · Around Grenoble and Lyon</h2>
+
+<article>
+  <h3>Worth a trip: the coming weeks</h3>
+  <p class="meta"><span class="label">Calendar</span> Checked on organizers' pages on 10 Dec 2026</p>
+  <ul class="cal">
+    <li><strong>Tonight, Thu 10 Dec, 19:00 · K fée des jeux, Grenoble</strong> (1 quai Stéphane Jay). Discovery evening for <em>Les Fées Papillon</em>, a new Jeux Opla game by Florent Toscano. Open to walk-ins; no price listed.</li>
+    <li><strong>Fri 11 Dec, 21:00 · Maison des Jeux, Grenoble</strong> (48 quai de France). Weekly open games night for teens and adults, using the association's game library. Free for members, €2 otherwise.</li>
+    <li><strong>Fri 11 – Sun 13 Dec · "5 ans sous les néons", Lyon.</strong> Reminder of last edition's festival: it's this weekend. Check the Saturday-evening price, which the city's page gave two ways.</li>
+    <li><strong>Sat 19 Dec, Sat 2 Jan and Sat 16 Jan, 19:30–23:30 · Les 7 Royaumes, Grenoble</strong> (5 rue Lafayette). <em>Soirée Découverte du Jeu de Rôle</em>: a beginners' RPG evening with rules, character creation and an introduction to campaigns. €5, 8 places, book online. One older listing put a session on Sunday 20 Dec, but the current booking page shows Saturday 19, so check when you book.</li>
+    <li><strong>Mon 14 and Wed 16 Dec, 20:00 · K fée des jeux.</strong> "Open tables" evenings, where you join a table and play with whoever is there. Registration required.</li>
+    <li><strong>25–31 Jan 2027 · Global Game Jam</strong> (see Interesting finds). No Grenoble or Lyon site confirmed yet.</li>
+    <li><strong>12–14 Feb 2027 · Scientific Game Jam, Grenoble.</strong> Teams build a game in a weekend with a PhD student whose research becomes the game's subject. The 2026 Grenoble edition was about board games; the site doesn't yet say whether 2027 will be. Venue not announced; registration form on the site.</li>
+  </ul>
+  <p class="why"><strong>Why it may interest you:</strong> the RPG discovery night is the easiest way to try TTRPGs in person, and the two jams are the closest chances to make a game with other people this winter.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://kfeedesjeux.com/index.php">K fée des jeux: events</a> (primary)</li>
+    <li><a href="https://www.ici-grenoble.org/evenement/soiree-ludique-a-la-maison-des-jeux">Soirée ludique à la Maison des Jeux</a>, ici-grenoble (time, address, price)</li>
+    <li><a href="https://portail.les7royaumes.com/agenda/">Les 7 Royaumes: agenda and booking</a> (primary; dates, prices, places)</li>
+    <li><a href="https://www.lyon.fr/node/952700">5 ans sous les néons</a>, Ville de Lyon</li>
+    <li><a href="https://scientificgamejam.org/">Scientific Game Jam</a> (2027 dates and registration form)</li>
+    <li><a href="https://doctorat.univ-grenoble-alpes.fr/doctoral-college/phd-news/scientific-game-jam-2026-create-a-board-game-based-on-your-thesis-topic-1702154.kjsp">Scientific Game Jam 2026: create a board game based on your thesis topic</a>, Université Grenoble Alpes (2026 board-game edition)</li>
+    <li><a href="https://globalgamejam.org/map/2025?field_address_country_code=FR&amp;field_address_locality=">Global Game Jam 2025 jam sites in France</a> (Studio M Grenoble)</li>
+  </ul></details>
+</article>
+
+<!-- ===================== 8. QUESTION ===================== -->
+<h2>8 · One question to think about</h2>
+<p class="question">Cocktail Games picks two or three games a year out of a thousand, and the "not for sale" showcase celebrates games no publisher would pick. If you knew for certain your next game would never be sold, what would you change about it?</p>
+
+<footer>
+  <p>The Game Loop · Edition #2 · Researched and written by Claude on 10 December 2026. Publication dates are given where the source shows them; community and secondary sources are labelled as such. Calculations (percentages, ratios, days remaining) were run in code. Recommended books were checked against publisher, library or bookshop records.</p>
+</footer>
+</main>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav></body>
+</html>
