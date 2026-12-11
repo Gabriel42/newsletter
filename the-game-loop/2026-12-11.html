@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Friday 11 December 2026</title>
+<style>
+  header{padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid currentColor}
+  h1{line-height:1.2;margin:0 0 4px}
+  .tag{font-style:italic;margin:0}
+  h2{text-transform:uppercase;letter-spacing:.06em;font-size:.9em;margin:36px 0 10px}
+  h3{line-height:1.3;margin:0 0 6px}
+  article{margin:0 0 26px}
+  .meta{font-size:.85em;opacity:.75;margin:0 0 8px}
+  .label{font-size:.75em;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-right:4px}
+  .why{border-left:3px solid currentColor;padding-left:10px;margin:10px 0}
+  details{margin:6px 0;font-size:.9em}
+  summary{cursor:pointer;font-weight:600}
+  details li{margin-bottom:6px}
+  .note{font-size:.85em;opacity:.8}
+  .question{font-style:italic;font-size:1.1em}
+  footer{margin-top:36px;font-size:.8em;opacity:.75}
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=af20acee"></head>
+<body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>The Game Loop — Friday 11 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #3 · about a 10-minute read (plus the Sources and Read more boxes)</p>
+</header>
+
+<!-- 1. HIGHLIGHTS -->
+<h2>1 · The highlights</h2>
+
+<article>
+  <h3>The Game Awards' indie prizes: a veteran studio's long bet, and a support studio's first game</h3>
+  <p class="meta"><span class="label">Indie games</span><span class="label">Awards</span> The Game Awards, night of 10 December 2026 (Paris time: early this morning)</p>
+  <p>Grand Theft Auto VI took Game of the Year, but the two prizes worth a closer look are the indie ones. <strong><em>Mina the Hollower</em></strong>, by Yacht Club Games, won <strong>Best Independent Game</strong> ahead of <em>Big Walk</em>, <em>Cairn</em>, <em>Denshattack!</em> and <em>Mewgenics</em>. It's the studio's second win in this category: <em>Shovel Knight</em> won it at the very first Game Awards in 2014. <strong><em>Orbitals</em></strong>, by the Tokyo studio Shapefarm with publisher Kepler Interactive, won <strong>Best Debut Indie Game</strong> against <em>Dressmaker</em>, <em>Esoteric Ebb</em>, <em>Replaced</em> and <em>Silver Pines</em>.</p>
+  <p><em>Mina</em> is a Game Boy Color-style action-adventure. It raised over $1 million on Kickstarter in 2022, slipped from Halloween 2025 and launched on 29 May 2026 at $19.99. Yacht Club's co-founder Sean Velasco had called it "make-or-break" for the studio, whose <em>Shovel Knight</em> spin-offs never matched the original. <em>Orbitals</em> is a two-player-only, split-screen co-op game for Switch 2, released on 3 September 2026. Its director, Jakob Lundgren, previously designed on Hazelight's <em>A Way Out</em>, <em>It Takes Two</em> and <em>Split Fiction</em>. Reviews disagree about it: Kotaku found it competent but "stuck bouncing back and forth between inspirations".</p>
+  <p class="why"><strong>Why it may interest you:</strong> two opposite ways to make an indie hit won on the same night. One is a deliberately small format, polished for years by an experienced team and paid for by its community. The other takes a genre someone else proved (Hazelight-style co-op) and does it well. When you scope your own game, it's worth knowing which of the two bets you're making. (<em>Esoteric Ebb</em>, which lost the debut prize, is today's "Made by people like you" story.)</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://outputlag.com/news/mina-the-hollower-wins-best-independent-game-at-the-game-awards-2026/">Mina the Hollower Wins Best Independent Game at The Game Awards 2026</a> · Steven Mills · Output Lag · 10 Dec 2026 · news report · the win, other nominees, Shovel Knight's 2014 win</li>
+    <li><a href="https://gametalk.se/en/orbitals-wins-best-debut-indie-game-at-the-game-awards-swedish-director-jakob-lundgrens-shapefarm-takes-the-prize/">Orbitals wins Best Debut Indie Game at The Game Awards</a> · no author named ("Aida", site admin) · GAMETALK.se · 11 Dec 2026 · news report · the win, studio and publisher</li>
+    <li><a href="https://www.cbr.com/game-awards-2026-winners-list/">The Game Awards 2026 Winners: The Full List</a> · Mandi Odoerfer · CBR · 10 Dec 2026 · news report · full nominee lists for both categories</li>
+    <li><a href="https://www.gamesradar.com/games/action-rpg/after-6-years-zelda-like-mina-the-hollower-gets-may-release-date-in-make-or-break-moment-for-shovel-knight-devs/">After 6 years, Zelda-like Mina the Hollower gets May release date</a> · Ashley Bardhan · GamesRadar+ · 6 May 2026 · news report · Kickstarter, delay, release date, price, "make-or-break"</li>
+    <li><a href="https://gameinformer.com/preview/2026/07/07/anime-nostalgia-meets-co-op-puzzle-action">Anime nostalgia meets co-op puzzle action</a> · Eric Van Allen · Game Informer · 7 Jul 2026 · preview · Lundgren's Hazelight work, platform, release date</li>
+    <li><a href="https://kotaku.com/orbitals-review-hazelight-takes-two-split-fiction-switch-2-2000730026">Orbitals: The Kotaku Review</a> · Kenneth Shepard · Kotaku · 1 Sep 2026 · review · the critical verdict and quote</li>
+  </ul>
+  <p class="note">The GOTY result comes from the headlines of several live winners lists; the live pages I could open had not yet been updated with every winner, so I relied on the dedicated articles above for the two indie prizes.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://kotaku.com/orbitals-review-hazelight-takes-two-split-fiction-switch-2-2000730026">Orbitals: The Kotaku Review</a></strong> · Kenneth Shepard · Kotaku · 2026 · review. The strongest case against the award: what a debut owes to the genre it borrows.</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>The people who make D&amp;D and Magic now have a union</h3>
+  <p class="meta"><span class="label">TTRPGs</span><span class="label">Industry</span> Vote counted 4 Dec 2026; reported 5–8 Dec</p>
+  <p>Workers on the <strong>Dungeons &amp; Dragons</strong> team and on <strong>Studio X</strong> (the Wizards of the Coast group behind <em>Magic: The Gathering</em> and <em>Duel Masters</em>) voted to join United Wizards of the Coast, part of the Communications Workers of America (CWA). They join the <em>MTG Arena</em> team, which voted in June with 83% in favour. The drive went public in early October. ICv2 reports that workers cited job security after a Hasbro layoff of 3% of its staff, and wanted guardrails on the use of AI in designing products.</p>
+  <p>Some things are still unknown. Wargamer noted on 8 December that the official labour-board case files didn't yet show the vote count, so the margin isn't public. Wizards hasn't disputed the result. Its president, Dan Ayoub, told staff that "D&amp;D and Studio X begin a new chapter" and that his "door is open". The next step is negotiating a first contract.</p>
+  <p class="why"><strong>Why it may interest you:</strong> this is the biggest union yet in tabletop games, at the company that sets the pace for the whole RPG market. Watch what the first contract says about AI: clauses like that tend to become the reference for smaller publishers and for freelance writers.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://icv2.com/articles/news/view/64041/dungeons-dragons-magic-the-gathering-designers-just-unionized">Dungeons &amp; Dragons, Magic: The Gathering Designers Just Unionized</a> · Jeffrey Dohm-Sanchez · ICv2 · 7 Dec 2026 · news report · vote date, teams, Arena precedent, AI and layoff motives</li>
+    <li><a href="https://www.geekwire.com/2026/dungeons-dragons-and-magic-teams-at-wizards-of-the-coast-officially-vote-to-unionize/">Dungeons &amp; Dragons and Magic teams at Wizards of the Coast officially vote to unionize</a> · Thomas Wilde · GeekWire · 5 Dec 2026 (updated 7 Dec) · news report · Dan Ayoub's statement</li>
+    <li><a href="https://www.wargamer.com/dungeons-and-dragons/union-victory">Dungeons and Dragons and MtG union declares victory – but how close was the vote?</a> · Timothy Linward · Wargamer · 8 Dec 2026 · news report · vote count not yet public, Arena's 83%</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://openlibrary.org/books/OL35097706M/Slaying_the_Dragon">Slaying the Dragon: A Secret History of Dungeons &amp; Dragons</a></strong> · Ben Riggs · 2022 · book (St. Martin's Press). How TSR collapsed and Wizards ended up owning D&amp;D: the company history behind this week's vote.</li>
+  </ul></details>
+</article>
+
+<!-- 2. MADE BY PEOPLE LIKE YOU -->
+<h2>2 · Made by people like you</h2>
+
+<article>
+  <h3><em>Esoteric Ebb</em>: eight years, 1.25 million words, and a month without rent money</h3>
+  <p class="meta"><span class="label">Solo dev</span><span class="label">Narrative design</span> Released 3 Mar 2026 (Raw Fury) · Best Debut Indie nominee, 10 Dec 2026</p>
+  <p>Christoffer Bodegård, in Sweden, made this isometric detective RPG essentially alone. He describes it as a simulation of a D&amp;D campaign with himself as the game master. You play a cleric in a magic city, using modified D&amp;D 5e rules. He kept full creative control and refused to bring in other writers or designers. Once money arrived, he hired freelance artists, a sound designer and composers.</p>
+  <p><strong>The numbers he has given:</strong> about eight years from first sketches to launch. Four years on a first version that he scrapped in 2019 because he couldn't make combat and branching story work together, then two more prototypes that also failed. It came together in 2020–21. The script went from a 300,000-word pitch to roughly 1.25 million words written. He says he had been "burning money since 2022" and, just before the publisher's first advance arrived, couldn't pay his rent. Raw Fury signed the game after a PC Gamer article praised the demo. For the 1.1 patch, he fixed about 704 text and code errors in under four days.</p>
+  <p><strong>How it did:</strong> Valve publishes no sales figures. The game has 10,665 Steam reviews. With the common rule of thumb of 20 to 40 copies per review, that suggests roughly <strong>213,000–427,000 copies</strong> on Steam (my calculation; this method can be off by a factor of two or more). Bodegård himself calls his route "a ridiculously stupid path" and says he would "strongly dissuade" anyone from copying it.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's an honest counterweight to last edition's 94-install launch: a solo game that clearly found an audience, and a creator saying the way he got there was reckless. There's also a practical tool lesson. He wrote all his dialogue in <strong>ink</strong>, inkle's free narrative scripting language, which also runs in Godot (see the Godot corner below).</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamesradar.com/games/rpg/dev-making-planescape-torment-disco-elysium-says-spending-8-years-struggling-to-pay-rent-and-writing-over-1-million-words-for-his-d-and-d-inspired-rpg-was-a-ridiculously-stupid-path">Dev … says spending 8 years struggling to pay rent and writing over 1 million words … was a "ridiculously stupid path"</a> · Austin Wood · GamesRadar+ · 27 Feb 2026 · interview-based news report · timeline, scrapped versions, word counts, rent, Raw Fury signing, quotes</li>
+    <li><a href="https://unity.com/blog/interactive-writing-challenges-for-nonlinear-rpg-design">The challenge of interactive writing: designing a nonlinear RPG like Esoteric Ebb</a> · Christoffer Bodegård · Unity blog · 17 Mar 2026 · primary (developer's own article) · Unity and ink, 704 fixes for patch 1.1</li>
+    <li><a href="https://www.steampageanalyzer.com/games/2057760">How many copies has Esoteric Ebb sold?</a> · no author named · Steam Page Analyzer · date not shown (checked 11 Dec 2026) · third-party estimate · review count, price, release date; the copy estimate is theirs and mine, not official</li>
+    <li><a href="https://www.cbr.com/game-awards-2026-winners-list/">The Game Awards 2026 Winners: The Full List</a> · Mandi Odoerfer · CBR · 10 Dec 2026 · news report · Best Debut Indie nomination</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://unity.com/blog/interactive-writing-challenges-for-nonlinear-rpg-design">The challenge of interactive writing</a></strong> · Christoffer Bodegård · 2026 · developer article. How he tracked more than 3,000 story variables in one flat list, with plain text search and no database. Worth reading before you write any branching dialogue.</li>
+    <li><strong><a href="https://play-unsafe.backerkit.com/preorders">Play Unsafe</a></strong> · Graham Walmsley · first published around 2006; revised 20th-anniversary hardback in 2026 · book. A short classic on improvising at the RPG table: the human version of what <em>Esoteric Ebb</em> simulates.</li>
+  </ul></details>
+</article>
+
+<!-- 3. TABLETOP -->
+<h2>3 · The tabletop table</h2>
+
+<article>
+  <h3>Shut Up &amp; Sit Down answers Tom Brewster, and what it costs to be an independent critic</h3>
+  <p class="meta"><span class="label">Board games</span><span class="label">Critics and media</span> Follow-up to last edition's find · 2–4 Dec 2026</p>
+  <p>Last edition mentioned that Tom Brewster had left Shut Up &amp; Sit Down (SU&amp;SD) to start <strong>Trusty Store</strong>. Since then, both sides have told their version. <strong>Brewster's:</strong> he joined in 2020, became editor in January 2024, and left at the end of September 2026. He says he gave up the editor role because "the role did not afford much control". Being publicly responsible for a direction he didn't agree with was, he says, "an untenable combination". He also criticised how the board game world increasingly blurs sponsored and unsponsored content, and wants to be more candid than SU&amp;SD's "let the work speak" approach.</p>
+  <p><strong>SU&amp;SD's:</strong> Matt Lees, the remaining host, called those comments "damaging and unfair". He says Brewster had considerable creative freedom, though not unlimited authority. When Brewster was struggling around June, he was given an open-ended period of paid creative experimentation, then extra paid transition time when they agreed to part. Lees admits that staying silent about the departure since September "may have appeared dishonest". On sponsorship, he says SU&amp;SD has mostly limited sponsored content to about once a year since 2017. A video about the departure is planned.</p>
+  <p><strong>The economics of Trusty Store:</strong> it's a solo YouTube channel set in a fictional run-down game shop, paid for through Patreon at £3.50 to £8 a month. Brewster told BoardGameWire he needs 600 to 800 paying supporters to match his SU&amp;SD earnings. That's roughly £2,100 to £6,400 a month before Patreon's fees and taxes, depending on the tier mix (my calculation; he hasn't given a monthly figure). The first video is planned for January 2027, and he'd be "best pleased" with five brilliant videos a year.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's a rare look inside how a board game outlet works: who decides what gets covered, how sponsorship is handled, and what happens when an editor's name is on choices he doesn't control. Trusty Store is also a live test of a model: a few hundred people paying directly for a handful of deeply researched reviews, with no sponsors. If the model works, it could change which games get serious criticism.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.wargamer.com/board-games/shut-up-and-sit-down-trusty-store">Board game channel SUSD addresses "inflammatory and unfair" comments from departing editor Tom Brewster</a> · Mollie Russell · Wargamer · 3 Dec 2026 (last updated) · news report · both accounts, Patreon tiers, 600–800 supporters (via BoardGameWire), January start</li>
+    <li><a href="https://www.backseatgamer.com/news/shut-up-sit-down-responds-to-tom-brewsters-exit-statement">Shut Up &amp; Sit Down Responds to Tom Brewster's Exit Statement</a> · no author named · Backseat Gamer · 3 Dec 2026 · news report · timeline (2020, Jan 2024, Sept 2026), Lees's quotes, sponsorship history, "five brilliant videos a year"</li>
+    <li><a href="https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/">Tom Brewster leaves Shut Up &amp; Sit Down after disagreement over business direction</a> · BoardGameWire · 2 Dec 2026 · news report · original announcement (covered last edition)</li>
+  </ul>
+  <p class="note">Wargamer's headline says "inflammatory", but the quote in its text and in Backseat Gamer is "damaging and unfair"; I used the quoted words.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://en.wikipedia.org/wiki/Shut_Up_%26_Sit_Down">Shut Up &amp; Sit Down</a></strong> · Wikipedia · reference. The outlet's history since 2011, its founders and how it grew, useful background before Lees's video comes out.</li>
+  </ul></details>
+</article>
+
+<!-- 4. TECH & AI -->
+<h2>4 · Tech &amp; AI</h2>
+
+<article>
+  <h3>What developers actually use generative AI for, and Google's new tool aimed at the other end</h3>
+  <p class="meta"><span class="label">AI in games</span> GDC breakdown reported 4 Dec 2026 · Google Pillowfort announced 3 Dec 2026</p>
+  <p>Edition #1 gave the headline from GDC's November survey (40% of developers use generative AI, 55% think it harms the industry). New breakdowns show <em>what</em> the users do with it. Among those who use it: research and brainstorming 73%, data analysis and summaries 62%, code generation and debugging 56%, proofreading 42%. Only <strong>11%</strong> use it for promotional images or video, and <strong>8%</strong> for production art or final assets. Opinion has hardened: in 2024 the split was 21% positive and 18% negative, now it's 8% positive and 55% negative. About 63% of the 2,600 respondents live in the US, which may shape the results.</p>
+  <p>The same week, Google Labs announced <strong>Pillowfort</strong>, an experimental, Gemini-based canvas for building playable 2D and 3D games. You can pause the running game, circle or sketch on it, and ask for changes in conversation, then export the project as a ZIP. Ustwo Studios and plai are named as early builders. Google says uploaded data is never used to train its models. Game Developer's report quotes no independent developers, so how well it works on a real project isn't documented yet.</p>
+  <p class="why"><strong>Why it may interest you:</strong> the survey shows developers mostly use AI <em>around</em> the game (thinking, code help), while tools like Pillowfort are aimed at generating the game itself, exactly where developers are most sceptical. That gap between what's marketed and what's used is worth watching, and it's a fair test for your own workflow.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamesradar.com/games/more-game-devs-are-using-gen-ai-compared-to-last-year-but-survey-finds-most-still-think-it-has-a-negative-impact-on-the-industry/">More game devs are using gen AI compared to last year, but survey finds most still think it has a negative impact</a> · Austin Wood · GamesRadar+ · 4 Dec 2026 · news report on the GDC survey · usage breakdown, 2024 vs 2026 attitudes, sample</li>
+    <li><a href="https://www.gamedeveloper.com/pc/google-unveils-another-experimental-ai-game-dev-tool-called-pillowfort">Google unveils another experimental AI game dev tool called Pillowfort</a> · Bryant Francis · Game Developer · 3 Dec 2026 · news report · features, partners, data policy, export</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://www.publishersweekly.com/9780063418561">The AI Con: How to Fight Big Tech's Hype and Create the Future We Want</a></strong> · Emily M. Bender &amp; Alex Hanna · 2025 · book (Harper). The sharpest sceptical case, useful for understanding the 55%.</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>Godot corner: still waiting for 4.8, and a way to write branching dialogue</h3>
+  <p class="meta"><span class="label">Godot</span><span class="label">Learning</span> Checked 11 Dec 2026</p>
+  <p><strong>News:</strong> no stable Godot 4.8 yet. RC 3 (8 December) is still the latest build and was described as the "final snapshot" before an "imminent" stable release, with no date. One thing to plan for if you use C#: the 4.8 .NET build needs .NET 10 or newer.</p>
+  <p><strong>Learning pick: ink in Godot.</strong> If <em>Esoteric Ebb</em> makes you want to try branching dialogue, ink is the free, open-source language inkle made for <em>80 Days</em>. You write it in a plain-text editor (inky), and a runtime plays it in your engine. In Godot there are two community options. <strong>godot-ink</strong> (paulloz) is for Godot 4 and needs the C#/.NET version of Godot. <strong>inkgd</strong> is written in pure GDScript, but its Godot 4 support has no official release yet: you'd use its <code>godot4</code> branch. Its README also says it's slower than the C# runtime. Either way, ink gives you only text and choices, and you build the dialogue UI yourself in Godot.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's a small, contained project for learning Godot: a dialogue box, buttons for choices, and a story file you can write in an evening. It also keeps your writing separate from your code.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/article/release-candidate-godot-4-8-rc-3">Release candidate: Godot 4.8 RC 3</a> · Thaddeus Crews · Godot Engine · 8 Dec 2026 · primary · status, .NET 10 requirement</li>
+    <li><a href="https://www.github.com/paulloz/godot-ink">godot-ink</a> · Paul Joannon (paulloz) · GitHub · date not shown · primary (project README) · Godot 4, C#/.NET requirement</li>
+    <li><a href="https://www.github.com/ephread/inkgd">inkgd</a> · ephread · GitHub · date not shown · primary (project README) · GDScript runtime, godot4 branch, speed caveat</li>
+    <li><a href="https://inkgd.readthedocs.io/en/latest/getting_started/introduction.html">inkgd: introduction</a> · inkgd docs · date not shown · documentation · text-only output, how a story is played</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://github.com/inkle/ink">ink</a></strong> · inkle · GitHub · open-source project. Start with its "Writing with ink" guide, linked from the repository.</li>
+    <li><strong><a href="https://medium.com/game-writing-guide/introduction-to-ink-3e6c224865f8">Introduction to Ink</a></strong> · Jon Ingold · Game Writing Guide (Medium) · article. A gentle start from one of ink's creators.</li>
+  </ul></details>
+</article>
+
+<!-- 5. DEEP DIVE -->
+<h2>5 · Deep dive</h2>
+
+<article>
+  <h3>Steam cancels its February demo festival: what it means for a small developer</h3>
+  <p class="meta"><span class="label">Indie business</span><span class="label">Platforms</span> Valve announcement 30 Nov 2026 · analysis 2–11 Dec</p>
+  <p><strong>What happened (facts).</strong> On 30 November, Valve cancelled the February 2027 Steam Next Fest, the demo festival planned for 22 February–1 March, which for many small games is the biggest moment of visibility before launch. Valve gave three reasons. A big recent increase in games, demos and DLC has caused significant review delays, which get worse before each fest. The fest has grown so large that Valve needs to rework how it runs. And a surge of new developers signing up through Steam Direct is taking longer than usual to onboard. Several outlets report that Valve is aiming at the June 2027 fest.</p>
+  <p><strong>The numbers.</strong> Chris Zukowski (How To Market A Game) counted <strong>7,240 games</strong> in October 2026's Next Fest, up 65% from 4,382 in June 2026 and about 8 times the 887 of June 2023. Alinea Analytics, quoted by Fortune, counts <strong>11,127</strong> games, demos and DLC released on Steam in November, and only 1,925 of them (17%) ever had more than 10 players at once. Alinea expects about 80,000 releases in 2026 against 47,000 in 2025 (+70%). Monthly releases with a generative-AI disclosure rose from about 40 in early 2025 to 230 in November. Valve's manual review, meant to take 3–5 business days, now takes more than 12, according to Fortune. (Percentages and ratios are my calculations from their figures.)</p>
+  <p><strong>Interpretations (not facts).</strong> Rhys Elliott of Alinea calls it "the open-platform model publicly admitting it has hit a scaling wall". Valve itself didn't mention AI. Some players want Steam's $100 fee raised to $1,000–2,000. Elliott warns that would price out first-time developers, and thinks better recommendations are the real fix. Zukowski's own survey of the June fest found that most games above 1,000 wishlists did fine despite the "slop" complaints: the flood hurts the smallest games most.</p>
+  <p><strong>What a small developer can take from it.</strong> The bottleneck has moved from players' attention to Valve's review capacity. A slow review can push back a launch. So: submit builds early, don't hang a launch on a single festival, and build an audience outside Steam (a mailing list, a Discord, local showcases like PIXEL or OctoGônes). Open questions: will June's redesign use curation, recommendations or fees? And will AI-disclosure tags become a filter players actually use?</p>
+  <p class="why"><strong>Why it may interest you:</strong> if you plan to release on Steam, Next Fest is part of the standard playbook, and the playbook just changed. It's also one more sign that "how do players find my game" matters as much as "how do I make it".</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://shacknews.com/article/151510/steam-next-fest-feb-2027-canceled">Valve cancels February 2027 Steam Next Fest to improve future events</a> · Donovan Erskine · Shacknews · 30 Nov 2026 · news report quoting Valve's Steamworks post · the three reasons</li>
+    <li><a href="https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027?l=english">Steam Next Fest: February 2027</a> · Valve · Steamworks documentation · date not shown · primary · original fest dates (22 Feb–1 Mar)</li>
+    <li><a href="https://exputer.com/news/industry/steam-next-fest-february-2027-cancelled/">Valve Cancels Steam Next Fest For February 2027, Aims To Return In June</a> · eXputer · Dec 2026 · news report · June target</li>
+    <li><a href="https://fortune.com/2026/12/02/steam-ai-slop-video-games-independent-developers/">'Afternoon-slop merchants' are flooding Steam</a> · Tatiana Sataua · Fortune · 2 Dec 2026 · news report · Alinea figures, review times, Elliott's quotes, fee debate</li>
+    <li><a href="https://howtomarketagame.com/2026/10/21/how-sloppy-is-the-october-2026-steam-next-fest/">How sloppy is the October 2026 Steam Next Fest?</a> · Chris Zukowski · How To Market A Game · 21 Oct 2026 · data blog · fest sizes 2023–2026</li>
+    <li><a href="https://howtomarketagame.com/2026/07/13/did-ai-slop-ruin-steam-next-fest-june-2026/">Did AI Slop ruin Steam Next Fest June 2026?</a> · Chris Zukowski · How To Market A Game · 13 Jul 2026 · data blog (survey of 119 developers) · smaller games most affected</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://www.penguinrandomhouse.com/books/234876/the-attention-merchants-by-tim-wu/">The Attention Merchants</a></strong> · Tim Wu · 2016 · book (Knopf). A century of fights over scarce attention, and why every open platform ends up curating.</li>
+  </ul></details>
+</article>
+
+<!-- 6. FINDS -->
+<h2>6 · Interesting finds</h2>
+<ul>
+  <li><strong><a href="https://howtomarketagame.com/2026/07/13/did-ai-slop-ruin-steam-next-fest-june-2026/">Did AI Slop ruin Steam Next Fest June 2026?</a></strong> (Chris Zukowski, 13 Jul). The calmer data behind this week's panic: a small survey, but a useful reality check before you give up on festivals.</li>
+  <li><strong><a href="https://www.wargamer.com/dungeons-and-dragons/union-victory">How close was the D&amp;D union vote?</a></strong> (Wargamer, 8 Dec). A careful piece on what is and isn't on the public record yet, including that Hasbro is recruiting a Director of Labor Relations.</li>
+  <li><strong><a href="https://www.inklestudios.com/2022/01/20/ink-official-guide.html">The official ink user's guide</a></strong> (inkle, 2022). Three parts (writing, running, patterns), paid. Only worth it if the free docs hook you.</li>
+</ul>
+
+<!-- 7. LOCAL -->
+<h2>7 · Around Grenoble and Lyon</h2>
+
+<article>
+  <h3>Worth a trip: the coming days and months</h3>
+  <p class="meta"><span class="label">Calendar</span> Checked on organisers' and listing pages on 11 Dec 2026</p>
+  <ul>
+    <li><strong>Tonight, Fri 11 Dec, 21:00 · Maison des Jeux, Grenoble</strong> (48 quai de France). The weekly open games night (reminder from last edition). Free for members, €2 otherwise.</li>
+    <li><strong>Fri 11 – Sun 13 Dec · "5 ans sous les néons", Théâtre de l'Élysée, Lyon</strong> (14 rue Basse Combalot, 7e). Now with the full programme. Friday: professional talks on cultural action and video games in the morning (free, registration required), and a "playformance" evening with five performances, 19:30–22:30 (€6). Saturday: two public round tables, 15:00–18:00, and a live recording of the <em>Silence on joue</em> podcast in the evening. Sunday: <em>Road Trip</em>, a five-hour <em>Euro Truck Simulator 2</em> performance (11:00–16:00), then short talks on odd video game topics. The city's page lists Saturday evening both as free and as €6, so check on the theatre's page.</li>
+    <li><strong>Wed 16 Dec, 19:00 · Game Dev Grenoble, La Turbine.Coop</strong> (5 esplanade Andry Farcy). The monthly meetup of local game developers: project presentations, demos and discussion. Price not listed; sign up through the group's Discord, linked from the listing. A good place to show a Godot prototype.</li>
+    <li><strong>Sat 19 Dec, 19:30–23:30 · Les 7 Royaumes, Grenoble</strong> (5 rue Lafayette). The beginners' RPG discovery night from last edition: €5, 8 places, book online.</li>
+    <li><strong>14–16 May 2027 · OctoGônes 17, Eurexpo, Chassieu (Lyon).</strong> Tickets aren't on sale yet, but two calls are open now: one for independent video game studios to show their game (posted 2 Nov), and <em>La Forge 2027</em> for tabletop RPG prototypes (posted 5 Oct). The deadlines are in the linked news items, so check them soon.</li>
+  </ul>
+  <p class="why"><strong>Why it may interest you:</strong> Wednesday's meetup is the easiest way to meet people making games in Grenoble. OctoGônes's calls are a concrete target if you have a game, digital or tabletop, that could be shown by May.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.ici-grenoble.org/evenement/soiree-ludique-a-la-maison-des-jeux">Soirée ludique à la Maison des Jeux</a> · no author named · ici-grenoble · date not shown (checked 10 Dec 2026) · event listing · time, address, price</li>
+    <li><a href="https://www.lyon.fr/node/952700">5 ans sous les néons</a> · Ville de Lyon · date not shown · event listing · venue, programme, prices, price contradiction</li>
+    <li><a href="https://grenoble-meetups.fr/meetups/2026-12/2026-12-16-game-dev/">Game Dev Grenoble, December meetup</a> · no author named · Grenoble Tech Meetups · date not shown (checked 11 Dec 2026) · event listing · date, time, venue, Discord</li>
+    <li><a href="https://portail.les7royaumes.com/agenda/">Agenda</a> · Les 7 Royaumes · date not shown (checked 10 Dec 2026) · primary · dates, price, places</li>
+    <li><a href="https://www.octogones.org/">OctoGônes</a> · OctoGônes association · news items dated 5 Oct and 2 Nov 2026 · primary · dates, venue, both calls, tickets not yet on sale</li>
+  </ul></details>
+</article>
+
+<!-- 8. QUESTION -->
+<h2>8 · One question to think about</h2>
+<p class="question">Bodegård spent eight years making exactly the game he wanted, alone; Brewster left a famous channel to make five videos a year for a few hundred people; Steam now has more games than it can review. In a world with too much of everything, is the safest strategy to reach as many people as possible, or to matter a lot to a few hundred?</p>
+
+<footer>
+  The Game Loop · Edition #3 · Researched and written by Claude on 11 December 2026, at Gabriel's request. Sources are listed as title · author · outlet · date · type · what they back up. Facts, my calculations and interpretations are labelled; calculations (percentages, ratios, copy estimates, Patreon ranges) were run in code. Recommended books were checked against publisher or library records.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav></body>
+</html>
