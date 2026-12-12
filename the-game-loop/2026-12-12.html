@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Saturday 12 December 2026</title>
+<style>
+  header{padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid currentColor}
+  h1{line-height:1.2;margin:0 0 4px}
+  .tag{font-style:italic;margin:0}
+  h2{text-transform:uppercase;letter-spacing:.06em;font-size:.9em;margin:36px 0 10px}
+  h3{line-height:1.3;margin:0 0 6px}
+  article{margin:0 0 26px}
+  .meta{font-size:.85em;opacity:.75;margin:0 0 8px}
+  .label{font-size:.75em;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-right:4px}
+  .why{border-left:3px solid currentColor;padding-left:10px;margin:10px 0}
+  details{margin:6px 0;font-size:.9em}
+  summary{cursor:pointer;font-weight:600}
+  details li{margin-bottom:6px}
+  .note{font-size:.85em;opacity:.8}
+  .question{font-style:italic;font-size:1.1em}
+  footer{margin-top:36px;font-size:.8em;opacity:.75}
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=af20acee"></head>
+<body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>The Game Loop — Saturday 12 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #4 · about a 10-minute read (plus the Sources and Read more boxes)</p>
+</header>
+
+<!-- 1. HIGHLIGHTS -->
+<h2>1 · The highlights</h2>
+
+<article>
+  <h3>Godot 4.8 is out</h3>
+  <p class="meta"><span class="label">Godot</span><span class="label">Engines</span> Stable release 10 December 2026</p>
+  <p>The wait from the last two editions is over: <strong>Godot 4.8 stable</strong> was published on 10 December, two days after RC 3. Reports of the release notes count about 400 contributors and more than 2,000 commits. The headline features range from a <strong>Trail3D</strong> node for effect trails to an <strong>Android SDK manager</strong> built into the editor, texture streaming, visual shader node groups and an experimental project-wide symbol rename. If you use C#, the .NET version now needs <strong>.NET 10</strong>.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the version you'd start learning on today. Today's deep dive looks at what in 4.8 actually matters to someone getting into Godot, and whether to upgrade an existing project.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/download/archive/4.8-stable/">Download Godot 4.8 (stable)</a> · no author named · Godot Engine · 10 Dec 2026 · primary · release date, platforms</li>
+    <li><a href="https://godotengine.org/releases/4.8/">Godot 4.8 release page</a> · no author named · Godot Engine · date not shown · primary · list and order of headline features</li>
+    <li><a href="https://indietooling.com/posts/godot-4-8-stable">Godot 4.8 is stable, and GDScript projects can upgrade now</a> · no author named ("The Engines Desk") · Indie Tooling · 12 Dec 2026 · news analysis · contributor and commit counts, .NET 10 requirement</li>
+    <li><a href="https://www.linuxcompatible.org/story/godot-48-stable-release-putting-all-the-pieces-together-lands-december-10-2026">Godot 4.8 Stable Release: "Putting All The Pieces Together"</a> · no author named · Linux Compatible · date not shown (checked 12 Dec 2026) · news report · second source for the date and the ~400 contributors / 2,000+ commits</li>
+  </ul>
+  <p class="note">The official announcement article now redirects to the release page, which doesn't show the contributor and commit counts; those come from the two reports above.</p></details>
+</article>
+
+<article>
+  <h3>Camouflaj, the <em>Batman: Arkham Shadow</em> studio, is independent again</h3>
+  <p class="meta"><span class="label">Industry</span><span class="label">Studios</span> Reported 8 Dec 2026</p>
+  <p>In January 2026, Meta's VR cuts left Camouflaj (makers of <em>République</em>, <em>Iron Man VR</em> and <em>Batman: Arkham Shadow</em>) with what Aftermath's sources called "just a handful of employees", and its game projects cancelled. Game Developer now reports that founder <strong>Ryan Payton</strong> negotiated with Meta to take back the company and its key technology. The transfer was completed in April 2026, and the studio says it again employs <strong>more than 30 people</strong>. Its first announced project is a Meta Quest 3 version of <em>Lumines Arise</em>, a work-for-hire adaptation of another studio's game. Payton told Game Developer: "I just felt like we had unfinished business." The article doesn't say how the buy-back was financed.</p>
+  <p class="why"><strong>Why it may interest you:</strong> after two years of closure stories, it's a rare example of a studio surviving its owner's exit. Note how it restarted: not with an original game, but with a port for someone else, which pays the bills while the team rebuilds.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/extended-reality/camouflaj-rises-from-the-ashes-after-near-shutdown-at-meta">Camouflaj rises from the ashes after near-shutdown at Meta</a> · Bryant Francis · Game Developer · 8 Dec 2026 · interview-based news report · buy-back, April 2026 transfer, 30+ staff, <em>Lumines Arise</em>, quote</li>
+    <li><a href="https://aftermath.site/meta-layoffs-camouflaj-batman-arkham-shadow/">Meta Layoffs Hit Batman: Arkham Shadow Studio Camouflaj, Game Projects Canceled</a> · author not shown in my copy · Aftermath · 15 Jan 2026 · news report (anonymous sources) · January layoffs, "a handful of employees", cancelled projects</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>A crowdfunded Pathfinder video game loses its studio</h3>
+  <p class="meta"><span class="label">TTRPG → digital</span><span class="label">Crowdfunding</span> Announced 25 Nov 2026 · no update since</p>
+  <p>BKOM Studios, a Quebec City developer active for nearly 30 years, told backers on 25 November that it "will wind down its operations over the coming months". It was making <strong><em>Pathfinder: Abomination Vaults</em></strong>, a co-op action RPG adapted from Paizo's popular megadungeon campaign, aimed at 2027. Its 2023 Kickstarter raised about <strong>$323,000 from 4,802 backers</strong>, and backers were playtesting it as recently as July. BKOM says its parent company Aonic found no viable path in a difficult market, and that it is working with Aonic and Paizo to find a way to deliver the game. It isn't formally cancelled, but no plan has been announced.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the risk side of the tabletop-to-digital adaptations you enjoyed with <em>Arkham Horror</em>. A licence and a successful campaign don't protect a game when the studio's owner pulls out. If you ever back, or run, a crowdfunded adaptation, ask who owns the code and the licence if the studio closes.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.wargamer.com/pathfinder-abomination-vaults/studio-shut-down">Pathfinder Abomination Vaults videogame on life-support as developers shut up shop</a> · Timothy Linward · Wargamer · 26 Nov 2026 · news report · BKOM statement and quote, backers and amount, Aonic and Paizo, July playtest</li>
+    <li><a href="https://nichegamer.com/pathfinder-abomination-vaults-faces-an-uncertain-future-as-bkom-studios-shuts-down/">Pathfinder: Abomination Vaults faces an uncertain future as BKOM Studios shuts down</a> · author not shown in my copy · Niche Gamer · 26 Nov 2026 · news report · nearly 30 years in Quebec City, market conditions</li>
+    <li><a href="https://rpgmagazine.fr/pathfinder-abomination-vaults-bkom-studios-fermeture/">Pathfinder: Abomination Vaults en danger</a> · author not shown in my copy · RPG Magazine (in French) · 27 Nov 2026 · news report · not formally cancelled, Paizo looking for a solution</li>
+  </ul>
+  <p class="note">The amount raised differs between outlets: Wargamer says $323,000, a Russian site says $347,000 (perhaps including later pledges). I used Wargamer's figure.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://paizo.com/blog/the-abomination-vaults-in-one-big-book">Pathfinder Adventure Path: Abomination Vaults</a></strong> · Ron Lundeen (development), James Jacobs, Vanessa Hoskins and others · Paizo · 2021 as three volumes, 2022 as one hardcover (a 5e version followed in 2024) · campaign book. The megadungeon the game adapts, often recommended as one of Pathfinder 2e's most approachable campaigns.</li>
+  </ul></details>
+</article>
+
+<!-- 2. MADE BY PEOPLE LIKE YOU -->
+<h2>2 · Made by people like you</h2>
+
+<article>
+  <h3><em>Slotbound</em>: a first game, one person, one year, and AI-written code</h3>
+  <p class="meta"><span class="label">Solo dev</span><span class="label">AI in games</span> Released mid-November 2026 · figures shared 20–24 Nov</p>
+  <p>Min Kim, a 28-year-old in South Korea working as Optima Arch, had no game development experience and no industry job. He started <em>Slotbound</em>, a roguelite auto-battler, on 17 October 2025, and funded it with savings from his military service and by selling personal belongings to pay rent. He built it in the <strong>LÖVE</strong> framework (Lua) and says AI coding tools wrote virtually all of the code: first Copilot, then two OpenAI Codex accounts. Some visuals and promotional material were also AI-generated, and Steam's page discloses this. Icons and units came from bought asset packs, and a Reddit volunteer composed the music for free.</p>
+  <p><strong>The numbers he shared:</strong> a free demo about eight months in, peaking at 447 players online on day one and climbing to 2nd in Steam's demo rankings; more than 100,000 wishlists by month 11; launch in mid-November; more than <strong>200,000 copies in six days</strong> and <strong>$1,332,409 gross</strong> in the first week, with 91% positive reviews. His running costs were mostly the two AI subscriptions (about 30,000 won a month each), asset packs and the Steam fee. Posts on Reddit and Threads did little; growth came when the demo went viral, especially through YouTube and in China (about half the Steam reviews are in Chinese).</p>
+  <p><strong>Reading the numbers (my calculations):</strong> "gross" is before Steam's 30% share, refunds, regional pricing and taxes. After Steam's cut alone it's about $933,000. And $1.33 million over at least 200,000 copies is at most about $6.66 per copy, which suggests heavy discounting and low regional prices. It's still a huge result for a first game, but it isn't $1.3 million in his pocket.</p>
+  <p>Kim describes the AI as doing the typing, not the designing: "most of the process was still designing systems, testing builds, fixing bugs", he wrote, along with cutting ideas that weren't fun. Inven adds that he kept a list of rules for the AI, wrote automated tests and built a screen-capture tool to check its output.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the strongest counterexample to the "AI slop" story of yesterday's Steam Next Fest deep dive: a coherent, well-reviewed game where AI did the coding, but one person did the design, testing and marketing. It's also an outlier. Most solo launches look more like the 94-install story from edition #2, and Kim's viral demo is the part no tool can guarantee.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.invenglobal.com/articles/29038/slotbound-sold-200000-copies-made-solo-by-first-time-developer">'Slotbound' Sold 200,000 Copies — Made Solo by First-Time Developer</a> · Doohyun "Biit" Lee · Inven Global · 23 Nov 2026 · interview-based news report · background, start date, tools, costs, demo, wishlists, marketing, his process</li>
+    <li><a href="https://www.gamesradar.com/games/roguelike/a-solo-developers-first-game-made-usd1-3-million-on-steam-in-a-week-despite-gen-ai-use/">A solo developer's first game made $1.3 million on Steam in a week despite gen AI use</a> · Catherine Lewis · GamesRadar+ · 24 Nov 2026 · news report · revenue, copies, 91% positive, Steam AI disclosure, quote</li>
+    <li><a href="https://nichegamer.com/ai-assisted-game-slotbound-sells-over-200000-copies-in-six-days/">AI-assisted game Slotbound sells over 200,000 copies in six days</a> · author not shown in my copy · Niche Gamer · 25 Nov 2026 · news report · LÖVE2D and Lua, "virtually all of the code"</li>
+  </ul>
+  <p class="note">Release date: GamesRadar+ says 13 November, Niche Gamer says 12 November (probably a time-zone difference). All sales figures come from the developer's own screenshots and statements; Valve publishes none.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://www.oreilly.com/library/view/theory-of-fun/9781449363208/">A Theory of Fun for Game Design</a></strong> · Raph Koster · 2004; 2nd edition 2013 · book (O'Reilly). If the code can be generated, the design is what's left: a short, illustrated classic on why some systems stay fun and others go stale.</li>
+  </ul></details>
+</article>
+
+<!-- 3. TABLETOP -->
+<h2>3 · The tabletop table</h2>
+
+<article>
+  <h3>MÖRK BORG bans AI from its third-party licence, and Draw Steel's app finds out how hard the line is to draw</h3>
+  <p class="meta"><span class="label">TTRPGs</span><span class="label">Licences</span><span class="label">AI</span> MÖRK BORG announcement 9 Dec 2026 · Draw Steel Codex row 9–11 Dec</p>
+  <p><strong>MÖRK BORG.</strong> The pitch-black Swedish RPG (by Pelle Nilsson and Johan Nohr, published by Free League) lets anyone publish and sell their own material for it under a free third-party licence, with no cut taken. Since 9 December, that licence and the one for its cyberpunk sibling CY_BORG have a new clause: you can't use generative AI to create the text, art, design or any other part of the material. The announcement put it bluntly: "You gotta get those hands dirty yourself." It applies to new releases; it isn't clear whether older ones are affected, and no definition of "generative AI" has been published. TTRPG Fanatics lists others on the same path: Rowan, Rook and Decard updated its community licence last month, Paizo forbids AI in all third-party material, and Wizards of the Coast bans it in its official products.</p>
+  <p><strong>Draw Steel.</strong> The same week, MCDM (Matt Colville's company, makers of the tactical RPG <em>Draw Steel</em>) ran into the edge of such rules. Its official virtual tabletop app, the <strong>Draw Steel Codex</strong>, is built with the DMHub team, and the part that runs the game's rules is open source on GitHub, with more than 5,700 commits. A freelance designer on Bluesky pointed out that many commits are co-authored by Anthropic's Claude, which they say is the biggest contributor by commit count. That's a claim the outlets haven't independently verified. The repository itself allows AI-assisted contributions if a human has read and understood them. What angered people was the contrast: MCDM's community spaces ban discussion of generative AI. Its community manager apologised for "some double standards" and promised revised guidelines that separate AI-assisted coding from generated art or writing. Nobody suggests the game's art, writing or rules were AI-made. Under Valve's January 2026 rules, behind-the-scenes coding assistance doesn't have to be disclosed on Steam.</p>
+  <p class="why"><strong>Why it may interest you:</strong> together, the two stories show where the tabletop world's line on AI really sits. A total ban is easy to write for a zine licence, where everything is text and art. It gets harder once the product is software, where coding assistants are routine. If you ever publish under a community licence, digital or tabletop, read its AI clause first: it can now decide what tools you're allowed to use.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://morkborg.com/license/">MÖRK BORG Third Party License</a> · Ockult Örtmästare Games and Stockholm Kartell · morkborg.com · date not shown (checked 12 Dec 2026) · primary · the licence terms and the new AI clause</li>
+    <li><a href="https://bsky.app/profile/morkborg.com/post/3n4alirerck2r">"NO ROBOTS ALLOWED" announcement</a> · MÖRK BORG (official account) · Bluesky · 9 Dec 2026 · primary · date, scope (text, art, design), quote</li>
+    <li><a href="https://ttrpgfans.com/mork-borg-generative-ai-ban/">MÖRK BORG Bans Use of Generative AI for Third-Party Products</a> · Jason Volk · TTRPG Fanatics · 10 Dec 2026 · news report · creators, unclear points, other publishers' policies</li>
+    <li><a href="https://ttrpgfans.com/draw-steel-codex-ai-code/">MCDM's Draw Steel VTT Accused of Using AI Code</a> · Jason Volk · TTRPG Fanatics · 11 Dec 2026 · news report · 5,700+ commits, the claim, repository AI policy, MCDM's apology, Valve's rule</li>
+    <li><a href="https://www.geeknative.com/248838/behind-the-draw-steel-codex-vtt-row-lua-mods-ai-commit-history-and-community-rules/">Behind the Draw Steel Codex VTT Row</a> · Andrew Girdwood · Geek Native · 11 Dec 2026 · news analysis · DMHub engine, community-manager statement, planned revised guidelines</li>
+    <li><a href="https://github.com/VerisimLLC/draw-steel-codex">draw-steel-codex</a> · VerisimLLC · GitHub · latest commit 9 Dec 2026 · primary (repository) · what the open-source part contains</li>
+  </ul>
+  <p class="note">One disagreement between sources: Geek Native's weekly roundup describes MCDM as a company that bans AI, while TTRPG Fanatics says MCDM has no official AI policy for its products, only a ban on discussing it in its community spaces. I followed the more specific account.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://morkborg.com/license/">The MÖRK BORG Third Party License</a></strong> · Ockult Örtmästare Games · licence text. One page, plainly written: a good model of what a community licence covers (credits, notices, forbidden content) if you ever write one for your own game.</li>
+  </ul></details>
+</article>
+
+<!-- 4. TECH & AI -->
+<h2>4 · Tech &amp; AI</h2>
+
+<article>
+  <h3>A hidden protest in Ubisoft's new Rayman</h3>
+  <p class="meta"><span class="label">AI in games</span><span class="label">Workers</span> Discovered 7 Dec 2026</p>
+  <p><em>Rayman Legends: Retold</em>, Ubisoft's remake released in early December, contains a hidden audio message. On PS5 or PC, if you turn on the screen-narration accessibility option, pause a level and enter a directional code, a voice reads a short speech. It says developers are people, not numbers ("Devs are people, and without devs, there are no games"), that AI will never match the passion people put into games, and it asks Ubisoft to reconsider ending remote work. A player, Got4n, found it on 7 December, and Kotaku confirmed it works. Nobody knows who added it.</p>
+  <p>The context: Ubisoft is reportedly building an AI-focused games studio called Motherbrain, laid off more staff last month, and <em>Vertical Slice</em> reported that CEO Yves Guillemot wants employees to justify <em>not</em> using AI tools. Ubisoft has denied that last point. It says it encourages teams to explore AI, adding: "This doesn't mean that projects are required to use generative AI." It hadn't commented on the hidden message itself.</p>
+  <p class="why"><strong>Why it may interest you:</strong> beyond the anecdote, it's a sign of how far the AI argument now runs inside big studios. For a solo or small developer, the question isn't imposed from above: you get to choose. Next to <em>Slotbound</em> and MÖRK BORG, it's a third answer this week to "who decides how AI is used?"</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://kotaku.com/someone-hid-an-anti-ai-speech-in-ubisofts-new-rayman-game-devs-are-people-and-without-devs-there-are-no-games-2001005663">Someone hid an anti-AI speech in Ubisoft's new Rayman game</a> · Zack Zwiezen · Kotaku · 7 Dec 2026 · news report · discovery, trigger, transcript and quote, Motherbrain, <em>Vertical Slice</em> report, layoffs</li>
+    <li><a href="https://www.gamedeveloper.com/pc/ubisoft-developers-sneak-anti-ai-message-into-new-rayman-title">Ubisoft developers sneak anti-AI message into new Rayman title</a> · Imran Khan · Game Developer · 8 Dec 2026 · news report · accessibility-narration trigger, platforms, remote-work plea</li>
+    <li><a href="https://games.gg/news/rayman-legends-retold-hidden-anti-ai-message/">Rayman Legends Retold hidden anti-AI message</a> · Eliza Crichton-Stuart · games.gg · 8 Dec 2026 · news report · Ubisoft's statement on AI use and the denial</li>
+  </ul>
+  <p class="note">Outlets give different release days (1 or 3 December), so I wrote "early December".</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://www.hachettebookgroup.com/titles/jason-schreier/play-nice/9781538725429/">Play Nice: The Rise, Fall, and Future of Blizzard Entertainment</a></strong> · Jason Schreier · 2024 · book (Grand Central Publishing). How decisions made far above the teams shape what a big studio makes, from someone who interviewed more than 300 of its staff.</li>
+  </ul></details>
+</article>
+
+<!-- 5. DEEP DIVE -->
+<h2>5 · Deep dive (and Godot corner)</h2>
+
+<article>
+  <h3>Godot 4.8 for someone getting into Godot: what changes, and should you upgrade?</h3>
+  <p class="meta"><span class="label">Godot</span><span class="label">Learning</span> Based on the 10 Dec release and analysis published 12 Dec</p>
+  <p><strong>What a learner will notice (facts).</strong> Most of 4.8's big features (3D trails, texture streaming, mixed-reality containers) won't touch a first 2D project. A few changes will. <strong>New projects run the game inside the editor by default</strong> (the "docked" game view), instead of a separate window; existing projects keep their setting. While the game runs, you can now <strong>move, resize and rotate 2D elements</strong> in the game view to try out layouts. <strong>Label and RichTextLabel can shrink text to fit</strong> their box, within minimum and maximum sizes, which saves fiddly UI code. GDScript <strong>warnings now underline only the faulty part of a line</strong>, and there's an experimental tool to rename a symbol across the whole project. Every project also gets a built-in <strong>fullscreen toggle</strong> (Alt+Enter) by default. If you target phones, the editor can now download and set up the Android and Java SDKs for you.</p>
+  <p><strong>What can break (facts).</strong> Opening an older project in 4.8 rewrites some of its files, so make a backup or a version-control branch first. A few GDScript patterns are no longer allowed: a script can't inherit from its own inner class, and a triple-quoted string used as a comment now triggers a warning. Editor plugins that add main screens are most at risk, since those screens became docks. <strong>For C#</strong>, you need .NET 10, and Indie Tooling notes that Visual Studio 2022 stops at .NET 9, so you'd need Visual Studio 2026 (or another editor).</p>
+  <p><strong>Interpretation (mine and Indie Tooling's).</strong> If you're <em>starting</em>, start on 4.8: tutorials written for 4.x still apply, and you get the friendlier defaults. If you have a GDScript project, upgrade on a copy, run a full play-through and an export, then switch. If you're close to a release, or rely on C# with an older toolchain, wait for 4.8.1, which hasn't been dated yet. Open question: when will the free console-porting tools from W4 (edition #2) be available for 4.8 projects? The donation said "2027", with no version yet.</p>
+  <p><strong>Learning pick: Learn GDScript From Zero.</strong> GDQuest's free, open-source app teaches programming in GDScript from scratch, in interactive lessons that run in the browser or as a desktop app (Windows, macOS, Linux). It's compatible with Godot 4. It's aimed at people who have never programmed, so if you already code in another language, skim it in an evening to learn GDScript's syntax and habits, then go back to the official "Your first 2D game" tutorial from edition #2. The app's last listed release dates from 2023, but the GDScript basics it teaches haven't changed.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it's the moment to install a fresh version and start a small project without carrying old habits, and the in-editor game view plus self-sizing labels make the first UI experiments less painful. A good first test: the ink-based dialogue box from yesterday's Godot corner, built on 4.8.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/releases/4.8/">Godot 4.8 release page</a> · no author named · Godot Engine · date not shown · primary · auto-sizing labels, symbol rename, game view, migration-guide advice</li>
+    <li><a href="https://godotengine.org/article/dev-snapshot-godot-4-8-dev-1/">Dev snapshot: Godot 4.8 dev 1</a> · no author named in my copy · Godot Engine · date not shown (July 2026 per the download archive) · primary · docked game view default for new projects only</li>
+    <li><a href="https://indietooling.com/posts/godot-4-8-stable">Godot 4.8 is stable, and GDScript projects can upgrade now</a> · no author named ("The Engines Desk") · Indie Tooling · 12 Dec 2026 · news analysis · breaking changes, file rewrite on opening, .NET 10 and Visual Studio 2026, fullscreen toggle, upgrade advice, 4.8.1 undated</li>
+    <li><a href="https://gdquest.itch.io/learn-godot-gdscript">Learn GDScript From Zero</a> · GDQuest · itch.io · date not shown · primary (app page) · free, open source, Godot 4 compatible, platforms</li>
+    <li><a href="https://www.github.com/GDQuest/learn-gdscript/releases">Releases: GDQuest/learn-gdscript</a> · GDQuest · GitHub · latest listed release 7 Nov 2023 · primary · last release date</li>
+  </ul></details>
+  <details><summary>Read more</summary><ul>
+    <li><strong><a href="https://gdquest.github.io/learn-gdscript/">Learn GDScript From Zero (browser version)</a></strong> · GDQuest · free interactive app. Opens straight in the browser; the desktop version on itch.io has crisper text.</li>
+  </ul></details>
+</article>
+
+<!-- 6. FINDS -->
+<h2>6 · Interesting finds</h2>
+<ul>
+  <li><strong><a href="https://github.com/VerisimLLC/draw-steel-codex">The Draw Steel Codex source code</a></strong> (GitHub). Whatever you think of the row, it's an unusual chance to read the open-source rules code of a commercial virtual tabletop, written in Lua, the same language as <em>Slotbound</em>.</li>
+  <li><strong><a href="https://ttrpgfans.com/mork-borg-generative-ai-ban/">The list of RPG publishers with AI policies</a></strong> (TTRPG Fanatics, 10 Dec). A quick map, at the end of the MÖRK BORG article, of who bans what: useful before you pick a system to write for.</li>
+</ul>
+
+<!-- 7. LOCAL -->
+<h2>7 · Around Grenoble and Lyon</h2>
+
+<article>
+  <h3>Worth a trip: this weekend and the next ten days</h3>
+  <p class="meta"><span class="label">Calendar</span> Checked on organisers' and listing pages on 12 Dec 2026</p>
+  <ul>
+    <li><strong>Today and tomorrow, Sat 12 – Sun 13 Dec · FLOP, the Festival du Jeu d'Oullins-Pierre-Bénite</strong> (Gymnase Maurice-Herzog, 54 rue Jacquard, Oullins-Pierre-Bénite; reachable by metro B). Second edition, run by the town and the Opale association: board games, RPGs, miniatures and card games over about 1,000 m², with tournaments, game authors and illustrators to meet, a second-hand shop and a bar. <strong>Free.</strong> Hours: the town's page says Saturday 10:00–21:00 and Sunday 10:00–19:00; a family listing says 10:00–19:00 both days, so trust the town's page.</li>
+    <li><strong>Every Tuesday 20:30 and Friday 21:00 · Jeux en Société, Grenoble</strong> (ADAJE, 5 rue de l'Ancien Champ de Mars, 1st floor). A board game club running since 2003, aimed at keen players; its recent nights featured <em>Tzolk'in</em>, <em>Race for the Galaxy</em> and <em>Darwin's Journey</em>. Newcomers can just come, but be on time: the door is locked. Membership is €24 for 2026 (needed for its weekend events).</li>
+    <li><strong>Mondays 14 and 21 Dec, 20:00 · "Soirée tables ouvertes", K fée des jeux, Grenoble</strong> (on the quays of the Isère). Open-table games nights at the games café from edition #2.</li>
+    <li><strong>Wed 16 Dec, 19:00 · Game Dev Grenoble, La Turbine.Coop</strong> (reminder from yesterday). The monthly local developers' meetup; a good place to show a first Godot 4.8 prototype.</li>
+    <li><strong>Sat 19 Dec, 16:00–19:00 · Lyon Game Dev, café meetup "en mixité choisie"</strong> (Velcroc, 18 quai Général Sarrail, Lyon 6e). Free, places limited, registration required. It's reserved for people who are less visible in game development (women, LGBT and queer people, people of colour, disabled and neurodivergent people), as an alternative to the association's usual meetups, which it says take place on the first Thursday of the month. Its page says both "Saturday 21 December" and 19/12/2026; 19 December is the Saturday, but check before going.</li>
+  </ul>
+  <p class="why"><strong>Why it may interest you:</strong> FLOP is the easiest tabletop outing this weekend (free, and Lyon is close), and the Grenoble club is a regular table if you want to play heavier games with people who know them well.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.oullinspierrebenite.fr/evenements/festival-du-jeu-2026/">Festival du jeu 2026</a> · Ville d'Oullins-Pierre-Bénite · published 13 Nov 2026 · primary · dates, hours, address, free entry, Opale</li>
+    <li><a href="https://lyon.citycrunch.fr/que-faire-a-lyon-ce-week-end-20-idees-de-sorties-les-11-12-et-13-decembre-2026/2026/12/11/">Que faire à Lyon ce week-end ? 20 idées de sorties</a> · no author named · Lyon CityCrunch · 11 Dec 2026 · listing · FLOP name, metro B, 1,000 m², authors, tournaments</li>
+    <li><a href="https://lyon.familycrunch.fr/que-faire-a-lyon-ce-week-end-avec-les-enfants-nos-8-idees-pour-les-12-et-13-decembre-2026/">Que faire à Lyon ce week-end avec les enfants ?</a> · no author named · Lyon FamilyCrunch · date not shown (about 10 Dec 2026) · listing · the conflicting hours</li>
+    <li><a href="https://jeuxensociete.fr/">Jeux en Société</a> · the association · date not shown (news posted up to 5 Dec 2026) · primary · days, times, address, newcomers, recent games</li>
+    <li><a href="https://www.helloasso.com/associations/jeux-en-societe">Jeux en société (HelloAsso)</a> · the association · date not shown · primary · founded 2003, 2026 membership €24</li>
+    <li><a href="https://www.kfeedesjeux.com/">K fée des jeux</a> · the café · date not shown (checked 10 Dec 2026) · primary · open-table nights 14 and 21 Dec</li>
+    <li><a href="https://grenoble-meetups.fr/meetups/2026-12/2026-12-16-game-dev/">Game Dev Grenoble, December meetup</a> · no author named · Grenoble Tech Meetups · date not shown · event listing · date, time, venue</li>
+    <li><a href="https://www.helloasso.com/associations/lyon-game-dev">Lyon Game Dev (HelloAsso)</a> · the association · date not shown · primary · meetup details, date contradiction, regular meetup rhythm</li>
+  </ul></details>
+</article>
+
+<!-- 8. QUESTION -->
+<h2>8 · One question to think about</h2>
+<p class="question">This week, one developer let AI write nearly all his code and designed everything himself; one RPG banned AI from every word and drawing; and someone inside Ubisoft hid a protest in a game. If AI wrote your code but every rule, level and balance choice was yours, would you call the game handmade? And where would you draw your own line: at the code, the art, the words, or nowhere?</p>
+
+<footer>
+  The Game Loop · Edition #4 · Researched and written by Claude (scheduled run) on 12 December 2026. Sources are listed as title · author · outlet · date · type · what they back up. Facts, my calculations and interpretations are labelled; calculations (revenue after Steam's share, revenue per copy) were run in code. Recommended books were checked against publisher or library records.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav></body>
+</html>
