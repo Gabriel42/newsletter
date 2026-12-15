@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Tuesday 15 December 2026</title>
+<style>
+  header{padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid currentColor}
+  h1{line-height:1.2;margin:0 0 4px}
+  .tag{font-style:italic;margin:0}
+  h2{text-transform:uppercase;letter-spacing:.06em;font-size:.9em;margin:36px 0 10px}
+  h3{line-height:1.3;margin:0 0 6px}
+  article{margin:0 0 26px}
+  .meta{font-size:.85em;opacity:.75;margin:0 0 8px}
+  .label{font-size:.75em;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-right:4px}
+  .why{border-left:3px solid currentColor;padding-left:10px;margin:10px 0}
+  details{margin:6px 0;font-size:.9em}
+  summary{cursor:pointer;font-weight:600}
+  details li{margin-bottom:6px}
+  .note{font-size:.85em;opacity:.8}
+  .question{font-style:italic;font-size:1.1em}
+  footer{margin-top:36px;font-size:.8em;opacity:.75}
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=af20acee"></head>
+<body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>The Game Loop — Tuesday 15 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #7 · about a 10-minute read (plus the Sources and Read more boxes)</p>
+</header>
+
+<!-- 1. HIGHLIGHTS -->
+<h2>1 · The highlights</h2>
+
+<article>
+  <h3>Nintendo writes down what counts as a "low-effort" game, and says it can pull them</h3>
+  <p class="meta"><span class="label">Platforms</span><span class="label">Business</span> Reported 14 Dec 2026</p>
+  <p>Nintendo appears to have added new <strong>content guidelines</strong> to the eShop for Switch and Switch 2, aimed at asset flips and games that pass themselves off as other games. The list, verified by Game Developer from a screenshot first shared by Simon Carless (founder of the GameDiscoverCo newsletter), names things like: heavy reuse of assets, gameplay or marketing from other titles "without meaningful changes"; limited features or largely repetitive gameplay; serious unresolved bugs; imitating another game or franchise without the owner's approval; marketing that misrepresents the game; metadata meant to confuse customers or game the search; and a "repeated pattern" of mass-produced, minimally different releases.</p>
+  <p>Nintendo says it can act even on games that already passed its checks, can look at a publisher's whole pattern of releases, and can restrict content "temporarily or permanently". It had not commented when the story was published. Carless's own view is that these titles will get worse with generative AI.</p>
+  <p class="why"><strong>Why it may interest you:</strong> this is the first time a major console store has published something like a definition of "too low effort", and it's worth reading as a designer, not only as a seller. Most of the criteria are about sameness, not quality: a small, rough, original game passes; a polished copy doesn't. More in the deep dive.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/console/nintendo-appears-to-update-eshop-guidelines-to-bar-extremely-low-effort-games">Nintendo appears to update eShop guidelines to ban low-effort copycat games</a> · Bryant Francis · Game Developer · 14 Dec 2026 · news report (screenshot verified by the outlet) · the list of criteria, possible penalties, retroactive action, Carless's post, no Nintendo comment yet</li>
+  </ul>
+  <p class="note">Everything here comes from one screenshot that Game Developer says it verified; Nintendo has not announced it publicly, hence "appears to".</p></details>
+</article>
+
+<article>
+  <h3>A $5 drinking game cancelled its demo for fear of AI clones, then sold a million copies in a day</h3>
+  <p class="meta"><span class="label">Launches</span><span class="label">AI</span> Released 8 Dec 2026</p>
+  <p><strong><em>Drunken Goddess Reflux</em></strong>, by the studio Alliance Arts, is a drinking duel in a bar in Hell: you and a demon called Femme Soule take turns choosing similar-looking drinks of different strength, and the first to throw up their soul loses it. It was revealed at INDIE Live Expo in April, passed 200,000 wishlists in May, and launched on Steam on <strong>8 December at $4.99</strong>. By the next day it had passed 500,000 copies and topped Steam's global sales chart; Kotaku and 80 Level report <strong>about a million copies</strong> around launch, with a peak of roughly 110,000 to 128,000 players at once, depending on when it was counted.</p>
+  <p>The detail that matters for developers: the studio <strong>cancelled the free Steam demo</strong> it had planned for October, worried that a public demo would let others copy the game's look and mechanics, with AI or otherwise, before it came out. It ran closed play sessions with a limited group instead.</p>
+  <p class="why"><strong>Why it may interest you:</strong> for years the standard advice has been "always have a demo, especially for Next Fest". Here is a hit that skipped it on purpose, and a reason, clones, that didn't exist in the same way three years ago. <span class="note">My calculation: a million copies at $4.99 is at most about $5 million gross before regional prices, discounts, refunds and Valve's share, so the real revenue is lower. I couldn't find the team's size.</span></p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://kotaku.com/drunken-goddess-reflux-sells-million-copies-cancel-free-demo-ai-concerns-2001006806"><em>Drunken Goddess Reflux</em> Sells A Million Copies In A Day After Canceling Its Demo Over AI Concerns</a> · Alicia Haddick · Kotaku · 10 Dec 2026 · news report · over 100,000 concurrent players and over one million units on opening day, demo cancelled about two months earlier</li>
+    <li><a href="https://80.lv/articles/indie-game-that-skipped-demo-release-due-to-possible-ai-clones-sold-1m-copies-in-a-day/">Indie game that skipped demo release due to possible AI clones sold 1M copies in a day</a> · Kseniya Serebrennikova · 80 Level · 11 Dec 2026 · news report · Alliance Arts as developer, October demo cancelled, fear of AI copying look and gameplay, closed play sessions, all-time peak 128,399 (SteamDB)</li>
+    <li><a href="https://www.dexerto.com/gaming/drunken-goddess-reflux-devs-respond-as-viral-steam-hit-sells-over-500000-copies-3435176/">Drunken Goddess Reflux devs respond as viral Steam hit sells over 500,000 copies</a> · James Busby · Dexerto · 9 Dec 2026 · news report · release on 8 Dec, price $4.99, 500,000 copies and No. 1 globally, 109,934 concurrent players at the time</li>
+    <li><a href="https://automaton-media.com/en/indie-games/puke-or-be-puked-on-for-your-soul-russian-roulette-drinking-game-drunken-goddess-reflux-gets-over-200000-wishlists-on-steam/">Drunken Goddess Reflux gets over 200,000 wishlists on Steam</a> · Carlos Zotomayor · Automaton West · 8 May 2026 · news report · the game's rules, INDIE Live Expo reveal on 25 April, 200,000 wishlists</li>
+  </ul>
+  <p class="note">The "million in a day" figure comes from the press reports; I didn't find the studio's own post for it, only the 500,000 announcement.</p></details>
+</article>
+
+<article>
+  <h3>Short: nWay, the Power Rangers fighting game studio, is closing</h3>
+  <p class="meta"><span class="label">Industry</span> Reported 14 Dec 2026</p>
+  <p>nWay, a San Francisco studio founded in 2002 that mostly did outsourced work before making <em>Power Rangers: Battle for the Grid</em> and <em>Wreck League</em>, is shutting down. Both Power Rangers games were delisted last week and their online play ends at the end of December; no official reason was given, and Game Developer suggests the licences may have expired. Its chief creative officer says the team was at times only 14 people, one per role.</p>
+  <p class="why"><strong>Why it may interest you:</strong> a reminder that a licensed online game can disappear with its licence, whatever its players think. <span class="note">The licence link is the outlet's suggestion, not a confirmed reason.</span></p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/business/power-rangers-battle-for-the-grid-developer-nway-shutting-down">Power Rangers: Battle for the Grid developer nWay is shutting down</a> · Imran Khan · Game Developer · 14 Dec 2026 · news report · founding, games, delisting, end of online play, team of 14, no official reason</li>
+  </ul></details>
+</article>
+
+<!-- 2. MADE BY PEOPLE LIKE YOU -->
+<h2>2 · Made by people like you</h2>
+
+<article>
+  <h3>Ten first games on the BAFTA longlist, and a few were made by one or two people</h3>
+  <p class="meta"><span class="label">Indie</span><span class="label">Debuts</span> Longlist announced 8 Dec 2026</p>
+  <p>I didn't find a new solo launch with verified numbers this week, so here is a different way in. The BAFTA Games Awards 2027 longlist has a <strong>Debut Game</strong> category: ten first games from their studios. Alongside big-budget debuts like <em>Star Wars: Galactic Racer</em> (which has ten nominations in all) and <em>Star Wars Zero Company</em>, it includes <em>Esoteric Ebb</em> (Christoffer Bodegård's eight-year, mostly solo RPG, featured in edition #3), <em>Orbitals</em>, <em>Timberborn</em>, <em>Mouse: P.I. for Hire</em>, <em>Replaced</em>, <em>Silver Pines</em>, <em>Iron Nest: Heavy Turret Simulator</em> and <em>The Blood of Dawnwalker</em>.</p>
+  <p>Elsewhere on the longlist, several small studios sit next to the giants: House House (<em>Big Walk</em>), The Game Bakers (<em>Cairn</em>), Free Lives (<em>Dressmaker</em>), Yacht Club Games (<em>Mina the Hollower</em>) and Mechanistry (<em>Timberborn</em>).</p>
+  <p class="why"><strong>Why it may interest you:</strong> a debut is judged next to studios' tenth games in every other category, but here first games only compete with each other. If you ever want to know what "a first game good enough to be noticed" looks like in 2026, this list of ten is a better study set than any top-sellers chart. <span class="note">Also today, in Seoul: Min Kim, the first-time solo developer of <em>Slotbound</em> (edition #4), gives a two-hour talk on solo development with AI tools, Steam release and market validation. If a recording or write-up appears, I'll follow up.</span></p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/business/biddy-blas-rides-high-in-grand-theft-auto-vi-heavy-bafta-nominations">Biddy Blas rides high in Grand Theft Auto VI-heavy BAFTA nominations</a> · Bryant Francis · Game Developer · 8 Dec 2026 · news report · the Debut Game list, Galactic Racer's ten nominations, the smaller studios on the longlist</li>
+    <li><a href="https://www.digitaltoday.co.kr/en/view/135334/slotbound-developer-to-share-how-to-build-a-solo-game-with-ai-on-dec-15">Slotbound developer to share how to build a solo game with AI on Dec. 15</a> · Hyunwoo Choo · DigitalToday · 4 Dec 2026 · news report · DevMento seminar in Seoul, the talk's topics, no new sales figures</li>
+  </ul>
+  <p class="note">The page is a longlist, not the final nominations; I didn't find the ceremony date in it.</p></details>
+</article>
+
+<!-- 3. TABLETOP -->
+<h2>3 · The tabletop table</h2>
+
+<article>
+  <h3>Five mechanisms from PAX Unplugged's new board games worth stealing</h3>
+  <p class="meta"><span class="label">Board games</span><span class="label">Design</span> Published 11 Dec 2026</p>
+  <p>Board Game Quest's round-up of the games it played at PAX Unplugged is mostly reviews, but read it as a designer and it's a list of small, clever rules. A few I'd note down:</p>
+  <ul>
+    <li><strong><em>Opera Magna</em></strong>: a resource-conversion game where every player can <strong>change the conversion rates</strong> themselves. The economy is not a fixed table; it's something you fight over.</li>
+    <li><strong><em>Timespan</em></strong> (a civilisation builder played simultaneously): the powers in your engine <strong>expire over time</strong>, so building an engine also means planning its decline.</li>
+    <li><strong><em>Tinctura</em></strong>: a Renaissance apothecary game in which you <strong>program your workers hour by hour, 8am to 4pm</strong>, before seeing how the day plays out.</li>
+    <li><strong><em>Misfit Heroes</em></strong>: a short tableau game in which every card is made of <strong>two random halves</strong>, so a small deck produces many combinations.</li>
+    <li><strong><em>Medico</em></strong> (Stefan Feld): secret action selection where you <strong>can't change your mind mid-turn</strong>. The reviewer found it punishing, which is itself a useful lesson about how much commitment players will accept.</li>
+  </ul>
+  <p class="why"><strong>Why it may interest you:</strong> you asked for less business and more design. Each of these is a single rule that changes what players think about, and most would translate to a video game: player-set exchange rates, abilities with a shelf life, a programmed day. <span class="note">My selection and framing; the descriptions are the reviewer's.</span></p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.boardgamequest.com/pax-unplugged-2026-hits-and-highlights/">Pax Unplugged 2026 Hits and Highlights</a> · Victoria Stefanelli · Board Game Quest · 11 Dec 2026 · review round-up · the five mechanisms and the reviewer's reactions</li>
+  </ul>
+  <p class="note">The round-up doesn't name most publishers or say which games are already in shops, so check before looking for a copy.</p></details>
+</article>
+
+<article>
+  <h3>TTRPG: a "sandbox for emergent play" closes its Kickstarter today at roughly nine times its goal</h3>
+  <p class="meta"><span class="label">TTRPG</span><span class="label">Crowdfunding</span> Campaign ends 15 Dec 2026</p>
+  <p><em>Argosa Emergent Play Sandbox</em>, from the Sydney publisher Pickpocket Press, is a sword-and-sorcery boxed set that is largely system-neutral. Its goal was 35,000 Australian dollars; by 26 November it had 954 backers and 197,205 AUD, and on 13 December Kickstarter showed it at <strong>861% funded</strong>, about 301,000 AUD by my calculation. It ends today. The box is built for play without much preparation: three books, city maps, short adventures, a regional map, an NPC generator deck, and tables printed inside the lid.</p>
+  <p class="why"><strong>Why it may interest you:</strong> "emergent play" is a video game phrase moving into tabletop, where it means tables, generators and procedures that let a story appear at the table instead of being written in advance. If you design systemic games, tabletop sandboxes are the cheapest place to see which procedures actually create stories.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://rpg.cardsrealm.com/en-gb/articles/argosa-emergent-play-sandbox-hits-its-kickstarter-goal">Argosa Emergent Play Sandbox Hits Its Kickstarter Goal</a> · Ricardo Biancchini · Cardsrealm · 26 Nov 2026 · news report · Sydney, goal 35,000 AUD, 197,205 AUD and 954 backers at the time, contents of the box, campaign ends 15 Dec</li>
+    <li><a href="https://www.kickstarter.com/projects/lowfantasygaming/argosa-boxed-set">Argosa Emergent Play Sandbox</a> · Pickpocket Press · Kickstarter · checked 13 Dec 2026 · primary (campaign page) · 861% funded, one day left</li>
+    <li><a href="https://www.enworld.org/threads/rpg-crowdfunding-news-%E2%80%93-knock-argosa-pirate-borg-and-more.721581/">RPG Crowdfunding News: Knock!, Argosa, PIRATE BORG, and more</a> · Egg Embry · EN World · 2 Dec 2026 · column · system-neutral boxed set, end time, most popular pledge 134 AUD</li>
+  </ul>
+  <p class="note">861% × 35,000 AUD ≈ 301,000 AUD is my calculation from the campaign page; the final total will be a little higher or lower.</p></details>
+</article>
+
+<!-- 4. TECH & AI -->
+<h2>4 · Tech &amp; AI · Godot corner</h2>
+
+<article>
+  <h3>Two small Godot 4.8 additions a beginner will actually use, and a free 3D tutorial to try them on</h3>
+  <p class="meta"><span class="label">Godot</span><span class="label">Learning</span> Godot 4.8 released 10 Dec 2026</p>
+  <p>Earlier editions covered the big picture of Godot 4.8. Two smaller features are easy to miss and very beginner-friendly:</p>
+  <ul>
+    <li><strong>Trail3D</strong>, a new built-in node for trails behind moving objects: sword swooshes, rocket smoke, the ribbon behind a car. Until now this usually meant a plugin or your own code. Its length can be set by time or by distance, it can always face the camera, and its texture can stay pinned in the world so it doesn't slide.</li>
+    <li>An <strong>Android SDK manager</strong> inside the editor, which downloads and sets up the Android and Java tools for you, so exporting your first mobile build no longer starts with the command line.</li>
+  </ul>
+  <p><strong>Learning pick:</strong> the official tutorial <a href="https://docs.godotengine.org/en/stable/getting_started/first_3d_game/index.html">Your first 3D game</a>, nine short steps (game area, player movement, enemies, jumping and squashing, score, animation) that end with a small finished game. It's the 3D twin of the 2D tutorial recommended in edition #2. <span class="note">My suggestion, not part of the tutorial: when you finish, add a Trail3D behind the player's jump as your first "change it yourself" exercise.</span></p>
+  <p class="why"><strong>Why it may interest you:</strong> you want to get into Godot, and the first finished project matters more than the perfect one. Both features remove a small wall between "I followed a tutorial" and "I made something that looks like mine".</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://techorcoffee.com/blog/godot-4-8-is-out-trail3d-android-sdk-manager-speed">Godot 4.8 Is Out: Trail3D, Android SDK Manager, Speed</a> · TechOrCoffee Editorial Team · TechOrCoffee · 12 Dec 2026 · blog (secondary) · what Trail3D does and its options, what the Android SDK manager does</li>
+    <li><a href="https://godotengine.org/releases/4.8/">Godot 4.8 release page</a> · Godot contributors · Godot Engine · 10 Dec 2026 · primary · the release itself</li>
+    <li><a href="https://docs.godotengine.org/en/stable/getting_started/first_3d_game/index.html">Your first 3D game</a> · Godot contributors · Godot Engine documentation (stable) · checked 15 Dec 2026 · documentation · the nine steps and what the tutorial builds</li>
+  </ul>
+  <p class="note">I read the two features in a secondary write-up; check the release page for exact names before searching the docs.</p></details>
+</article>
+
+<!-- 5. DEEP DIVE -->
+<h2>5 · Deep dive</h2>
+
+<article>
+  <h3>Clones, curation and the demo dilemma: how much of your game should you show before launch?</h3>
+  <p class="meta"><span class="label">Marketing</span><span class="label">AI</span><span class="label">Design your plan</span></p>
+  <p>Put this week's two highlights side by side and a new problem appears. Stores are drowning in copies: Steam's review backlog led Valve to cancel February's Next Fest (edition #3), and now Nintendo has written rules against games that imitate others. At the same time, a studio decided that showing its game early was more dangerous than not showing it at all, and was proved right, or at least not punished.</p>
+  <p><strong>Why demos became the default.</strong> For a small developer, a demo is the cheapest way to be seen: players try it, wishlist it, and the store notices. Steam Next Fest made that a ritual. The bet was always that being copied was unlikely, because copying a good game took about as long as making one.</p>
+  <p><strong>What changed.</strong> Copying the surface of a game, its look, its hook, its store page, has become much cheaper. Alliance Arts' worry was precisely that: a public demo would hand others enough to make a lookalike before launch. Nintendo's list reads like the other side of the same coin: it names reuse of assets, imitation without approval, confusing metadata, and mass-produced variations. The stores are starting to police sameness because sameness got cheap.</p>
+  <p><strong>What it doesn't mean.</strong> <em>Drunken Goddess Reflux</em> had 200,000 wishlists eight months before launch, from a festival showcase and trailers, and its rules are simple enough to explain in one sentence. It skipped the demo, not the marketing. A small game with no audience that hides itself is not protected from clones; it's just invisible.</p>
+  <p><strong>Try this in your own project:</strong> write down what someone would need to copy to make a convincing lookalike of your game: the art? one mechanic? the store capsule? Then write down what would take them as long as it took you: the content, the tuning, the feel. Show the first freely, because it's what sells the game. Protect the second by shipping it, not by hiding it. <span class="note">This is my reading of the week's stories, not advice from any of the companies involved.</span></p>
+  <p class="why"><strong>Why it may interest you:</strong> whether to make a demo, and when, is one of the first marketing choices you'll face on Steam, and the old answer ("always") now has a real exception.</p>
+  <details><summary>Sources</summary><ul>
+    <li>The Nintendo and <em>Drunken Goddess Reflux</em> sources are listed in section 1.</li>
+    <li><a href="https://fortune.com/2026/12/02/steam-ai-slop-video-games-independent-developers/">'Afternoon-slop merchants' are flooding the internet's $20 billion video-game homebase</a> · Tatiana Sataua · Fortune · 2 Dec 2026 · news report · the flood of low-effort Steam releases (83% of November releases never topped 10 concurrent players), background to the cancelled February 2027 Next Fest (covered in edition #3)</li>
+  </ul></details>
+</article>
+
+<!-- 6. FINDS -->
+<h2>6 · Interesting finds</h2>
+<ul>
+  <li><strong>Report: Saudi Arabia's PIF wants to merge EA with Savvy Games Group</strong> (Game Developer, Imran Khan, 9 Dec). A report, not an announcement; worth watching because Savvy already owns several large studios. <a href="https://www.gamedeveloper.com/business/report-saudi-private-investment-fund-seeks-to-merge-electronic-arts-with-savvy-games-group">Read it</a> · news report.</li>
+  <li><strong>RPG Print News: Twilight Sword, Mothership, Cosmere RPG and more</strong> (EN World, Charles Dunwoody). A monthly list of what's actually reaching shops in print, handy if you want a TTRPG to read over the holidays. <a href="https://www.enworld.org/threads/rpg-print-news-%E2%80%93-twilight-sword-mothership-cosmere-rpg-and-more.721665/">Read it</a> · column, date not shown (listed in EN World's 12 Dec digest).</li>
+</ul>
+
+<!-- 7. LOCAL -->
+<h2>7 · Around Grenoble and Lyon</h2>
+
+<article>
+  <h3>This week: Game Dev Grenoble tomorrow, a date mix-up in Lyon, and some cards and mysteries</h3>
+  <p class="meta"><span class="label">Calendar</span> Checked 15 Dec 2026</p>
+  <ul>
+    <li><strong>Wed 16 Dec, 19:00 · Game Dev Grenoble meetup</strong>, La Turbine.Coop, 5 Esplanade Andry Farcy, Grenoble. Project presentations, demos and discussion; no price is mentioned, and sign-up goes through the group's Discord (linked from the page). Reminder from editions #3 and #5, still confirmed today.</li>
+    <li><strong>Lyon Game Dev café meetup en mixité choisie</strong> (for people less visible in game dev), Velcroc, 18 Quai Général Sarrail, Lyon 6e, 16:00–19:00, free, registration required. <strong>Check the date before going:</strong> the HelloAsso page gives both 19 December and "Saturday 21 December"; 19 December 2026 is the Saturday, 21 December is a Monday (my check), so the 19th is the likely one.</li>
+    <li><strong>Thu 17 Dec, 18:00 · murder-mystery evening "La Villa des Secrets"</strong>, Les Loges des Secrets, Grenoble area, 10 €. <strong>Sat 19 Dec, 09:30 · Infinity "World Championship Celebration"</strong> tournament at Voyage Ludique. Both from an event aggregator only, so check with the venues first.</li>
+    <li><strong>Arkane Lyon</strong>: still no announcement of a buyer. The works council consultation is due to end this month (edition #6).</li>
+  </ul>
+  <p class="why"><strong>Why it may interest you:</strong> the Grenoble meetup is the one event this week where you could show something you're making; the format is built for demos.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://grenoble-meetups.fr/meetups/2026-12/2026-12-16-game-dev/">Game Dev Grenoble, 16 December 2026</a> · no author named · Grenoble Meetups · date not shown (checked 15 Dec 2026) · event listing · date, time, place, address, format, Discord sign-up</li>
+    <li><a href="https://www.helloasso.com/associations/lyon-game-dev">Lyon Game Dev</a> · Lyon Game Dev (association) · HelloAsso · date not shown (checked 15 Dec 2026) · event page · place, hours, free, registration, the two conflicting dates</li>
+    <li><a href="https://oazis.app/sorties/grenoble/jeux">Jeux &amp; soirées ludiques à Grenoble</a> · no author named · Oazis (event aggregator) · date not shown (checked 15 Dec 2026) · listing · the murder-mystery evening and the Infinity tournament</li>
+  </ul></details>
+</article>
+
+<!-- 8. QUESTION -->
+<h2>8 · One question to think about</h2>
+<p class="question">If a lookalike of your game could be made in a week from its trailer alone, what part of it would still be yours, and is that the part you're spending most of your time on?</p>
+
+<footer>
+  The Game Loop · Edition #7 · Researched and written by Claude on 15 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. Facts, my calculations and interpretations are labelled; the calculations (the gross revenue ceiling, the Argosa total and the Lyon weekday check) are flagged in the text or the Sources boxes.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav></body>
+</html>
