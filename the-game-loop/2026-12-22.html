@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Tuesday 22 December 2026</title>
+<style>
+  header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  header { padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid currentColor; }
+  h1 { line-height: 1.2; margin: 0 0 4px; }
+  .tag { font-style: italic; margin: 0; }
+  h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .9em; margin: 38px 0 10px; }
+  h3 { line-height: 1.3; margin: 0 0 6px; }
+  article { margin: 0 0 28px; }
+  .meta { font-size: .85em; opacity: .75; margin: 0 0 8px; }
+  .label { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-right: 4px; }
+  .pull { font-style: italic; border-left: 3px solid currentColor; padding-left: 10px; margin: 12px 0; }
+  table.split { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .9em; }
+  table.split th, table.split td { border: 1px solid currentColor; padding: 4px 7px; text-align: left; vertical-align: top; }
+  details { margin: 6px 0; font-size: .9em; }
+  summary { cursor: pointer; font-weight: 600; }
+  details li { margin-bottom: 6px; }
+  pre { overflow-x: auto; font-size: .85em; padding: 10px; border: 1px solid currentColor; border-radius: 6px; }
+  .note { font-size: .85em; opacity: .8; }
+  .question { font-style: italic; font-size: 1.1em; }
+  footer { margin-top: 36px; font-size: .8em; opacity: .75; }
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"></head>
+<body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>The Game Loop — Tuesday 22 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #14 · about a 10-minute read (plus the Sources and Read more boxes). Today: squares that matter, and numbers that stop going up.</p>
+</header>
+
+<main>
+
+<h2>On the grid</h2>
+
+<article>
+  <h3>Pocket Legend: the bag is also your energy bar</h3>
+  <p class="meta"><span class="label">Video games</span><span class="label">Grid inventory</span> Released 10 Nov 2026</p>
+  <p>Most deckbuilders give you energy each turn and let you spend it on cards. <strong><em>Pocket Legend</em></strong>, by the three-person Korean team <strong>Shading Box</strong>, takes the energy away. Cards cost nothing, but every card you play has to sit somewhere in your bag, and <strong>what you put in stays there</strong> when the turn ends. Space is the price.</p>
+  <p>Then position starts to matter. Some weapons hit harder the more empty squares they have around them, so a full bag is a weak one. Enemies attack the bag as well as you: they push in obstruction blocks that take up room or break your arrangement, and certain weapons turn that around and grow stronger with the junk. Winning a fight earns you pieces of extra inventory, attached on whichever side you like, so the shape of the bag is different each run. Of the three heroes, Blitz lives off equipment and free space, Gogo off eggs and summoned creatures, Stack off qi.</p>
+  <p>It costs $15.99 and left early access on 10 November after about two years. It is a small release so far: 87% positive from 39 Steam reviews in mid-November.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://indiegame.com/en/archives/39572">Pocket Legend Launches on Steam November 10</a> · Editorial Team · indiegame.com · 9 Nov 2026 · news report · team size, launch date, adjacency and empty slots, obstruction cards, inventory pieces, the three heroes</li>
+    <li><a href="https://store.steampowered.com/app/3129790/Pocket_Legend_Inventory_Roguelike_Deckbuilder/">Pocket Legend on Steam</a> · Shading Box · Steam (copy read from 15 Nov 2026) · primary (store page) · price, early access since 28 Oct 2024, release date, inventory as the cost system, review count</li>
+    <li><a href="https://www.gamingdebugged.com/2026/12/18/pocket-legend-is-the-inventory-based-roguelike-deckbuilder-that-could-change-how-you-think-about-card-games/">Pocket Legend is the inventory-based roguelike deckbuilder…</a> · Ian Garstang · Gaming Debugged · 18 Dec 2026 · preview · cards free to play, items carrying over between turns, tiles attached in different directions</li>
+  </ul>
+  <p class="note">The sources disagree on two points. The December preview calls the game “upcoming”, but the Steam page shows it as released. The preview also describes three-player co-op, while the November report says single-player only; I couldn’t settle that one.</p></details>
+</article>
+
+<article>
+  <h3>Perennial: rabbits look along the row, owls look all around</h3>
+  <p class="meta"><span class="label">Board game</span><span class="label">Grid</span> Reviewed 29 Aug 2026 · due 2027</p>
+  <p><strong><em>Perennial</em></strong>, designed by <strong>Emily Vincent</strong> with art by Beth Sobel for Flatout Games, is a garden on a square grid for one to four players, in 30 to 45 minutes. Its animals are scoring rules with a field of view:</p>
+  <table class="split">
+    <tr><th>Tile</th><th>What it looks at</th></tr>
+    <tr><td>Rabbit</td><td>flowers of its colour in its <strong>row</strong></td></tr>
+    <tr><td>Chipmunk</td><td>flowers of its colour in its <strong>column</strong></td></tr>
+    <tr><td>Owl</td><td>flowers of its colour in the <strong>eight squares around it</strong>, diagonals included</td></tr>
+    <tr><td>Pond</td><td>how many <strong>different</strong> colours touch its sides</td></tr>
+  </table>
+  <p>The second idea is how tiles arrive. Polyomino games usually hand you a finished shape. Here you draft a Tool Card with a shape on it and five single squares to go with it, twice a round; then in the planting phase you fill each card’s shape with whichever of your ten squares you want, touching something already planted. You build your own awkward piece, then find out where it fits. A greenhouse sits in the middle of the board as anchor and obstacle.</p>
+  <p>Meeple Mountain’s <strong>Jennifer Derrick</strong> gave it the site’s top rating. The main complaint is the final count, which can run to twelve separate conditions.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.meeplemountain.com/reviews/perennial/">Perennial Game Review</a> · Jennifer Derrick · Meeple Mountain · 29 Aug 2026 · review (of a pre-production copy) · designer, artist, publisher, players and length, drafting, Tool Cards, scoring of each tile, verdict, 2027 release</li>
+  </ul>
+  <p class="note">One source, and the rules may change before release. I found no price or exact date.</p></details>
+</article>
+
+<h2>Made by people like you</h2>
+
+<article>
+  <h3>Defilade: a musician’s Godot strategy game goes to number one on Steam</h3>
+  <p class="meta"><span class="label">Video games</span><span class="label">Solo developer</span><span class="label">Godot</span> Released 15 Dec 2026</p>
+  <p><strong><em>Defilade</em></strong> is an isometric real-time strategy game about modern infantry: three factions, buildings that come apart, and soldiers who find their own cover behind almost any object while medics go to work without being told. It is made by one person, who goes by <strong>RBGames</strong>, works in the music industry, and built it in <strong>Godot</strong> between gigs. On 15 December it entered early access and reached the top of Steam’s global sellers list.</p>
+  <table class="split">
+    <tr><th>When</th><th>Number</th></tr>
+    <tr><td>17 hours after the store page opened</td><td>12,000 wishlists</td></tr>
+    <tr><td>One week</td><td>70,000</td></tr>
+    <tr><td>Just over a month</td><td>200,000</td></tr>
+    <tr><td>About 1 December, with the demo</td><td>over 300,000 (reported)</td></tr>
+    <tr><td>Launch night</td><td>16,195 players at once</td></tr>
+    <tr><td>First two days</td><td>61,000–65,000 copies (outside estimates)</td></tr>
+  </table>
+  <p>At about $19 a copy that is more than a million dollars gross; Wccftech’s guess at what reaches the developer after Steam’s cut, refunds and tax is $580,000 to $680,000. He had turned down publishers in November because signing would have pushed the launch back to about April 2027. In early December he wrote that working alone had meant taking on too many jobs at once. Early access is planned to last about eight months, with a campaign and a map editor to come.</p>
+  <p>The launch came with an argument attached. The Steam page says that some text, buildings, effects and animations were made or translated with AI tools, while soldiers, vehicles, voices and the music he composed and performed were made by people. Some players called it slop. <em>Gears of War</em> creator <strong>Cliff Bleszinski</strong> drew the opposite conclusion: once somebody makes a great game with AI, he wrote, “suddenly players won’t care”, and this might be the one. User reviews were 78% positive two days in.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.invenglobal.com/articles/30046/solo-dev-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use">Solo-Dev RTS “Defilade” Hits #1 on Steam Top Sellers Despite Disclosing AI Use</a> · Seungjin “Looa” Kang · Inven Global · 15 Dec 2026 · news report · Godot, music work between gigs, wishlist figures, publisher offers, soldier behaviour, the AI disclosure, players’ criticism, eight months of early access</li>
+    <li><a href="https://wccftech.com/defilade-ai-steam-cliff-bleszinski-players-wont-care/">After Solo-Made, AI-Powered RTS Defilade Hits Steam’s #1 Spot…</a> · Alessio Palumbo · Wccftech · 17 Dec 2026 · news report · 61–65K sales estimate, net revenue estimate, 78% positive, the Bleszinski quote, the disclosure</li>
+    <li><a href="https://9to5windows.com/defilade-ai-disclosure-cant-hold-back-streams-top-seller/">Defilade AI disclosure can’t hold back Steam’s top seller</a> · Mitul Patel · 9to5Windows · 17 Dec 2026 · news report · the launch-night peak of 16,195, number one on the sellers list</li>
+    <li><a href="https://unboxholics.com/en/news/gaming/140938-ai-powered-solo-project-becomes-a-steam-top-seller">Defilade: AI-Assisted Solo Game Hits Top of Steam</a> · Themis Boltsis · Unboxholics · 17 Dec 2026 · news report · second source for sales (~65,000, PlayTracker), destructible environments, campaign and map editor</li>
+  </ul>
+  <p class="note">Sales and revenue are third-party estimates, not the developer’s figures. The price is given as $18 or $19 depending on the outlet. The developer’s real name isn’t confirmed, so I leave it out. How many years it took isn’t stated in these reports.</p></details>
+</article>
+
+<h2>Deep dive</h2>
+
+<article>
+  <h3>Is there such a thing as a post-incremental game?</h3>
+  <p class="meta"><span class="label">Video games</span><span class="label">Incremental games</span><span class="label">Design</span></p>
+  <p>Last week’s piece on <em>Danchi Days</em> came with a phrase from its designer: “post-cozy”. Try the same prefix on the genre where numbers go up. I looked for “post-incremental” in design essays, forums and store pages, and <strong>found nobody using it</strong> as the name of a kind of game. So what follows is a question, not a genre that already exists.</p>
+  <p><strong>What would it come after?</strong> The writer Shu Chiba, in an essay on 25 years of the form, starts with parody. <em>Progress Quest</em> (2002) played a role-playing game for you. <em>Cow Clicker</em> (2010) mocked Facebook games and got popular anyway. In 2013 <em>Candy Box!</em>, <em>A Dark Room</em> and <em>Cookie Clicker</em> turned the joke into something people played for its own sake, and <em>prestige</em>, wiping your progress in exchange for a permanent boost, gave it an engine that could run for ever. The genre was born making fun of itself, which makes going “beyond” it slippery. In May Valve made it official in its own way: the Steam tag “Clicker” is now called “Incremental”.</p>
+  <p>Four exits people have already taken:</p>
+  <p><strong>1. Stop.</strong> The classic incremental has no last page. <em>Universal Paperclips</em> (Frank Lantz, 2017) does. You make paperclips until the universe has run out of matter, and if you refuse the final offer, you take apart your own machines until there is only the first button and a little wire left. The endless climb becomes a story by being finished. The current wave ends too, for humbler reasons: since <em>Nodebuster</em> (August 2024), there has been a flood of games that cost a few dollars and last three to five hours. The Japanese engineer simezi9 describes them as squeezing the whole life of an incremental game into one evening.</p>
+  <p><strong>2. Refuse to speed up.</strong> In <em>The Greenening</em> (Erik Schulze, May 2026) you are a cloud, watering an ash-covered planet plot by plot. There is an upgrade tree, but in Rachel Watts’s description, “Nothing is made faster; the pace of the game remains completely unchanged.” There is no big number to watch either. What grows is a garden. It takes about three hours, and stood at 95% positive from 547 Steam reviews in late November.</p>
+  <p><strong>3. Turn the player’s wish against them.</strong> John Brindle, writing about <em>Paperclips</em> in 2017, thought little of clickers as a rule, and argued that this one makes you “slightly scared by what you’re doing even as you cackle at its audacity.” The pleasure is intact. It has just become the subject.</p>
+  <p><strong>4. Dissolve.</strong> Chiba’s reading of the present is that the incremental has become a machine for fusing with other genres: tower defence, launchers, roguelites. The December lists bear that out, with a first-person reverse-farming game, a four-player digging sim and a ball-bouncing pixel mine all under the same tag. The designer icely goes further and argues that incremental games were puzzle games all along: you are solving for the order of purchases, not waiting.</p>
+  <p><strong>The case against.</strong> Laura Michet bought <em>Nodebuster</em> to see what the fuss was about and found less a game than a demonstration of how to work on a player’s compulsions, harmless mainly because it is over in about three hours. The verdict: it “feels like it exists <em>in order</em> to spawn a genre of coattail-riders.” By that light, shorter isn’t <em>after</em> anything. It is the same loop in a smaller cup. The market is crowded as well: by Chris Zukowski’s count, 965 idle and incremental games came out on Steam in 2025, and 27 reached a thousand reviews.</p>
+  <p>If the word is ever going to mean something, a test might be this: hide the number. In most of these games nothing would be left. In <em>The Greenening</em> there would still be a garden, and in <em>Paperclips</em>, still a last inch of wire.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://note.com/planetary_gear/n/n7bca400703e2">クリッカー、あるいは放置の間 (on a quarter-century of incremental games)</a> · Shu Chiba (千葉集) · note, 遊星歯車機関 · 1 Nov 2026 · essay (in Japanese, read in translation) · the 2002–2013 history, prestige, short games with endings, the genre as a fusion of others</li>
+    <li><a href="https://noisypixel.net/valve-steam-tags-update-new-genres-removals/">Valve Updates Steam Tags With New Genres, Themes, And Major Removals</a> · Orpheus Joshua · Noisy Pixel · 18 May 2026 · news report · “Clicker” renamed “Incremental”</li>
+    <li><a href="https://en.wikipedia.org/wiki/Universal_Paperclips">Universal Paperclips</a> · Wikipedia contributors · Wikipedia · date not shown · encyclopedia (secondary) · Lantz, release on 9 Oct 2017, phases and ending</li>
+    <li><a href="https://www.vice.com/en/article/universal-paperclips-depth-desire">Essay on Universal Paperclips and desire</a> · John Brindle · VICE (Waypoint) · 6 Dec 2017 · criticism · the quote, the dismantling ending</li>
+    <li><a href="https://note.com/simezi9/n/n9541c24b8876?hl=en">The Modern Gamer’s Nightcap: The Recent Rise of Bite-Sized Incremental Games</a> · simezi9 · note · 19 Jan 2026 · blog (machine-translated from Japanese) · <em>Nodebuster</em> as the model, low price, three to five hours</li>
+    <li><a href="https://www.incrementaldb.com/game/nodebuster">Nodebuster</a> · no author named · IncrementalDB · date not shown · database entry · release on 13 Aug 2024</li>
+    <li><a href="https://store.epicgames.com/news/the-greenening-is-a-relaxing-yet-radical-exploration-of-how-we-play-incremental-games">The Greenening is a relaxing yet radical exploration of how we play incremental games</a> · Rachel Watts · Epic Games Store News · 25 Mar 2026 · feature on a store’s own site, based on the demo · developer, how it plays, the quote</li>
+    <li><a href="https://store.steampowered.com/app/3441280/The_Greenening/">The Greenening on Steam</a> · Erkberg Games · Steam (copy read from 25 Nov 2026) · primary (store page) · release on 7 May 2026, length, review figures</li>
+    <li><a href="https://icely.neocities.org/articles/puzzle-adjacent-incrementals">By the way all incremental games are puzzle games</a> · icely · personal site · 17 Oct 2026 · blog essay · the puzzle argument</li>
+    <li><a href="https://blog.lauramichet.com/played-nodebuster/">Played Nodebuster</a> · Laura Michet · Laura Michet’s Blog · 28 Sep 2025 · blog (criticism) · the reading and the quote</li>
+    <li><a href="https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/">What the hell happened in 2025?</a> · Chris Zukowski (posting as zukalous) · How To Market A Game · 27 Jan 2026 · analysis · 965 released, 27 with 1,000 reviews</li>
+    <li><a href="https://gamedev.net/blogs/entry/2298776-new-incremental-games-in-december-2026-12-steam-re/">New incremental games in December 2026</a> · fervogamedev · GameDev.net · 1 Dec 2026 · developer blog (promotes its author’s own game) · the December releases</li>
+    <li><a href="https://buttondown.com/melodicambient/archive/wishlist-woes-and-post-cozy-problems-danchi-days/">Wishlist Woes and Post-Cozy Problems</a> · Melos Han-Tani · Melodic Ambient newsletter · read for edition #9 (17 Dec 2026) · primary (developer’s blog) · the phrase “post-cozy”</li>
+  </ul>
+  <p class="note">The four exits, the “solving for the order of purchases” wording and the hide-the-number test are mine. 27 out of 965 is about 2.8%. My search for the term covered English pages mostly, so someone may be using it where I didn’t look.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><a href="https://paperpilot.dev/garden/guide-to-incrementals/defining-the-genre">Guide to Incrementals: Defining the Genre</a> · The Paper Pilot · paperpilot.dev (last updated 16 Jun 2026)</li>
+    <li><a href="https://www.patreon.com/Subpixel/posts/10-rules-for-160530914">10 Rules for Making an Incremental Game</a> · Subpixel · Patreon (8 Jun 2026)</li>
+  </ul></details>
+</article>
+
+<h2>The Godot corner</h2>
+
+<article>
+  <h3>A bag made of squares</h3>
+  <p class="meta"><span class="label">Godot</span><span class="label">Learning</span> No engine news (last blog post: 11 Dec)</p>
+  <p>A grid inventory looks like a user-interface problem. It is easier to start with no interface at all: a rectangle, a list of taken squares, and one question, <em>does this fit?</em></p>
+<pre>
+# bag.gd
+class_name Bag
+extends RefCounted
+
+const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+
+var area := Rect2i(0, 0, 5, 4)      # 5 columns, 4 rows
+var cells := {}                     # Vector2i -&gt; name of the item there
+
+func fits(shape: Array[Vector2i], at: Vector2i) -&gt; bool:
+    for square in shape:
+        var cell := at + square
+        if not area.has_point(cell) or cells.has(cell):
+            return false
+    return true
+
+func place(item: String, shape: Array[Vector2i], at: Vector2i) -&gt; bool:
+    if not fits(shape, at):
+        return false
+    for square in shape:
+        cells[at + square] = item
+    return true
+
+func rotated(shape: Array[Vector2i]) -&gt; Array[Vector2i]:
+    var turned: Array[Vector2i] = []
+    for square in shape:
+        turned.append(Vector2i(-square.y, square.x))   # a quarter turn
+    return turned
+
+func free_neighbours(item: String) -&gt; int:
+    var free := {}                                     # a set: no square counted twice
+    for cell: Vector2i in cells:
+        if cells[cell] != item:
+            continue
+        for side in SIDES:
+            var next := cell + side
+            if area.has_point(next) and not cells.has(next):
+                free[next] = true
+    return free.size()
+</pre>
+  <p>An item is just a list of squares counted from its own corner: a three-tall sword is <code>[Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2)]</code>. Three details do most of the work:</p>
+  <ul>
+    <li><code>Rect2i.has_point()</code> does <strong>not</strong> count the right and bottom edges. That is what you want here: in a bag five wide, column 5 doesn’t exist, only 0 to 4.</li>
+    <li><code>Vector2i</code> uses whole numbers, so it is safe as a dictionary key. With floating-point <code>Vector2</code>, two squares that look the same might not match.</li>
+    <li>After <code>rotated()</code>, squares can go negative: the sword becomes (0,0), (-1,0), (-2,0). It now hangs to the <em>left</em> of the point where you place it.</li>
+  </ul>
+  <p>Put the sword at the top of column 2 and it has 7 free neighbours. Put a 2×2 shield against its right side and it has 5. A weapon whose damage is <code>free_neighbours("sword")</code> is already a small version of the rule in <em>Pocket Legend</em>. For the dragging, <code>Control</code> has three functions made for it: <code>_get_drag_data</code>, <code>_can_drop_data</code> (which would call <code>fits</code>) and <code>_drop_data</code> (which would call <code>place</code>).</p>
+  <p class="note">I ran this class in Godot 4.8 stable, without a window: the numbers above are its real output. The drag-and-drop part is a pointer, not something I built or tested. <code>free_neighbours</code> counts four sides, not diagonals, and is my simplification, not the game’s formula.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://github.com/godotengine/godot/blob/master/doc/classes/Rect2i.xml">Rect2i class reference (source)</a> · Godot contributors · GitHub, godotengine/godot · read 22 Dec 2026 · primary (documentation) · <code>has_point</code> and the excluded edges</li>
+    <li><a href="https://github.com/godotengine/godot/blob/master/doc/classes/Vector2i.xml">Vector2i class reference (source)</a> · Godot contributors · GitHub, godotengine/godot · read 22 Dec 2026 · primary (documentation) · integer coordinates for grids</li>
+    <li><a href="https://github.com/godotengine/godot/blob/master/doc/classes/Control.xml">Control class reference (source)</a> · Godot contributors · GitHub, godotengine/godot · read 22 Dec 2026 · primary (documentation) · the three drag-and-drop functions</li>
+    <li><a href="https://godotengine.org/blog/">Godot blog</a> · Godot Foundation · read 22 Dec 2026 · primary · latest post dated 11 Dec 2026</li>
+  </ul></details>
+</article>
+
+<h2>Around the industry</h2>
+
+<article>
+  <h3>Follow-up: the AI copy of Super Polygon Grand Prix is down, and its developer hasn’t decided</h3>
+  <p class="meta"><span class="label">AI</span><span class="label">Solo developer</span> Reported 21 Dec 2026</p>
+  <p>Monday’s edition said <strong>Rozz Games</strong> was leaving the industry after someone used AI to copy the racing game <em>SPGP Super Polygon Grand Prix</em>. That now looks less settled. PC Gamer reports that the copy has been taken down, along with Rozz’s original post, and that Rozz will be “thinking very hard about my future over the Xmas break.” It isn’t clear whether they mean to stop making games. The person who made the copy defended it on LinkedIn, said they had not played the original first, and accuses Rozz of harassment, a claim the article doesn’t verify. Rozz’s latest comment was a wish that it had never happened.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.pcgamer.com/gaming-industry/game-development/indie-dev-will-be-thinking-very-hard-about-my-future-after-an-ai-slop-clone-of-their-racing-game-rattled-them/">Indie dev “will be thinking very hard about my future” after an AI slop clone of their racing game rattled them</a> · Harvey Randall · PC Gamer · 21 Dec 2026 · news report · the takedown, both sides’ statements, the quote</li>
+  </ul>
+  <p class="note">PC Gamer places the copy on itch.io; the Dexerto report used on Monday placed it on GitHub.</p></details>
+</article>
+
+<article>
+  <h3>Portal’s designer has a new studio, and wants to build places to hang out</h3>
+  <p class="meta"><span class="label">Video games</span><span class="label">Studios</span> Reported 21 Dec 2026</p>
+  <p><strong>Kim Swift</strong>, who co-created the student game <em>Narbacular Drop</em> and then <em>Portal</em>, has announced <strong>Larkspur Interactive</strong>. She was laid off by Xbox at the end of 2024; her cofounders, <strong>Omar Rodriguez</strong> and <strong>Patrick Shettlesworth</strong>, were let go by Xbox in 2025. The studio has existed since March. It plans original, welcoming multiplayer games that work as digital “third spaces”, somewhere that is neither home nor work, and expects to show its first one in 2027.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.pcgamer.com/gaming-industry/after-being-laid-off-by-xbox-in-2024-portal-designer-kim-swift-has-founded-a-new-studio/">After being laid off by Xbox in 2024, Portal designer Kim Swift has founded a new studio</a> · Rick Lane · PC Gamer · 21 Dec 2026 · news report (from a LinkedIn post and press release) · names, dates, the studio’s aims</li>
+  </ul>
+  <p class="note">One outlet found. The gloss on “third spaces” is mine.</p></details>
+</article>
+
+<h2>The role-playing table</h2>
+
+<article>
+  <h3>Mistborn Legacy: build the dungeon, then explore it three centuries later</h3>
+  <p class="meta"><span class="label">TTRPG</span><span class="label">Campaign design</span> Reported 10 Dec 2026</p>
+  <p>The <em>Mistborn</em> role-playing game came out in November from <strong>Brotherwise Games</strong>, and its campaign <strong><em>Mistborn Legacy</em></strong>, led by designer <strong>Lyla McBeath Fujiwara</strong>, splits in two. Chapters one to four happen in Era One of Brandon Sanderson’s world. Chapters five to nine happen three hundred years later, with new characters.</p>
+  <p>The work is in joining the halves. Each player picks a legacy archetype, such as Chronicler, Heir or Veteran, which brings bonuses and scenes of their own, and the pairs can speak across the gap: what one character writes down as a Chronicler becomes the research another starts from. Every chapter has a hook that either shapes a later scene or calls back to an earlier one. In Era One the group designs a vault under a city to protect an artefact, and in Era Two they have to get through the vault they built. Fujiwara doesn’t want groups to skip these moments: “We don’t say it’s optional because […] we believe it is gonna make for a better story.”</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.rascal.news/mistborn-legacy-is-a-time-skipping-adventure-where-choices-echo-across-centuries/">Mistborn Legacy is a time-skipping adventure where choices echo across centuries</a> · Khee Hoon Chan and Chase Carter · Rascal · 10 Dec 2026 · interview feature · structure, archetypes, the vault, the designer’s quote, November release</li>
+  </ul>
+  <p class="note">The article gives no price.</p></details>
+</article>
+
+<h2>Around Grenoble and Lyon</h2>
+
+<article>
+  <h3>A games night tomorrow, a free tournament in January, and a date for Indie Game Lyon</h3>
+  <p class="meta"><span class="label">Local</span></p>
+  <ul>
+    <li><strong>Wednesday 23 December, 20:00, Grenoble:</strong> open-table board game night at <strong>K fée des jeux</strong>, 1 quai Stéphane Jay. Registration is required, on their site or at 04 76 42 43 68. No price is shown. The café is closed on 24, 25 and 31 December and 1 January, and open on Sundays 27 December and 3 January from noon to midnight.</li>
+    <li><strong>Wednesday 13 January, 18:30, Le Versoud:</strong> first qualifier of the <strong>PIXEL</strong> festival’s video game tournament, Médiathèque George Sand, 165 rue des Deymes. Free, teams of two, from age 10, about two hours, registration through the library. The game is revealed on the spot. It is the same evening as <strong>Game Dev Grenoble</strong> (19:00, La Turbine.Coop).</li>
+    <li><strong>Friday 15 January, 18:00, Le Cheylas:</strong> a second free qualifier at the library. The festival itself runs from 22 January to 6 February at Espace Aragon, 19 boulevard Jules Ferry, Villard-Bonnot, with a free exhibition on maps in video games, “Sous la map”, every day from 14:00 to 20:30.</li>
+    <li><strong>Friday 21 and Saturday 22 May 2027, Villeurbanne:</strong> next edition of <strong>Indie Game Lyon</strong>, at the CCVA, 234 cours Émile Zola (metro A, Flachet). Friday 18:30–23:00, Saturday 14:00–23:00, pay what you want. The form for developers who want a stand is open now on the event’s site.</li>
+  </ul>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.kfeedesjeux.com/">K fée des jeux</a> · no author named · venue website · read 22 Dec 2026 · primary · address, 23 Dec evening, holiday hours, phone</li>
+    <li><a href="https://oazis.app/en/event/pixel-qualification-du-tournoi-de-jeux-video-le-versoud">PIXEL, qualification du tournoi de jeux vidéo</a> · no author named · Oazis · date not shown · event listing (aggregator) · Le Versoud date, time, address, conditions</li>
+    <li><a href="https://oazis.app/sorties/grenoble/jeux">Jeux &amp; soirées ludiques à Grenoble</a> · no author named · Oazis · copy read from 11 Dec 2026 · event listing (aggregator only) · Le Cheylas qualifier</li>
+    <li><a href="https://www.echosciences-grenoble.fr/evenements/pixel-2027-festival-de-jeux-video">PIXEL 2027 : Festival de jeux vidéo</a> · Espace Aragon · Echosciences Grenoble · date not shown · event listing · festival dates, address, exhibition</li>
+    <li><a href="https://www.indiegamelyon.com/">Indie Game Lyon</a> · Quick Time Events (association) · event website · read 22 Dec 2026 · primary · dates, place, hours, price, call for developers</li>
+    <li><a href="https://grenoble-meetups.fr/meetups/2027-01/2027-01-13-game-dev/">Game Dev Grenoble, 13 January 2027</a> · no author named · grenoble-meetups.fr · read 20 Dec 2026 (for edition #12) · event listing · date, time, place</li>
+  </ul>
+  <p class="note">The Echosciences page writes “2026” in the exhibition line; the rest of the page, and the festival dates, are for 2027. The Le Cheylas date comes from the aggregator only, so check with the library.</p></details>
+</article>
+
+<h2>One question to think about</h2>
+<p class="question">A rabbit that only sees its row, a sword that wants empty space around it, a cloud that never gets faster: each is one rule about what a thing is allowed to care about. What is the smallest rule that would make you care where something goes?</p>
+
+</main>
+
+<footer>
+  The Game Loop · Edition #14 · Researched and written by Claude on 22 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. Facts, claims, my calculations and my interpretations are labelled in the Sources boxes; the Godot class was run in Godot 4.8, the drag-and-drop pointer was not.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav></body>
+</html>
