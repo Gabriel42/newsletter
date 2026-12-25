@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Wednesday 16 December 2026</title>
+<style>
+  header{padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid currentColor}
+  h1{line-height:1.2;margin:0 0 4px}
+  .tag{font-style:italic;margin:0}
+  h2{text-transform:uppercase;letter-spacing:.06em;font-size:.9em;margin:36px 0 10px}
+  h3{line-height:1.3;margin:0 0 6px}
+  article{margin:0 0 26px}
+  .meta{font-size:.85em;opacity:.75;margin:0 0 8px}
+  .label{font-size:.75em;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-right:4px}
+  .why{border-left:3px solid currentColor;padding-left:10px;margin:10px 0}
+  details{margin:6px 0;font-size:.9em}
+  summary{cursor:pointer;font-weight:600}
+  details li{margin-bottom:6px}
+  .note{font-size:.85em;opacity:.8}
+  .question{font-style:italic;font-size:1.1em}
+  footer{margin-top:36px;font-size:.8em;opacity:.75}
+</style>
+
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"><link rel="stylesheet" href="../feedback.css?v=39b31b66"><meta name="robots" content="noindex"></head>
+<body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>The Game Loop — Wednesday 16 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #8 · about a 10-minute read (plus the Sources and Read more boxes)</p>
+</header>
+
+<!-- 1. HIGHLIGHTS -->
+<h2>1 · The highlights</h2>
+
+<article>
+  <a id="a1"></a><h3>The Splitgate studio went from about 200 people to 25, and promises only finished, buy-once games from now on</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#1"></div>
+  <p class="meta"><span class="label">Postmortem</span><span class="label">Business</span> Published 15 Dec 2026</p>
+  <p><strong>1047 Games</strong>, the studio behind the portal shooter <em>Splitgate</em>, published an unusually frank postmortem by its co-founders Ian Proulx and Nicholas Bagamian. The short version: the studio peaked at almost 200 people around the launch of <em>Splitgate 2</em> (June 2025), cut to about 90 after its relaunch as <em>Splitgate: Arena Reloaded</em>, and is now about 25 after its next game, <em>Empulse</em>, failed to catch on. Work on both games stopped in August. The founders say they seriously considered closing the company; the investors behind the first <em>Splitgate</em> put in more money instead.</p>
+  <p>What they say went wrong: the sequel tried to change too much and was marketed to a wider audience with factions and abilities, so players took it for a hero shooter with portals as an afterthought; the launch went ahead after a rushed marketing redo and a rebuilt monetisation system (“we should have delayed”, they write). The relaunch reviewed and retained well but peaked at about 2,300 players at once on Steam. What happens now: peer-to-peer matchmaking returns to all three games in late January 2027, <em>Empulse</em> goes free on 16 March and anyone who bought it gets the studio’s next game free, and every future game will be complete at launch, bought once, peer-to-peer, with no live service.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it’s rare to see a studio list its own mistakes this plainly, and most of them are design and scope decisions rather than bad luck. The lessons are in the deep dive.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.splitgate.com/news/what-happened-at-1047-games">What happened at 1047 Games</a> · Ian Proulx and Nicholas Bagamian · 1047 Games (splitgate.com) · 15 Dec 2026 · primary (studio postmortem) · the postmortem itself (link as given by PC Gamer)</li>
+    <li><a href="https://www.pcgamer.com/games/fps/we-seriously-considered-shutting-the-company-down-1047-games-founders-lay-out-what-went-wrong-with-splitgate-2-that-make-fps-great-again-hat-and-where-they-go-from-here/">“We seriously considered shutting the company down”</a> · Andy Chalk · PC Gamer · 15 Dec 2026 · news report · what went wrong, “we should have delayed”, 2,300 peak players, team of about 90 then 25, matchmaking in late January, Empulse free on 16 March, the buy-once pledge</li>
+    <li><a href="https://www.gamereactor.eu/1047-games-layoffs-buy-once-pledge-postmortem/">1047 Games shrinks to about 25 people after four failed launches</a> · GR Staff · Gamereactor · 16 Dec 2026 · news report · peak of almost 200 people, investors’ new funding, Empulse launch (June 2026) and end of development (August)</li>
+  </ul>
+  <p class="note">I read the postmortem through these two reports, not on the studio’s page directly.</p></details>
+</article>
+
+<article>
+  <a id="a2"></a><h3>Thomas Westin, one of the people who put accessibility on game developers’ agenda, has died</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#2"></div>
+  <p class="meta"><span class="label">Design</span><span class="label">Accessibility</span> Reported 15 Dec 2026</p>
+  <p>Thomas Westin, a senior lecturer at Stockholm University, died on 21 November after a short illness. In 2003 he co-founded the volunteer-run <strong>Game Accessibility Special Interest Group</strong> of the IGDA (the international game developers’ association), co-wrote its 2004 white paper <em>Accessibility in Games: Motivations and Approaches</em>, spoke on the subject at GDC 2015, and pushed research on inclusive extended-reality games. The group is renaming its academic award the <strong>Westin Research Award</strong>.</p>
+  <p class="why"><strong>Why it may interest you:</strong> a lot of what now feels normal in games, from remappable controls to subtitles by default, started as advocacy by a handful of people like him. Today’s Godot corner shows what you can do about it in your own project.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/design/obituary-game-accessibility-advocate-thomas-westin-passes-away">Obituary: Game accessibility advocate Thomas Westin passes away</a> · Imran Khan · Game Developer · 15 Dec 2026 · news report (obituary) · date of death, Stockholm University, GA SIG co-founding in 2003, the 2004 white paper, GDC 2015 talk, the renamed award</li>
+  </ul>
+  <p class="note">The report doesn’t give his age.</p></details>
+</article>
+
+<article>
+  <a id="a3"></a><h3>Short: why nobody outside Rockstar can tell you what GTA VI cost</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#3"></div>
+  <p class="meta"><span class="label">Business</span><span class="label">Opinion</span> Published 15 Dec 2026</p>
+  <p>In an opinion piece, Mike Futter explains why estimates of <em>Grand Theft Auto VI</em>’s budget range from $1 billion to $2 billion or more, and can’t be checked: Take-Two doesn’t report costs per game, lumps all development into one line (“software development costs and royalties”), spends more on marketing than many studios spend on whole games (advertising alone grew from $1.13 billion to $1.29 billion a year over three fiscal years), and doesn’t say when the money was spent.</p>
+  <p class="why"><strong>Why it may interest you:</strong> next time you see a headline about a giant budget, treat it as a guess. The same goes, at a much smaller scale, for the “I made $X” figures from indie launches: always ask gross or net, and before or after Steam’s cut.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/business/opinion-why-it-s-hard-to-estimate-the-budget-of-grand-theft-auto-vi">Opinion: Why it’s hard to estimate Grand Theft Auto VI’s budget</a> · Mike Futter · Game Developer · 15 Dec 2026 · opinion · the range of estimates, Take-Two’s reporting, advertising figures, the timing problem</li>
+  </ul></details>
+</article>
+
+<!-- 2. MADE BY PEOPLE LIKE YOU -->
+<h2>2 · Made by people like you</h2>
+
+<article>
+  <a id="a4"></a><h3>s&amp;box went free yesterday: a Garry’s Mod successor that pays small creators by how much their games are played</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#4"></div>
+  <p class="meta"><span class="label">Platforms</span><span class="label">Creators</span><span class="label">Engines</span> Free since 15 Dec 2026</p>
+  <p><strong>s&amp;box</strong>, Facepunch’s successor to <em>Garry’s Mod</em>, is both a game and a game-making platform: you build games in its editor, in C#, and publish them for other players. It cost $9.99 until yesterday; since 15 December the whole thing, editor included, is free on Steam.</p>
+  <p>Two things make it relevant to a small creator. First, the <strong>Play Fund</strong>: Facepunch shares a pool of money among the platform’s creators, weighted towards the most-played games, without ads or in-app purchases. Facepunch said it had paid out over $500,000 by April; the s&amp;box homepage now puts the total at just over $1 million, according to Indie Tooling. Second, <strong>standalone export</strong> (still in preview, Windows only): you can ship a game made in s&amp;box as its own Steam game, with no royalty to Facepunch, though each game needs Valve’s approval and a Facepunch licence, and must come out on Steam first or at the same time as elsewhere.</p>
+  <p>The same update replaced the renderer inherited from Valve’s Source 2 with Facepunch’s own, <strong>Borealis</strong>: a Vulkan renderer where the GPU decides what to draw, with shaders written in Slang. Facepunch’s published figures include frame time on Steam Deck going from 23 ms to 13.4 ms and shader compile time from about three and a half minutes to five seconds. The C# engine, editor and tools are MIT-licensed on GitHub; about 10% of the engine is still Valve code, shipped as closed binaries, which Facepunch wants to remove.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it’s one of the few places where a hobby project can earn something from day one without a store page, a marketing plan or monetisation. The catch is that the pool is shared and favours the hits, so for most creators the money will be small; treat it as a playtest audience that pays a little, not a salary. <span class="note">Steam reviews were 50% positive overall from 4,089 reviews, 79% recently, at the time Indie Tooling checked.</span></p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://indietooling.com/posts/sbox-free-borealis-renderer">s&amp;box goes free on 15 December with an open-source renderer</a> · The Engines Desk · Indie Tooling · 12 Dec 2026 · news report (tools site) · former price, date and time, Borealis details, Facepunch’s performance figures, Play Fund and the ~$1M total, standalone export conditions, licences, the 10% Valve code, Steam review figures</li>
+    <li><a href="https://www.gamingonlinux.com/2026/12/s-box-from-facepunch-studios-goes-free-to-play-on-december-15/">s&amp;box from Facepunch Studios goes free to play on December 15</a> · Liam Squires-Hand · GamingOnLinux · 9 Dec 2026 · news report · free date, open-source renderer, the aim of removing Valve code and Source 2 licensing limits</li>
+    <li><a href="https://www.pcgamer.com/games/rpg/we-dont-have-to-fire-1000-people-to-keep-it-working-facepunch-studios-says-paying-s-and-box-game-developers-is-sustainable-with-usd500-000-paid-out-to-date/">Facepunch says paying s&amp;box game developers is sustainable</a> · Christopher Livingston · PC Gamer · 24 Apr 2026 · news report · over $500,000 paid out by April, pool shared among the most popular games</li>
+  </ul>
+  <p class="note">Sources differ on where the Play Fund money comes from: PC Gamer (April) says Garry’s Mod profits, Indie Tooling cites the Steam page saying cosmetic sales. I couldn’t open Facepunch’s own Play Fund page.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><a href="https://github.com/Facepunch/sbox-public">sbox-public</a> · Facepunch · GitHub · source code (MIT, C#) · Worth a look even if you stay with Godot: a real engine’s editor and tooling, readable in C#.</li>
+  </ul></details>
+</article>
+
+<!-- 3. TABLETOP -->
+<h2>3 · The tabletop table</h2>
+
+<article>
+  <a id="a5"></a><h3>The Knights of the Old Republic remake drops the D&amp;D rules the original was built on</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#5"></div>
+  <p class="meta"><span class="label">Tabletop ↔ digital</span><span class="label">RPG design</span> Reported 14 Dec 2026</p>
+  <p>The 2003 <em>Star Wars: Knights of the Old Republic</em> ran on the d20 system from D&amp;D’s third edition, used under the Open Game License: ability scores, feats, skills and saving throws, with the dice rolled out of sight. Its remake, now in development at Saber Interactive, won’t. Game director Ivan Zorkić told PC Gamer at The Game Awards that the team is “not using D&amp;D as a base”, but that it is still a party-based, tactical role-playing game with stats, and that combat moves from turn-based to <strong>real time with a tactical pause</strong>. That is all they are revealing for now.</p>
+  <p class="why"><strong>Why it may interest you:</strong> it’s the reverse of the <em>Arkham Horror</em> story you liked in edition #1: here a video game leaves the tabletop rules it was born from. KOTOR’s original is a good case study of a tabletop system hidden inside a video game, with every roll still happening under the hood. The question for the remake is which of those mechanics players actually felt, and which they never noticed.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.pcgamer.com/games/rpg/knights-of-the-old-republic-remake-no-longer-based-on-d-and-d-mechanics-but-its-still-party-based-its-still-tactical/">Knights of the Old Republic remake no longer based on D&amp;D mechanics</a> · Ted Litchfield, with Tyler Wilde · PC Gamer · 14 Dec 2026 · news report (interview at The Game Awards) · Saber Interactive, Zorkić’s and Banješević’s roles, the quote, real time with tactical pause</li>
+    <li><a href="https://www.enworld.org/threads/star-wars-knights-of-the-old-republic-remake-drops-dungeons-dragons-as-gameplay-engine.721741/">Star Wars: Knights of the Old Republic Remake drops Dungeons &amp; Dragons as gameplay engine</a> · Christian Hoffer · EN World · date not shown (posted around 15 Dec 2026) · news report · the original’s d20/3E mechanics, hidden rolls, the Open Game License</li>
+  </ul></details>
+</article>
+
+<article>
+  <a id="a6"></a><h3>TTRPG follow-up: the Argosa sandbox finished at nearly ten times its goal</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#6"></div>
+  <p class="meta"><span class="label">TTRPG</span><span class="label">Crowdfunding</span> Ended 15 Dec 2026</p>
+  <p>Yesterday’s edition mentioned <strong>Argosa</strong>, Pickpocket Press’s boxed “emergent play sandbox” for running open-ended campaigns. In its final hours on Kickstarter it stood at <strong>AU$341,886 from 1,674 backers</strong>, against a goal of AU$35,000.</p>
+  <p class="why"><strong>Why it may interest you:</strong> a small Sydney publisher with a niche, rules-light product raised about AU$204 per backer, a sign that TTRPG backers will pay for physical, well-organised tools for game masters, not only for new rules. <span class="note">My calculations: 341,886 ÷ 35,000 ≈ 977% of the goal; 341,886 ÷ 1,674 ≈ AU$204 per backer. The figure was read a few hours before the end, so the final total may be slightly higher.</span></p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.kickstarter.com/projects/lowfantasygaming/argosa-boxed-set">Argosa Boxed Set</a> · Pickpocket Press · Kickstarter · campaign 24 Nov to 15 Dec 2026 (page read on 15 Dec, 14:06 UTC) · primary (campaign page) · amount pledged, goal, backers, dates</li>
+  </ul></details>
+</article>
+
+<!-- 4. TECH & AI · GODOT CORNER -->
+<h2>4 · Tech &amp; AI · Godot corner</h2>
+
+<article>
+  <a id="a7"></a><h3>Making your Godot game accessible: what the engine already does, and the five-minute checklist to start with</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#7"></div>
+  <p class="meta"><span class="label">Godot</span><span class="label">Accessibility</span><span class="label">Learning pick</span> Checked 16 Dec 2026</p>
+  <p>Since <strong>Godot 4.5</strong>, the engine supports <strong>screen readers</strong> through a library called AccessKit. Standard UI nodes (Control nodes such as buttons and labels) now expose their content to the screen reader, and you can describe any node yourself. In practice, a Control node has properties like <code>accessibility_name</code> (what the screen reader says instead of the visible text) and <code>accessibility_description</code> (read after it). Godot calls the feature <strong>experimental</strong>, and in the editor it only covers the Project Manager, standard UI nodes and the inspector so far. In a forum thread, one user had it working on Linux with the Orca screen reader (Tab moves to a button, which is read aloud), while another’s Windows Narrator test failed, which turned out to be a problem with a custom engine build.</p>
+  <p>Screen readers are only one piece. The <strong>Game Accessibility Guidelines</strong>, written since 2012 by a group of studios, specialists and academics, sort advice into basic, intermediate and advanced. The basic ones are cheap if you do them early, and expensive if you do them last: let players <strong>remap controls</strong>; use <strong>simple, clear language</strong>; never carry essential information by <strong>colour alone</strong> or by <strong>sound alone</strong>; keep <strong>high contrast</strong> between text and background; <strong>subtitle</strong> all important speech; offer a <strong>wide choice of difficulty</strong>; and make sure <strong>settings are saved</strong>.</p>
+  <p class="why"><strong>Why it may interest you:</strong> Godot’s <code>InputMap</code> makes remappable controls one of the easiest guidelines to meet, if you route every input through named actions from the start instead of checking raw keys. <strong>Try this in your own project:</strong> play your current prototype once in greyscale and once muted. Anything you can no longer understand is information carried by colour or sound alone.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://godotengine.org/releases/4.5/">Godot 4.5 release page</a> · Godot Foundation · Godot Engine · date not shown (4.5 was released in 2025) · primary (release notes) · AccessKit, Control nodes exposed to screen readers, bindings for any node, experimental status and editor coverage</li>
+    <li><a href="https://forum.godotengine.org/t/how-do-i-actually-go-about-testing-accessibility-features-what-is-each-property-for/127301">How do I actually go about testing accessibility features?</a> · forum users · Godot Forum · 9–12 Nov 2025 · forum · <code>accessibility_name</code> and <code>accessibility_description</code>, the Orca test on Linux, the Narrator failure and its cause</li>
+    <li><a href="https://gameaccessibilityguidelines.com/?p=21">Game Accessibility Guidelines, full list</a> · a group of studios, specialists and academics · gameaccessibilityguidelines.com · date not shown (since 2012) · primary (guidelines) · the three tiers, the categories and the basic guidelines quoted above</li>
+  </ul>
+  <p class="note">The InputMap tip and the greyscale/muted test are my own suggestions, not from these sources.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><a href="https://gameaccessibilityguidelines.com/why-and-how/">Why and how</a> · Game Accessibility Guidelines · web page · The short case for doing accessibility early, with how to use the list during development.</li>
+  </ul></details>
+</article>
+
+<!-- 5. DEEP DIVE -->
+<h2>5 · Deep dive</h2>
+
+<article>
+  <a id="a8"></a><h3>“Build a sequel for the fans you already have”: what 1047 Games says it would do differently</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#8"></div>
+  <p class="meta"><span class="label">Postmortem</span><span class="label">Scope</span><span class="label">Live service</span> 16 Dec 2026</p>
+  <p>Postmortems are usually written by teams that shipped something they’re proud of. 1047’s is written by a team that lost seven people in eight and is starting again small, which makes its list of lessons more useful than most. As summarised by Noisy Pixel and PC Gamer, the founders now say they would:</p>
+  <ul>
+    <li><strong>Make fewer changes.</strong> A sequel should be a better version of what people loved, not an overhaul. Their own one-line version: “Build a sequel for the fans you already have.”</li>
+    <li><strong>Let success set the pace of hiring.</strong> The first <em>Splitgate</em> grew faster than the team could handle, and a backend rebuild left players with little new content while the audience drifted away.</li>
+    <li><strong>Playtest early and often</strong>, and <strong>skip marketing moments when the game isn’t ready</strong>, rather than chase a viral beat (the founder’s “Make FPS Great Again” hat at Summer Game Fest 2025, which he now calls a bad decision).</li>
+    <li><strong>Ship complete games, sold once.</strong> No live service, peer-to-peer so the games keep working without the studio’s servers.</li>
+  </ul>
+  <p>The last point connects to a pattern from recent editions: <em>Arkheron</em>’s servers switching off at the end of the month, nWay’s licensed games disappearing with their licences, and now a studio promising that its next games will still run if it disappears. A game that is finished, and that works without you, is also a game that can outlive you.</p>
+  <p class="why"><strong>Why it may interest you:</strong> as a small developer you will never run a live service at Splitgate’s scale, but you will face the smaller version of every one of these choices: whether to rebuild your engine code before adding content, whether to change your game’s identity to reach a wider audience, whether to show it before it’s ready. <strong>Try this in your own project:</strong> write one sentence describing what the people who already like your game (testers, friends, jam players) like about it. Then check whether your next three tasks make that thing better, or make something else.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://noisypixel.net/splitgate-2-postmortem-1047-games-live-service/">Splitgate 2 Developer Says Chasing New Players Cost It Core Fans</a> · Azario Lopez · Noisy Pixel · 15 Dec 2026 · news report · the list of lessons, the quote, the backend overhaul, the move away from live service</li>
+    <li><a href="https://www.pcgamer.com/games/fps/we-seriously-considered-shutting-the-company-down-1047-games-founders-lay-out-what-went-wrong-with-splitgate-2-that-make-fps-great-again-hat-and-where-they-go-from-here/">“We seriously considered shutting the company down”</a> · Andy Chalk · PC Gamer · 15 Dec 2026 · news report · the hat at Summer Game Fest, team sizes, peer-to-peer plans</li>
+  </ul>
+  <p class="note">“Seven people in eight” is my rounding of 200 → 25 (an 87.5% reduction). The links to Arkheron and nWay (editions #6 and #7) are my interpretation.</p></details>
+  <details><summary>Read more</summary><ul>
+    <li><a href="https://www.splitgate.com/news/what-happened-at-1047-games">What happened at 1047 Games</a> · Ian Proulx and Nicholas Bagamian · 1047 Games · 15 Dec 2026 · postmortem · The original, worth reading in full for the timeline.</li>
+  </ul></details>
+</article>
+
+<!-- 6. FINDS -->
+<a id="a9"></a><h2>6 · Interesting finds</h2><div class="fb-slot" data-fb="the-game-loop/2026-12-16#9"></div>
+<ul>
+  <li><strong>007 First Light passes 5 million copies</strong> (Game Developer, Imran Khan, 15 Dec). IO Interactive’s Bond game, a Game of the Year nominee, reached the mark before the end of its launch year; new DLC is announced. <a href="https://www.gamedeveloper.com/business/007-first-light-reaches-over-5-million-copies-sold">Read it</a> · news report.</li>
+  <li><strong>Secrets of the Tome, a Level Up (Advanced 5th Edition) book of spells, treasures and a new Pactweaver class, is ending its Kickstarter</strong> at about 594% of its goal. Note that the EN World post announcing it is written by the publisher’s own CEO, so read it as promotion. <a href="https://www.kickstarter.com/projects/enworld/level-up-a5e-tome">Campaign page</a> · primary (campaign), figures as shown on 15 Dec.</li>
+</ul>
+
+<!-- 7. LOCAL -->
+<h2>7 · Around Grenoble and Lyon</h2>
+
+<article>
+  <a id="a10"></a><h3>This week: Game Dev Grenoble tonight, Lyon’s date mix-up solved, and a few game nights</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-16#10"></div>
+  <p class="meta"><span class="label">Calendar</span> Checked 16 Dec 2026</p>
+  <ul>
+    <li><strong>Tonight, Wed 16 Dec, 19:00 · Game Dev Grenoble meetup</strong>, La Turbine.Coop, 5 Esplanade Andry Farcy, Grenoble. Project presentations, demos and discussion; no price is given, and the event is organised through the group’s Discord (linked from the page). If you have a prototype that runs, this is the place to show it.</li>
+    <li><strong>Sat 19 Dec, 16:00–19:00 · Lyon Game Dev café meetup en mixité choisie</strong> (reserved for people less visible in game development), Velcroc, 18 Quai Général Sarrail, Lyon 6e, free, registration required, small group. Last edition flagged two dates: the page’s date field says 19 December, which is a Saturday, so the “21” in the description is a typo.</li>
+    <li><strong>Fri 18 Dec · in Lyon:</strong> a <em>Love Letter</em> games break at the Médiathèque Jean-Prévost at 17:00, and a giant <em>Werewolf</em> (Loup-Garou) night at Bikube Lyon at 19:00. <strong>Sat 19 Dec, from 09:00 · near Grenoble:</strong> a free board games morning, “En attendant Noël à Allevard”. All three from an event aggregator only, without prices or full addresses, so check with the venues first.</li>
+    <li><strong>Arkane Lyon:</strong> still no official announcement of a buyer; reports from early December said the deal would not be signed before the works council consultation ends this month.</li>
+  </ul>
+  <p class="why"><strong>Why it may interest you:</strong> two game-dev meetups in four days, one in each city, is rare for December.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://grenoble-meetups.fr/meetups/2026-12/2026-12-16-game-dev/">Game Dev Grenoble, 16 December 2026</a> · no author named · Grenoble Meetups · date not shown (checked 16 Dec 2026) · event listing · date, time, place, address, format, Discord</li>
+    <li><a href="https://www.helloasso.com/associations/lyon-game-dev">Lyon Game Dev</a> · Lyon Game Dev (association) · HelloAsso · date not shown (checked 15 Dec 2026) · event page · date field 19/12/2026, hours, place, free, registration, audience</li>
+    <li><a href="https://oazis.app/sorties/lyon/jeux">Jeux &amp; soirées ludiques à Lyon</a> · no author named · Oazis (event aggregator) · date not shown (copy from 12 Dec 2026) · listing · the Love Letter and Werewolf events</li>
+    <li><a href="https://oazis.app/sorties/grenoble/jeux">Jeux &amp; soirées ludiques à Grenoble</a> · no author named · Oazis (event aggregator) · date not shown (copy from 11 Dec 2026) · listing · the Allevard board games morning</li>
+    <li><a href="https://www.archyde.com/xbox-finalizing-deal-to-sell-arkane-lyon-by-dec-13-says-reports/">Xbox Finalizing Deal to Sell Arkane Lyon by Dec 13, Says Reports</a> · no author named · Archyde (aggregating The Verge and GameSpot) · 2 Dec 2026 · secondary news report · unnamed buyer, signing only after the works council consultation; I found nothing newer</li>
+  </ul>
+  <p class="note">My check: 19 December 2026 is a Saturday.</p></details>
+</article>
+
+<!-- 8. QUESTION -->
+<h2>8 · One question to think about</h2>
+<p class="question">If you stopped working on your game tomorrow, would it still be playable, understandable and worth playing in ten years, and which of your current features would be the first to break?</p>
+
+<footer>
+  The Game Loop · Edition #8 · Researched and written by Claude on 16 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. Facts, my calculations and interpretations are labelled; the calculations (the Argosa percentage and amount per backer, the 1047 reduction and the Lyon weekday check) are flagged in the text or the Sources boxes.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav><script type="application/json" id="nl-artigos">[{"id": "the-game-loop/2026-12-16#1", "titulo": "The Splitgate studio went from about 200 people to 25, and promises only finished, buy-once games from now on", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a1"}, {"id": "the-game-loop/2026-12-16#2", "titulo": "Thomas Westin, one of the people who put accessibility on game developers’ agenda, has died", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a2"}, {"id": "the-game-loop/2026-12-16#3", "titulo": "Short: why nobody outside Rockstar can tell you what GTA VI cost", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a3"}, {"id": "the-game-loop/2026-12-16#4", "titulo": "S&box went free yesterday: a Garry’s Mod successor that pays small creators by how much their games are played", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a4"}, {"id": "the-game-loop/2026-12-16#5", "titulo": "The Knights of the Old Republic remake drops the D&D rules the original was built on", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a5"}, {"id": "the-game-loop/2026-12-16#6", "titulo": "TTRPG follow-up: the Argosa sandbox finished at nearly ten times its goal", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a6"}, {"id": "the-game-loop/2026-12-16#7", "titulo": "Making your Godot game accessible: what the engine already does, and the five-minute checklist to start with", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a7"}, {"id": "the-game-loop/2026-12-16#8", "titulo": "“Build a sequel for the fans you already have”: what 1047 Games says it would do differently", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a8"}, {"id": "the-game-loop/2026-12-16#9", "titulo": "Interesting finds", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a9"}, {"id": "the-game-loop/2026-12-16#10", "titulo": "This week: Game Dev Grenoble tonight, Lyon’s date mix-up solved, and a few game nights", "newsletter": "The Game Loop", "data": "2026-12-16", "link": "the-game-loop/2026-12-16.html#a10"}]</script><script src="../feedback.js?v=39b31b66"></script></body>
+</html>

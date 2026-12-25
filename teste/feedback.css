@@ -1,0 +1,33 @@
+/* Botões e notas dos artigos (usa as cores de theme.css) */
+.fb-slot{display:block;margin:10px 0 22px;position:relative;scroll-margin-top:90px}
+.fb{font:500 17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);text-align:left}
+.fb-slot>.fb{background:var(--box);border-radius:12px;padding:14px}
+.fb-slot.ao-lado{height:0;margin:0}
+.fb-slot.ao-lado>.fb{position:absolute;top:-34px;left:calc(100% + 28px);width:240px}
+.fb-notas,.fb-sinais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.fb-sinais button:first-child{grid-column:1/-1}
+.fb button{font:inherit;min-height:50px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);cursor:pointer}
+.fb button:hover{border-color:var(--acc)}
+.fb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.fb button:focus-visible,.fb textarea:focus-visible,.fb input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fb-rotulo{display:block;margin:8px 0 4px;color:var(--mut)}
+.fb textarea,.fb input{display:block;box-sizing:border-box;width:100%;font:400 20px/1.4 system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);resize:vertical}
+html body .fb-estado{margin:6px 0 0;font-size:16px;color:var(--mut)}
+.fb-estado:empty{display:none}
+.fb-codigo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:6px}
+.fb-codigo[hidden]{display:none}
+.fb-codigo button{padding:4px 14px}
+@media (hover:hover) and (min-width:900px){.fb button{min-height:38px}.fb textarea{font-size:17px}}
+@media print{.fb-slot{display:none}}
+/* Compacto abaixo do título e no telefone: quatro avaliações numa linha só. */
+.fb-slot:not(.ao-lado) .fb-notas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fb-slot:not(.ao-lado) .fb-sinais{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fb-slot:not(.ao-lado) .fb-sinais button:first-child{grid-column:auto}
+.fb-slot:not(.ao-lado) .fb-rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fb-slot:not(.ao-lado)>.fb{padding:10px}
+@media (max-width:900px){
+.fb-sinais{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fb-sinais button:first-child{grid-column:auto}
+.fb-notas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fb button{font-size:16px;padding:4px 2px}
+.fb-rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
