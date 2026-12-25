@@ -2,7 +2,7 @@
    aparelho e é enviada para a planilha; o agregador e as edições usam os mesmos dados. */
 (function () {
   'use strict';
-  var URL_PLANILHA = '';
+  var URL_PLANILHA = 'https://script.google.com/macros/s/AKfycbzVH4MOrEn6Qd2hAOGRghQn_4Ey7Faq6x5fUC0fojjLQ-313S_N9VagicYShaEbb3wC/exec';
   var K_DADOS = 'nl-fb-dados', K_FILA = 'nl-fb-fila', K_CODIGO = 'nl-fb-codigo';
   // Artigo sem nenhuma destas marcas conta como indiferente.
   var NOTAS = ['Adorei', 'Gostei', 'Não gostei'];
