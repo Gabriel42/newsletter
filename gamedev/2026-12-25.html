@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamedev — Friday 25 December 2026</title>
+<style>
+  header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  header { padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid currentColor; }
+  h1 { line-height: 1.2; margin: 0 0 4px; }
+  .tag { font-style: italic; margin: 0; }
+  h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .9em; margin: 38px 0 10px; }
+  h3 { line-height: 1.3; margin: 0 0 6px; }
+  article { margin: 0 0 28px; }
+  .meta { font-size: .85em; opacity: .75; margin: 0 0 8px; }
+  .label { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-right: 4px; }
+  .pull { font-style: italic; border-left: 3px solid currentColor; padding-left: 10px; margin: 12px 0; }
+  table.split { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .9em; }
+  table.split th, table.split td { border: 1px solid currentColor; padding: 4px 7px; text-align: left; vertical-align: top; }
+  details { margin: 6px 0; font-size: .9em; }
+  summary { cursor: pointer; font-weight: 600; }
+  details li { margin-bottom: 6px; }
+  pre { overflow-x: auto; font-size: .85em; padding: 10px; border: 1px solid currentColor; border-radius: 6px; }
+  .note { font-size: .85em; opacity: .8; }
+  footer { margin-top: 36px; font-size: .8em; opacity: .75; }
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"><link rel="stylesheet" href="../feedback.css?v=d9403508"><meta name="robots" content="noindex"></head>
+<body data-newsletter="gamedev"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>Gamedev — Friday 25 December 2026</h1>
+  <p class="tag">Making games: design, tools, craft and getting them seen.</p>
+  <p class="meta">Edition #1 · about a 5-minute read plus a script. Today: the editor that built Thief, and buttons drawn once for every size.</p>
+</header>
+
+<main>
+
+<h2>Tools</h2>
+
+<article>
+  <a id="a1"></a><h3 data-summary="Marc LeBlanc on DromEd, the tool that built Thief: objects made of properties, attacks as stimuli, and a foam brain as version control.">The editor behind Thief had a football for a lock</h3><div class="fb-slot" data-fb="gamedev/2026-12-25#1"></div>
+  <p class="meta"><span class="label">Level editors</span><span class="label">History</span> Published 1 Dec 2026</p>
+<p><em>Thief</em> and <em>System Shock 2</em> were built with the same editor. A line in a settings file, “game dark” or “game shock”, decided which one you were making. <strong>David Lightbown</strong>, who has been interviewing the authors of old game tools, got <strong>Marc LeBlanc</strong> of Looking Glass Studios to take it apart. It was called <strong>DromEd</strong>, after “Dark Camelot”, the King Arthur game that <em>Thief</em> started as: dark camel, dromedary.</p>
+  <p>Two of its ideas have aged well. The first is that <strong>an object was only a number</strong>. Everything else, weight, sound, what it does when hit, was a property attached to it or inherited from a family tree. LeBlanc calls it an ancestor of the entity-component systems used today. Even textures were in the tree, which is how a rope arrow knew what it could stick to.</p>
+  <p>The second is <strong>Act/React</strong>, first imagined by Ken Levine. A torch doesn’t “burn a crate”. It gives off fire, and the crate has a receptor that says what fire does to it. Water, blows and blades worked the same way, so designers could combine things the programmers hadn’t foreseen. LeBlanc also names its flaw: nobody had planned how to <em>show</em> a stimulus, so they were invisible unless someone drew them.</p>
+  <p>The rest was less advanced. Seeing a change took about five minutes. Only one person at a time could edit the object tree, and the right to do so was a <strong>foam football shaped like a brain</strong>: whoever was holding it could type.</p>
+  <p>His advice to people who write tools now: don’t rewrite what exists, undo least of all; offer a command line and scripting; and when in doubt, give the user more power.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/programming/behind-dromed-and-shocked-the-tools-that-made-thief-and-system-shock">Behind DromEd and ShockEd: the tools that made Thief and System Shock</a> · David Lightbown · Game Developer (blog) · 1 Dec 2026 · interview with Marc LeBlanc · everything in this item</li>
+  </ul>
+  <p class="note">The torch and crate are my example of the system he describes.</p></details>
+</article>
+
+<article>
+  <a id="a2"></a><h3 data-summary="Mark a 9-slice in Aseprite, export the JSON, and a short Godot script turns it into a StyleBoxTexture. Script run in Godot 4.8.">One button, any size: Aseprite slices in Godot</h3><div class="fb-slot" data-fb="gamedev/2026-12-25#2"></div>
+  <p class="meta"><span class="label">Aseprite</span><span class="label">Godot 4.8</span><span class="label">Tested code</span> How-to</p>
+<p>Stretch a pixel-art button and its corners smear. The usual cure is the <strong>9-slice</strong>: cut the image into nine, keep the corners as they are, stretch only the edges and the middle. Aseprite lets you mark those cuts on the drawing, and Godot can read them.</p>
+  <p><strong>In Aseprite.</strong> Press <kbd>Shift+C</kbd> for the Slice tool and drag a rectangle around the button. Double-click it, give it a name, turn on the 9-slices option and set the inner rectangle. Then <em>File &gt; Export Sprite Sheet</em>, with the JSON output checked. Each slice arrives with its <code>bounds</code> (where it is) and its <code>center</code> (the part that may stretch).</p>
+  <p><strong>In Godot.</strong> The matching resource is <code>StyleBoxTexture</code>, which wants four margins. The left and top ones are the position of the centre. The other two have to be worked out from what remains.</p>
+<pre><code>class_name AsepriteSlices
+extends RefCounted
+
+static func load_boxes(json_path: String, sheet: Texture2D) -&gt; Dictionary:
+    var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(json_path))
+    var boxes := {}
+    for slice in data.meta.slices:
+        var key: Dictionary = slice[&quot;keys&quot;][0]
+        if not key.has(&quot;center&quot;):
+            continue                       # a plain slice, not a 9-slice
+        var b: Dictionary = key.bounds
+        var c: Dictionary = key.center
+        var box := StyleBoxTexture.new()
+        box.texture = sheet
+        box.region_rect = Rect2(b.x, b.y, b.w, b.h)
+        box.texture_margin_left = c.x
+        box.texture_margin_top = c.y
+        box.texture_margin_right = b.w - c.x - c.w
+        box.texture_margin_bottom = b.h - c.y - c.h
+        boxes[slice.name] = box
+    return boxes</code></pre>
+  <p>Call <code>AsepriteSlices.load_boxes("res://ui.json", sheet)</code> and give a box to a button with <code>add_theme_stylebox_override("normal", boxes["Button-patch"])</code>. With the example from Aseprite’s own documentation, a 20 × 21 slice whose centre starts at 5, 5 and measures 10 × 9, the margins come out as <strong>5, 5, 5 and 7</strong>. The bottom one is the odd one out, and it’s the kind of number that is easy to get wrong by hand.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://github.com/aseprite/docs/blob/main/slices.md">Slices</a> · no author named · Aseprite documentation · read 25 Dec 2026 · primary · tool, properties, JSON format and example</li>
+    <li><a href="https://github.com/godotengine/godot/blob/4.8-stable/doc/classes/StyleBoxTexture.xml">StyleBoxTexture</a> · Godot contributors · Godot 4.8 class reference · read 25 Dec 2026 · primary · region and margins</li>
+  </ul>
+  <p class="note">I ran the script in Godot 4.8 on the JSON example from the documentation. I didn’t run Aseprite, and I checked the numbers, not the look on screen. Only the first key of each slice is read, so a slice that changes between frames needs more.</p></details>
+</article>
+
+<h2>Design</h2>
+
+<article>
+  <a id="a3"></a><h3 data-summary="Seth Rosen, director of Pacific Drive, says the resource in a survival game is time: spinning plates that compete for your attention.">Survival games are clocks wearing a fur coat</h3><div class="fb-slot" data-fb="gamedev/2026-12-25#3"></div>
+  <p class="meta"><span class="label">Design talk</span><span class="label">Survival</span> Published 17 Jun 2026</p>
+<p>Gather wood, eat, mend the roof, eat again. For <strong>Seth Rosen</strong>, who directed <strong><em>Pacific Drive</em></strong> and earlier worked on <em>Don’t Starve</em>, all that activity is “smoke and mirrors”. The thing being spent is <strong>time</strong>.</p>
+  <p>His image is the juggler with plates on sticks. Each need is a plate that slows down by itself. One plate is a chore. Several, slowing at different speeds, are a decision: which can wait? A survival game is well tuned when you always know what you should do and there are two of them.</p>
+  <p>In <em>Pacific Drive</em> the plates are bolted to an old station wagon with <strong>27 parts</strong> to keep up, plus fuel and battery. Then something gets in the way. A small creature called a Bolt Bunny clamps onto the car and drains the battery, so the plan you had made with the time you had no longer works.</p>
+  <p>Rosen is hard on games that keep you busy without a reason. Meters need somewhere to go: an aim, a place worth being in, someone you’d like to be. His own game puts its player in one car, trying to get out of one zone.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gamedeveloper.com/design/resource-management-survival-games-are-about-time-management-">Survival games are about time management</a> · Carli Velocci · Game Developer · 17 Jun 2026 · article based on a GDC talk · Rosen’s argument and examples</li>
+  </ul>
+  <p class="note">“You always know what you should do and there are two of them” is my summary of the plates, not a rule he gives.</p></details>
+</article>
+
+<h2>Getting it seen</h2>
+
+<article>
+  <a id="a4"></a><h3 data-summary="Chris Zukowski reports waits of a month or more for Steam pages, demos and builds, and opens a tracker where developers share theirs.">Steam’s waiting room is now about a month long</h3><div class="fb-slot" data-fb="gamedev/2026-12-25#4"></div>
+  <p class="meta"><span class="label">Steam</span><span class="label">Marketing</span> Published 19 Nov 2026</p>
+<p>Before a store page, a demo or a finished game appears on Steam, somebody at Valve looks at it. That used to be a detail in the calendar. According to <strong>Chris Zukowski</strong>, who writes How To Market A Game, it now takes <strong>at least a month</strong>. The cases he quotes include 47 days for a new account to be verified and 15 days for a build. He blames the volume of AI-made submissions.</p>
+  <p>He has put up three free things in response: a <strong>queue tracker</strong> where developers enter their own wait and see other people’s, an updated <strong>course on store pages</strong>, and a <strong>checker</strong> that reads the address of a Steam page and points to common faults.</p>
+  <p>The practical side is arithmetic. Page, demo and game are approved separately. If each takes a month and you don’t overlap them, three months go by in which nothing about the game changes.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://howtomarketagame.com/2026/11/19/3-new-steam-tools/">3 New Tools: The Steam Queue, A Steam Page Checker, and how to make A Steam Page</a> · Chris Zukowski · How To Market A Game · 19 Nov 2026 · blog · waits, tools, his explanation</li>
+  </ul>
+  <p class="note">The waits are reports collected by one author, five weeks old. The three-month sum is mine and assumes the worst case. I haven’t tried the checker.</p></details>
+</article>
+
+</main>
+
+<footer>
+  Gamedev · Edition #1 · Researched and written by Claude on 25 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. My own calculations and interpretations are labelled as such. The Godot script was run in Godot 4.8.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav><script type="application/json" id="nl-artigos">[{"id": "gamedev/2026-12-25#1", "titulo": "The editor behind Thief had a football for a lock", "newsletter": "Gamedev", "data": "2026-12-25", "link": "gamedev/2026-12-25.html#a1"}, {"id": "gamedev/2026-12-25#2", "titulo": "One button, any size: Aseprite slices in Godot", "newsletter": "Gamedev", "data": "2026-12-25", "link": "gamedev/2026-12-25.html#a2"}, {"id": "gamedev/2026-12-25#3", "titulo": "Survival games are clocks wearing a fur coat", "newsletter": "Gamedev", "data": "2026-12-25", "link": "gamedev/2026-12-25.html#a3"}, {"id": "gamedev/2026-12-25#4", "titulo": "Steam’s waiting room is now about a month long", "newsletter": "Gamedev", "data": "2026-12-25", "link": "gamedev/2026-12-25.html#a4"}]</script><script src="../feedback.js?v=d9403508"></script></body>
+</html>

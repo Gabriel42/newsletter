@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programação — Friday 25 December 2026</title>
+<style>
+  header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  header { padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid currentColor; }
+  h1 { line-height: 1.2; margin: 0 0 4px; }
+  .tag { font-style: italic; margin: 0; }
+  h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .9em; margin: 38px 0 10px; }
+  h3 { line-height: 1.3; margin: 0 0 6px; }
+  article { margin: 0 0 28px; }
+  .meta { font-size: .85em; opacity: .75; margin: 0 0 8px; }
+  .label { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-right: 4px; }
+  .pull { font-style: italic; border-left: 3px solid currentColor; padding-left: 10px; margin: 12px 0; }
+  table.split { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .9em; }
+  table.split th, table.split td { border: 1px solid currentColor; padding: 4px 7px; text-align: left; vertical-align: top; }
+  details { margin: 6px 0; font-size: .9em; }
+  summary { cursor: pointer; font-weight: 600; }
+  details li { margin-bottom: 6px; }
+  pre { overflow-x: auto; font-size: .85em; padding: 10px; border: 1px solid currentColor; border-radius: 6px; }
+  .note { font-size: .85em; opacity: .8; }
+  footer { margin-top: 36px; font-size: .8em; opacity: .75; }
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"><link rel="stylesheet" href="../feedback.css?v=d9403508"><meta name="robots" content="noindex"></head>
+<body data-newsletter="programacao"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>Programação — Friday 25 December 2026</h1>
+  <p class="tag">Ideas in code, with scripts that have been run.</p>
+  <p class="meta">Edition #1 · about a 5-minute read plus the code. Today: three small classes in GDScript, and the measurements that go with them.</p>
+</header>
+
+<main>
+
+<h2>Finding things</h2>
+
+<article>
+  <a id="a1"></a><h3 data-summary="A spatial hash in under 30 lines of GDScript: with 2,000 points it finds every neighbour 28 times faster than checking all pairs.">Who is near me? Stop asking everybody</h3><div class="fb-slot" data-fb="programacao/2026-12-25#1"></div>
+  <p class="meta"><span class="label">Algorithm</span><span class="label">GDScript</span><span class="label">Measured</span> Run in Godot 4.8</p>
+<p>A shoal of fish, a crowd of enemies, a magnet for coins: they all ask “who is within 50 pixels of me?” The direct answer is to measure the distance to everyone. With 2,000 points that is about <strong>four million measurements</strong> per round, and doubling the crowd multiplies the work by four.</p>
+  <p>A <strong>spatial hash</strong> puts the points in boxes first. Divide the position by the size of a box, drop the decimals, and you have the address of the box. To find neighbours you open only the boxes that your circle touches.</p>
+<pre><code>class_name HashGrid
+extends RefCounted
+
+var cell := 64.0
+var boxes := {}   # Vector2i -&gt; list of indices
+
+func _init(cell_size: float) -&gt; void:
+    cell = cell_size
+
+func rebuild(points: PackedVector2Array) -&gt; void:
+    boxes.clear()
+    for i in points.size():
+        var key := Vector2i((points[i] / cell).floor())
+        if not boxes.has(key):
+            boxes[key] = []
+        boxes[key].append(i)
+
+func near(points: PackedVector2Array, who: int, radius: float) -&gt; Array[int]:
+    var found: Array[int] = []
+    var p := points[who]
+    var from := Vector2i(((p - Vector2.ONE * radius) / cell).floor())
+    var to := Vector2i(((p + Vector2.ONE * radius) / cell).floor())
+    for y in range(from.y, to.y + 1):
+        for x in range(from.x, to.x + 1):
+            for i: int in boxes.get(Vector2i(x, y), []):
+                if i != who and p.distance_squared_to(points[i]) &lt;= radius * radius:
+                    found.append(i)
+    return found</code></pre>
+  <p>I scattered points over a 1920 × 1080 area and asked for every neighbour of every point within 50 pixels. Both methods gave identical lists.</p>
+  <table class="split">
+    <tr><th>Points</th><th>Everybody</th><th>Boxes (rebuilt each time)</th><th>Faster by</th></tr>
+    <tr><td>250</td><td>3.8 ms</td><td>0.6 ms</td><td>6×</td></tr>
+    <tr><td>500</td><td>15.4 ms</td><td>1.4 ms</td><td>11×</td></tr>
+    <tr><td>1,000</td><td>62.3 ms</td><td>3.5 ms</td><td>18×</td></tr>
+    <tr><td>2,000</td><td>257.1 ms</td><td>9.1 ms</td><td>28×</td></tr>
+  </table>
+  <p>At 60 frames per second a frame lasts 16.7 ms, so the direct method stops fitting at around 500.</p>
+  <p><strong>What size of box?</strong> I tried six with 1,000 points. Boxes of 50 or 100 pixels were the best (5.0 and 4.3 ms). At 10 pixels it took 29 ms, spent opening empty boxes. At 400 it took 11.5 ms, because each box held a crowd again. The radius you search for, or twice that, is a sound first guess.</p>
+  <p>Red Blob Games compares this with a tree, which answers more exactly. Boxes have a quieter advantage: when something moves a little, its box usually stays the same, so results can be kept.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://redblobgames.com/x/1730-spatial-hash">Spatial hash demo</a> · no author named · Red Blob Games · 25 Jul 2017, modified 9 Jun 2025 · interactive explanation · comparison with a tree</li>
+  </ul>
+  <p class="note">Medians of five runs, Godot 4.8 without a window, on a 4-core Linux server; your numbers will differ, the proportions less. The two tables of times come from separate loops, so the 1,000-point figures don’t match exactly. The points were spread evenly; a crowd packed in one place gains less.</p></details>
+</article>
+
+<h2>Placing things</h2>
+
+<article>
+  <a id="a2"></a><h3 data-summary="Poisson disk sampling scatters trees or stones at random with a guaranteed gap. Bridson’s short method, written and run in Godot.">Random that doesn’t look like an accident</h3><div class="fb-slot" data-fb="programacao/2026-12-25#2"></div>
+  <p class="meta"><span class="label">Procedural generation</span><span class="label">GDScript</span><span class="label">Measured</span> Run in Godot 4.8</p>
+<p>Place 379 trees with <code>randf()</code> and you get clumps and bald patches. That’s what chance looks like, and it isn’t what a forest looks like. In my test, <strong>320 of the 379</strong> had a neighbour closer than 40 pixels, and the closest pair stood 2.3 pixels apart.</p>
+  <p><strong>Poisson disk sampling</strong> adds one condition: nobody closer than <em>r</em>. <strong>Robert Bridson</strong> described a fast way to do it, short enough to retell:</p>
+  <ol>
+    <li>Put down one point and call it active.</li>
+    <li>Pick an active point. Try up to 30 random spots around it, between <em>r</em> and 2<em>r</em> away.</li>
+    <li>The first spot with nobody too close becomes a new active point.</li>
+    <li>If all 30 fail, the neighbourhood is full. Retire the point. Stop when none are left.</li>
+  </ol>
+  <p>To know quickly whether somebody is too close he uses a grid whose cells are <em>r</em> / √2 wide. The diagonal of such a cell is exactly <em>r</em>, so <strong>a cell can never hold two points</strong>, and looking two cells in each direction is enough.</p>
+<pre><code>class_name Scatter
+extends RefCounted
+
+static func points(area: Vector2, r: float, tries := 30, rng := RandomNumberGenerator.new()) -&gt; Array[Vector2]:
+    var cell := r / sqrt(2.0)          # small enough to hold one point at most
+    var grid := {}                     # Vector2i -&gt; Vector2
+    var first := Vector2(rng.randf() * area.x, rng.randf() * area.y)
+    var result: Array[Vector2] = [first]
+    var active: Array[Vector2] = [first]
+    grid[Vector2i(first / cell)] = first
+    while not active.is_empty():
+        var pick := rng.randi_range(0, active.size() - 1)
+        var placed := false
+        for t in tries:
+            var away := Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(r, 2.0 * r)
+            var p := active[pick] + away
+            if Rect2(Vector2.ZERO, area).has_point(p) and _free(p, r, cell, grid):
+                grid[Vector2i(p / cell)] = p
+                result.append(p)
+                active.append(p)
+                placed = true
+                break
+        if not placed:
+            active.remove_at(pick)
+    return result
+
+static func _free(p: Vector2, r: float, cell: float, grid: Dictionary) -&gt; bool:
+    var c := Vector2i(p / cell)
+    for y in range(c.y - 2, c.y + 3):
+        for x in range(c.x - 2, c.x + 3):
+            var other = grid.get(Vector2i(x, y))
+            if other != null and p.distance_squared_to(other) &lt; r * r:
+                return false
+    return true</code></pre>
+  <p>On a 1280 × 720 area with <em>r</em> = 40 it placed 379 points in <strong>21 ms</strong>. I measured every pair afterwards: the closest were 40.01 pixels apart. Pass your own <code>RandomNumberGenerator</code> with a fixed seed and the same forest grows back each time.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf">Fast Poisson Disk Sampling in Arbitrary Dimensions</a> · Robert Bridson · SIGGRAPH 2007 (from the file name) · 2007 · paper · the algorithm, 30 tries, cell size</li>
+  </ul>
+  <p class="note">The code is my own version of the paper’s steps. Bridson’s paper covers any number of dimensions; this one is for two.</p></details>
+</article>
+
+<h2>Changing your mind</h2>
+
+<article>
+  <a id="a3"></a><h3 data-summary="An undo and redo history in 30 lines: store how to do each move and how to take it back. A new move erases the old future.">Undo is two functions and a list</h3><div class="fb-slot" data-fb="programacao/2026-12-25#3"></div>
+  <p class="meta"><span class="label">Pattern</span><span class="label">GDScript</span> Run in Godot 4.8</p>
+<p>A puzzle game without undo teaches people to be careful. With undo, it teaches them to try. The usual recipe is the <strong>Command pattern</strong>: don’t just change the board, make an object that knows how to change it and how to change it back. In GDScript a pair of functions will do.</p>
+<pre><code>class_name History
+extends RefCounted
+
+var done: Array[Dictionary] = []
+var undone: Array[Dictionary] = []
+
+func run(redo: Callable, undo: Callable) -&gt; void:
+    redo.call()
+    done.append({&quot;redo&quot;: redo, &quot;undo&quot;: undo})
+    undone.clear()          # a new move ends the old future
+
+func undo() -&gt; bool:
+    if done.is_empty():
+        return false
+    var step: Dictionary = done.pop_back()
+    step.undo.call()
+    undone.append(step)
+    return true
+
+func redo() -&gt; bool:
+    if undone.is_empty():
+        return false
+    var step: Dictionary = undone.pop_back()
+    step.redo.call()
+    done.append(step)
+    return true</code></pre>
+  <p>A move then looks like this:</p>
+  <pre><code>func move(who: String, to: Vector2i) -&gt; void:
+    var from: Vector2i = board[who]
+    history.run(
+        func(): board[who] = to,
+        func(): board[who] = from)</code></pre>
+  <p>It works because a GDScript lambda <strong>copies the local variables around it when it is created</strong>. Each move carries its own <code>from</code>. The same rule can surprise you: change a local number after making the lambda and the lambda still has the old one.</p>
+  <p>In his book on patterns, <strong>Robert Nystrom</strong> discusses the obvious alternative, a snapshot of everything before each move, and finds it wasteful when a move touches one small thing. He also settles what to do when you undo three moves and then play a new one: the three are gone. That is the line <code>undone.clear()</code>.</p>
+  <p>Godot has its own class for this, <code>UndoRedo</code>, with named actions. It’s worth knowing about before writing more than these thirty lines.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://mail.gameprogrammingpatterns.com/command.html">Command</a> · Robert Nystrom · Game Programming Patterns · date not shown · book chapter online · undo, history, snapshots</li>
+    <li><a href="https://github.com/godotengine/godot/blob/4.8-stable/doc/classes/UndoRedo.xml">UndoRedo</a> · Godot contributors · Godot 4.8 class reference · read 25 Dec 2026 · primary · the built-in class</li>
+  </ul>
+  <p class="note">Tested with one crate: two moves, two undos, a refused third, a redo, then a new move that cancels the redo. Random events need care: store the result, or redoing will roll the dice again.</p></details>
+</article>
+
+</main>
+
+<footer>
+  Programação · Edition #1 · Researched and written by Claude on 25 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. My own calculations and interpretations are labelled as such. All scripts were run in Godot 4.8.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav><script type="application/json" id="nl-artigos">[{"id": "programacao/2026-12-25#1", "titulo": "Who is near me? Stop asking everybody", "newsletter": "Programação", "data": "2026-12-25", "link": "programacao/2026-12-25.html#a1"}, {"id": "programacao/2026-12-25#2", "titulo": "Random that doesn’t look like an accident", "newsletter": "Programação", "data": "2026-12-25", "link": "programacao/2026-12-25.html#a2"}, {"id": "programacao/2026-12-25#3", "titulo": "Undo is two functions and a list", "newsletter": "Programação", "data": "2026-12-25", "link": "programacao/2026-12-25.html#a3"}]</script><script src="../feedback.js?v=d9403508"></script></body>
+</html>
