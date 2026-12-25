@@ -38,7 +38,7 @@
 <h2>Deep dive</h2>
 
 <article>
-  <a id="a1"></a><figure class="banner"><img src="../img/10412d2c9ae5.jpg" alt="A closed white suitcase" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:20180520_Away_carryon_(1).jpg">TonyTheTiger, 20180520 Away carryon (1)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure><h3>How packing a bag stopped being a chore and became the game</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#1"></div>
+  <a id="a1"></a><h3>How packing a bag stopped being a chore and became the game</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#1"></div>
   <p class="meta"><span class="label">Video games</span><span class="label">Grid inventory</span><span class="label">Design history</span></p>
   <p>A list of things you carry is bookkeeping. A <em>grid</em> of things you carry is a place, and a place can be used badly or well. It took about thirty years for games to go from the first to the second, and then to throw away everything else.</p>
   <p><strong>1994: space is a limit.</strong> In a series on inventories, the designer Chris Bateman picks <em>X-COM: UFO Defense</em> as the first grid where different objects take up different numbers of cells. A soldier’s belt, pockets and backpack are small and awkward, and picking something up costs time in the middle of a fight. The bag is there to make you choose.</p>
@@ -78,7 +78,7 @@
 <h2>The Godot corner</h2>
 
 <article>
-  <a id="a2"></a><figure class="banner"><img src="../img/e03dd133e4b9.jpg" alt="A claw machine full of soft toys" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Claw_crane_in_Ustro%C5%84,_Poland_2017.jpg">MichalPL, Claw crane in Ustroń, Poland 2017</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure><h3>Pick it up, put it down: drag-and-drop for yesterday’s bag</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#2"></div>
+  <a id="a2"></a><h3>Pick it up, put it down: drag-and-drop for yesterday’s bag</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#2"></div>
   <p class="meta"><span class="label">Godot 4.8</span><span class="label">Learning</span> No engine news (last blog post: 11 Dec)</p>
   <p>Yesterday’s <code>Bag</code> class could say whether a shape fits. It had no picture and no mouse. Godot’s <code>Control</code> nodes come with drag-and-drop built in, as three functions you fill in: <em>what am I picking up</em>, <em>may it land here</em>, and <em>it has landed</em>.</p>
   <p>The bag needs one change first. An item being moved must not be blocked by <strong>itself</strong>: slide a 2×2 shield down one square and it overlaps its old position. So <code>fits</code> now takes the name of the item that is moving and ignores its squares. In <code>bag.gd</code>, replace two functions:</p>
@@ -161,7 +161,7 @@ func _draw() -&gt; void:
 <h2>The video bench</h2>
 
 <article>
-  <a id="a3"></a><figure class="banner"><img src="../img/9fe470bf185e.jpg" alt="A film editing table with its reels" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Steenbeck_16mm_flatbed_ST_921_(6498601571).jpg">DRs Kulturarvsprojekt from Copenhagen, Danmark, Steenbeck 16mm flatbed ST 921 (6498601571)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></figcaption></figure><h3>From a long stream to a short clip, with OBS and the free DaVinci Resolve</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#3"></div>
+  <a id="a3"></a><h3>From a long stream to a short clip, with OBS and the free DaVinci Resolve</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#3"></div>
   <p class="meta"><span class="label">Tools</span><span class="label">Video</span><span class="label">DaVinci Resolve</span></p>
   <p>The slow part of cutting a stream is finding the good minute in three hours. Two free programs can share that work.</p>
   <ol>
@@ -184,7 +184,7 @@ func _draw() -&gt; void:
 </article>
 
 <article>
-  <a id="a4"></a><figure class="banner"><img src="../img/803f650e49f4.jpg" alt="A vintage Leica camera" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:LEI0440_Leica_IIIf_chrom_-_Sn._580566_1951-52-M39_Blitzsynchron_front_view-6531_hf-.jpg">© Kameraprojekt Graz 2015 / Wikimedia Commons, LEI0440 Leica IIIf chrom - Sn. 580566 1951-52-M39 Blitzsynchron front view-6531 hf-</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure><h3>Does a video channel sell a game? Two good witnesses disagree</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#4"></div>
+  <a id="a4"></a><h3>Does a video channel sell a game? Two good witnesses disagree</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#4"></div>
   <p class="meta"><span class="label">Marketing</span><span class="label">YouTube</span></p>
   <p><strong>The case for</strong> comes from Dani, the YouTuber unmasked last week as the maker of <em>Megabonk</em>. By his account, the first trailer on his anonymous channel got about 20 views in two weeks. He spent several weeks learning how Shorts work, the clips reached millions of views just before Steam Next Fest, and wishlists went from roughly <strong>1,000 to 40,000</strong> within a month. He had no known name to lean on at that point, though he did have years of practice at making videos.</p>
   <p><strong>The case against</strong> comes from Chris Zukowski of How To Market A Game, who calls YouTube “a time sink” for a developer who wants sales. His examples are people who already have an audience. Thomas Brush’s biggest jumps in Steam followers came from festivals, not from his channel. Jonas Tyroller’s large following didn’t rescue <em>Will You Snail?</em>. And <em>Beltmatic</em> passed 1,400 reviews with a developer whose channel had 65 subscribers. His advice is to spend the hours getting <em>other</em> people’s channels to play the demo.</p>
@@ -201,7 +201,7 @@ func _draw() -&gt; void:
 <h2>Made by people like you</h2>
 
 <article>
-  <a id="a5"></a><figure class="banner"><img src="../img/4c21d0014cdb.jpg" alt="A model rocket taking off in three pictures" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Modellraketenstart05102020.png">Zonk43, Modellraketenstart05102020</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></figcaption></figure><h3>Basement to the Sky: a year of work, copied live in twenty minutes</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#5"></div>
+  <a id="a5"></a><h3>Basement to the Sky: a year of work, copied live in twenty minutes</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#5"></div>
   <p class="meta"><span class="label">Video games</span><span class="label">Solo developer</span><span class="label">AI</span> Reported 22 Dec 2026</p>
   <p>In <strong><em>Basement to the Sky</em></strong> you build rockets at home. You choose a nose, a body, fins and a nozzle, craft the fuel with more or less care, and pay for better parts with odd jobs. It is made by one person, a 25-year-old who goes by <strong>Orange3000K</strong>, or June, and who put university on hold in 2024 to make games. There is a free demo, a publisher called Pretty Soon, and a release planned for the second quarter of 2027.</p>
   <p>On Monday the streamer <strong>xQc</strong> had its Steam page open and said, “OK, but, what if I stole this guy’s game?” His chat told him to. Within a quarter of an hour he was asking an AI for a game about a homemade rocket, and about twenty minutes later something semi-playable was running on stream. He has since said that he isn’t releasing it and was trying out a new model. June wrote on Reddit of being “really disappointed and stressed out”, and had emailed to ask for a credit or a mention, without an answer.</p>
@@ -229,7 +229,7 @@ func _draw() -&gt; void:
 <h2>The tabletop table</h2>
 
 <article>
-  <a id="a6"></a><figure class="banner"><img src="../img/a80d0acad886.jpg" alt="A bearded dragon resting on a log" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Eastern_Bearded_Dragon,_Majura,_ACT_2609,_Australia_imported_from_iNaturalist_photo_67070853_(cropped).jpg">(c) Kai Squires, some rights reserved (CC BY), Eastern Bearded Dragon, Majura, ACT 2609, Australia imported from iNaturalist photo 67070853 (cropped)</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></figcaption></figure><h3>Flamecraft Duals: the tile you place moves the tiles already there</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#6"></div>
+  <a id="a6"></a><h3>Flamecraft Duals: the tile you place moves the tiles already there</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#6"></div>
   <p class="meta"><span class="label">Board game</span><span class="label">Spatial triggers</span> On Game Informer’s best of 2026 list, 22 Dec</p>
   <p>In <strong><em>Flamecraft Duals</em></strong>, designed by <strong>Manny Vega</strong> for Cardboard Alchemy, two players share one small board. On your turn you draw a dragon from a bag and set it down on an empty space or on top of others, up to three high. Then you fire its ability, which usually <strong>moves tokens or adds more</strong>. Six kinds of dragon each have their own effect, and six “dual” dragons out of the 42 tokens let you choose between two.</p>
   <p>You score when the <em>top</em> dragons form the pattern on one of your shop cards, three in a line or in a triangle. So a stack is a small memory: whatever you cover stops counting, and can come back when somebody lifts the lid. It takes about 30 minutes. Reviewers liked the optional modules more than the plain game. Board Game Quest gave it 3.5 stars and found the basic mode too dependent on luck for some; Meeple Mountain, at 4 out of 5, found the patterns a little samey after a few plays.</p>
@@ -242,7 +242,7 @@ func _draw() -&gt; void:
 </article>
 
 <article>
-  <a id="a7"></a><figure class="banner"><img src="../img/105224747d26.jpg" alt="A magpie perched on a post" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Pica_pica_-_Compans_Caffarelli_-_2012-03-16.jpg">Pierre-Selim, Pica pica - Compans Caffarelli - 2012-03-16</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></figcaption></figure><h3>The Bird Oracle: a solo game played by throwing things on a cloth</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#7"></div>
+  <a id="a7"></a><h3>The Bird Oracle: a solo game played by throwing things on a cloth</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#7"></div>
   <p class="meta"><span class="label">TTRPG</span><span class="label">Solo</span> Reported 2 Dec 2026</p>
   <p>Your mentor has left the cottage, the letters keep coming, and you are the bird oracle now. In <strong><em>The Bird Oracle</em></strong>, a journaling game for one by the artist <strong>Shing Yin Khor</strong>, you answer troubled strangers by inventing your own way of telling the future. For the Throwing Ritual you toss trinkets of your own and two thin dividers onto a surface split into quarters, then read where they fell. There are no dice: position is the oracle.</p>
   <p>It began as an installation in 2016 and a travelling cart that handed out more than 3,000 fortune cards. After eight years Khor retired the character by turning it into a book. The 2024 crowdfunding raised <strong>$83,902 from 913 backers</strong>, and Khor told Rascal that manufacturing errors then cost thousands of dollars. The digital version is free or pay what you want; the book alone is $25, and the boxed edition with cloth and brass spinner is $180.</p>
@@ -257,7 +257,7 @@ func _draw() -&gt; void:
 <h2>In short</h2>
 
 <article>
-  <a id="a8"></a><figure class="banner"><img src="../img/4a63d72b2a10.jpg" alt="The Federal Trade Commission building in Washington" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:ApexBuildingHighsmith.jpg">Carol M. Highsmith (born 1946), ApexBuildingHighsmith</a>, Public domain</figcaption></figure><h3>The US government sues Roblox over children’s safety</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#8"></div>
+  <a id="a8"></a><h3>The US government sues Roblox over children’s safety</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#8"></div>
   <p class="meta"><span class="label">Platforms</span> Reported 22 Dec 2026</p>
   <p>The <strong>Federal Trade Commission</strong>, with Pennsylvania and Utah, says Roblox misled parents with “empty promises” about protecting children from predators and broke the federal rule on children’s data. The complaint names chief executive <strong>David Baszucki</strong>. He answered that the platform already requires age checks before chat, and that the proposed remedies would push children towards places with fewer protections. These are allegations; nothing has been decided.</p>
   <details><summary>Sources</summary><ul>
@@ -269,7 +269,7 @@ func _draw() -&gt; void:
 <h2>Around Grenoble and Lyon</h2>
 
 <article>
-  <a id="a9"></a><figure class="banner"><img src="../img/8cc373e17f59.jpg" alt="The hilltop village of Oingt in the Beaujolais" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Oingt_(Rh%C3%B4ne)_Vue_a%C3%A9rienne_en_2019.jpg">Mfrays, Oingt (Rhône) Vue aérienne en 2019</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure><h3>Two evenings tonight, and a games festival in Villefranche on 9 and 10 January</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#9"></div>
+  <a id="a9"></a><h3>Two evenings tonight, and a games festival in Villefranche on 9 and 10 January</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-23#9"></div>
   <p class="meta"><span class="label">Local</span></p>
   <ul>
     <li><strong>Tonight, 20:00, Grenoble:</strong> open tables at <strong>K fée des jeux</strong>, 1 quai Stéphane Jay (tram B, Notre-Dame – Musée). Registration on their site; no price shown. Closed on 24, 25 and 31 December and 1 January.</li>
