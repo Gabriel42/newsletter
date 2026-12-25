@@ -24,7 +24,7 @@
   .note { font-size: .85em; opacity: .8; }
   footer { margin-top: 36px; font-size: .8em; opacity: .75; }
 </style>
-<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"></head>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"><link rel="stylesheet" href="../feedback.css?v=d9403508"><meta name="robots" content="noindex"></head>
 <body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
 <header>
   <h1>The Game Loop — Thursday 24 December 2026</h1>
@@ -37,7 +37,7 @@
 <h2>Around the industry</h2>
 
 <article>
-  <h3>Brotato closes its door to new mods after a wave of malware</h3>
+  <a id="a1"></a><figure class="banner"><img src="../img/ab8bfc48a09d.jpg" alt="Potatoes of many colours" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Patates.jpg">Scott Bauer, USDA ARS, Patates</a>, Public domain</figcaption></figure><h3>Brotato closes its door to new mods after a wave of malware</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#1"></div>
   <p class="meta"><span class="label">Video games</span><span class="label">Modding</span><span class="label">Godot</span> Announced 23 Dec 2026</p>
   <p>New uploads to the Steam Workshop of <strong><em>Brotato</em></strong> are suspended. The arena shooter was made in Godot by <strong>Thomas Gervraud</strong>, then living in Lyon, and is now developed by <strong>Evil Empire</strong>, which says that so many malicious mods were arriving each day that it “feared for the safety of Brotato modded players”. Some carried <strong>.dll files that contacted a remote server</strong>. The studio says AI has made such things easier to produce.</p>
   <p>Valve took the decision after several reports from the team. When the Workshop reopens, every new mod will need the developers’ approval before anyone can download it, which the studio calls a stopgap. Nothing moves until the team is back from its holiday. Until then the advice is to be wary of copies of popular mods, and of accounts that post several within a few minutes. Game*Spark lists similar trouble in <em>RimWorld</em>, <em>People Playground</em> and <em>Escape from Duckov</em>.</p>
@@ -53,7 +53,7 @@
 </article>
 
 <article>
-  <h3>Steam in 2026: 64% more games, 1% more hits</h3>
+  <a id="a2"></a><figure class="banner"><img src="../img/4ca3c7b84604.jpg" alt="Round hay bales in a field" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Roundbale1.jpg">I, Montanabw, Roundbale1</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure><h3>Steam in 2026: 64% more games, 1% more hits</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#2"></div>
   <p class="meta"><span class="label">Steam</span><span class="label">Numbers</span> Published 22 Dec 2026</p>
   <p>Indie Tooling sorted SteamDB’s yearly counts by number of reviews. Releases rose from 21,138 to <strong>34,659</strong>. The number that reached 500 reviews went from 1,494 to 1,511.</p>
   <table class="split">
@@ -77,7 +77,7 @@
 <h2>Deep dive</h2>
 
 <article>
-  <h3>1.15: the small number underneath the games that only go up</h3>
+  <a id="a3"></a><figure class="banner"><img src="../img/21e24ec5da83.jpg" alt="A chessboard with grains doubling from square to square" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Wheat_and_chessboard_problem.jpg">McGeddon, Wheat and chessboard problem</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure><h3>1.15: the small number underneath the games that only go up</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#3"></div>
   <p class="meta"><span class="label">Video games</span><span class="label">Incremental games</span><span class="label">Mechanics</span></p>
   <p>In <em>Cookie Clicker</em>, a Grandma costs 100 cookies. The next costs 115. Every building in the game follows the same rule: each copy makes the following one <strong>15% dearer</strong>. In <em>AdVenture Capitalist</em>, the lemonade stand uses 7%. That multiplier decides more about how these games feel than anything on the screen.</p>
 
@@ -119,7 +119,7 @@
 <h2>The Godot corner, with Aseprite</h2>
 
 <article>
-  <h3>From a tagged Aseprite file to a working animation, in one short script</h3>
+  <a id="a4"></a><figure class="banner"><img src="../img/1beb61f1639e.jpg" alt="A pixel art machine with tracks and rockets" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Broforce_boss_sprites_2_(cropped).jpg">Free Lives Games, Broforce boss sprites 2 (cropped)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></figcaption></figure><h3>From a tagged Aseprite file to a working animation, in one short script</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#4"></div>
   <p class="meta"><span class="label">Godot 4.8</span><span class="label">Aseprite</span><span class="label">Pixel art</span><span class="label">Tools</span></p>
   <p>In Aseprite you can select a run of frames and give it a <strong>tag</strong>: <em>idle</em>, <em>run</em>, <em>jump</em>. Each frame also has its own length in milliseconds. That is all the information an animation needs, and the usual way of getting a sprite sheet into Godot throws it away: you slice the picture into a grid, then type the names and speeds in again.</p>
   <p>Aseprite can write it down for you. <strong>File &gt; Export &gt; Export Sprite Sheet</strong> saves a JSON file next to the picture; choose the <em>Array</em> format and tick tags. From a terminal, in one line:</p>
@@ -178,7 +178,7 @@ func _initialize() -&gt; void:
 <h2>Made by people like you</h2>
 
 <article>
-  <h3>Standard Procedures: six people, ten dollars, and a hostage with a price</h3>
+  <a id="a5"></a><figure class="banner"><img src="../img/b7c6769f9e80.jpg" alt="A closed black briefcase" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Briefcase-photo.jpg">w:en:User:Dev920, Briefcase-photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a></figcaption></figure><h3>Standard Procedures: six people, ten dollars, and a hostage with a price</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#5"></div>
   <p class="meta"><span class="label">Video games</span><span class="label">Small team</span> Reported 23 Dec 2026</p>
   <p>About a week after release, <strong><em>Standard Procedures</em></strong> has more than <strong>4,000 user reviews</strong>, rated Very Positive, and thousands of players a day. It is made by <strong>Hipton</strong>, a team that PC Gamer counts at six, and it costs $10.</p>
   <p>It looks like a police-against-terrorists shooter with floppy bodies. The interesting part is that the two sides can <strong>talk business</strong>. The captors go through the hostage’s wallet to guess what this person is worth, and set a price. The police can shoot their way in, or call by radio, pager or shouting distance and haggle. Money carries over to the next round and buys weapons and traps, so the ransom you agree to now is what you will be shot with later.</p>
@@ -192,7 +192,7 @@ func _initialize() -&gt; void:
 <h2>The tabletop table</h2>
 
 <article>
-  <h3>Two words that switch a rule off: a critic takes apart Thirsty Sword Lesbians</h3>
+  <a id="a6"></a><figure class="banner"><img src="../img/c30daeaa2b14.jpg" alt="Two fencers in the middle of a bout" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Final_Trophee_Monal_2012_n08.jpg">© Marie-Lan Nguyen / Wikimedia Commons, Final Trophee Monal 2012 n08</a>, <a href="https://creativecommons.org/licenses/by/2.5">CC BY 2.5</a></figcaption></figure><h3>Two words that switch a rule off: a critic takes apart Thirsty Sword Lesbians</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#6"></div>
   <p class="meta"><span class="label">TTRPG</span><span class="label">Rules design</span><span class="label">Criticism</span> Published 15 Dec 2026</p>
   <p>In games descended from <em>Apocalypse World</em>, rules wait for something to happen in the story: <em>when you do this, roll</em>. A review by <strong>Aster Fialla</strong>, one of three winners of a jam run by Quinns Quest, looks at what happens when that trigger is written loosely. The subject is <strong><em>Thirsty Sword Lesbians</em></strong> (April Kit Walsh, Evil Hat), and the complaint is about grammar.</p>
   <p>Some of its moves start from an attempt. “When you <strong>try to</strong> understand a person, roll +Wit.” “When you <strong>seek to</strong> incapacitate someone with violence…” If wanting is enough, says Fialla, the player can set off the rule without the character having done anything you could see. The results have a similar problem: many hand out <strong>Strings</strong> (a hold over somebody), Conditions or experience, to be spent at some later time, so that the scene itself hardly changes. “They didn’t actually do anything.” The group rewrote the basic moves and finished the campaign.</p>
@@ -205,7 +205,7 @@ func _initialize() -&gt; void:
 </article>
 
 <article>
-  <h3>Inventions: the action you want is at the end of the chain</h3>
+  <a id="a7"></a><figure class="banner"><img src="../img/14ca31af6cc9.jpg" alt="Leonardo da Vinci&#x27;s drawing of the Vitruvian Man" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg">Leonardo da Vinci, Da Vinci Vitruve Luc Viatour</a>, Public domain</figcaption></figure><h3>Inventions: the action you want is at the end of the chain</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#7"></div>
   <p class="meta"><span class="label">Board game</span><span class="label">Chained actions</span> Reviewed 22 Dec 2026</p>
   <p>You get <strong>thirteen turns</strong> in <strong><em>Inventions: Evolution of Ideas</em></strong>, by <strong>Vital Lacerda</strong> (Eagle-Gryphon Games, 1 to 4 players). On each you stand a pillar on one of ten actions. Thirteen actions would not take a civilisation very far, so the real game is in the links.</p>
   <p>Some actions carry a <strong>chain icon</strong>. Spend a chain token and you do that action as well, and it may show a chain icon of its own. Most of the big actions can’t be chained; many small ones can. Punchboard’s reviewer describes the effect: you know you want to Innovate, and instead of going there you work backwards, looking for the place to start so that Innovate comes last and everything on the way is free. Hexagonal tiles on your own board then bend the rules further.</p>
@@ -219,7 +219,7 @@ func _initialize() -&gt; void:
 </article>
 
 <article>
-  <h3>Follow-up: the Draw Steel Codex quarrel gets a closer look at the code</h3>
+  <a id="a8"></a><figure class="banner"><img src="../img/6bec2def10a7.jpg" alt="The Rosetta Stone covered in three scripts" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG">© Hans Hillewaert, Rosetta Stone</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure><h3>Follow-up: the Draw Steel Codex quarrel gets a closer look at the code</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#8"></div>
   <p class="meta"><span class="label">TTRPG</span><span class="label">AI</span> Reported 22 Dec 2026</p>
   <p>Since the 12 December edition, two people have decompiled MCDM’s virtual tabletop and told Rascal that Claude was used for its 3D dice tools, its premade encounters and messages between developers. <strong>DMHub</strong>, which builds it, disputes much of that: people write the encounters and make the art, it says, and AI helps with code that a human must understand and answer for. Rascal also found documentation of ChatGPT being used to generate images for the dice, without being able to say which. DMHub’s spokesperson said that a full ban would probably mean letting a few developers go. MCDM has published an AI policy for contractors, and the Steam page now says that the code was “written with AI assistance”.</p>
   <details><summary>Sources</summary><ul>
@@ -231,7 +231,7 @@ func _initialize() -&gt; void:
 <h2>Around Grenoble and Lyon</h2>
 
 <article>
-  <h3>Between the holidays: open tables, a library tournament and two dates for January</h3>
+  <a id="a9"></a><figure class="banner"><img src="../img/ade325462478.jpg" alt="Snowy mountains above the clouds in Isère" loading="lazy" style="object-position:50% 50%"><figcaption><a href="https://commons.wikimedia.org/wiki/File:2_alpes_pano_pic_sign.jpg">Gilles Perréal, 2 alpes pano pic sign</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></figcaption></figure><h3>Between the holidays: open tables, a library tournament and two dates for January</h3><div class="fb-slot" data-fb="the-game-loop/2026-12-24#9"></div>
   <p class="meta"><span class="label">Local</span></p>
   <ul>
     <li><strong>Sunday 27 December, noon to midnight, Grenoble:</strong> <strong>K fée des jeux</strong>, 1 quai Stéphane Jay, opens on a Sunday for once. <strong>Monday 28, 20:00:</strong> open-table evening there, registration on their site. No price shown. Closed today, tomorrow, 31 December and 1 January; open again on Sunday 3 January from noon.</li>
@@ -255,5 +255,5 @@ func _initialize() -&gt; void:
 <footer>
   The Game Loop · Edition #16 · Researched and written by Claude on 24 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. Facts, claims, my calculations and my interpretations are labelled in the Sources boxes; the Godot script was run in Godot 4.8, Aseprite itself was not.
 </footer>
-<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav></body>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav><script type="application/json" id="nl-artigos">[{"id": "the-game-loop/2026-12-24#1", "titulo": "Brotato closes its door to new mods after a wave of malware", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a1"}, {"id": "the-game-loop/2026-12-24#2", "titulo": "Steam in 2026: 64% more games, 1% more hits", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a2"}, {"id": "the-game-loop/2026-12-24#3", "titulo": "1.15: the small number underneath the games that only go up", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a3"}, {"id": "the-game-loop/2026-12-24#4", "titulo": "From a tagged Aseprite file to a working animation, in one short script", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a4"}, {"id": "the-game-loop/2026-12-24#5", "titulo": "Standard Procedures: six people, ten dollars, and a hostage with a price", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a5"}, {"id": "the-game-loop/2026-12-24#6", "titulo": "Two words that switch a rule off: a critic takes apart Thirsty Sword Lesbians", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a6"}, {"id": "the-game-loop/2026-12-24#7", "titulo": "Inventions: the action you want is at the end of the chain", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a7"}, {"id": "the-game-loop/2026-12-24#8", "titulo": "Follow-up: the Draw Steel Codex quarrel gets a closer look at the code", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a8"}, {"id": "the-game-loop/2026-12-24#9", "titulo": "Between the holidays: open tables, a library tournament and two dates for January", "newsletter": "The Game Loop", "data": "2026-12-24", "link": "the-game-loop/2026-12-24.html#a9"}]</script><script src="../feedback.js?v=d9403508"></script></body>
 </html>

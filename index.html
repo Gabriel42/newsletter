@@ -3,45 +3,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Newsletters</title>
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="theme.css?v=e816bc8b">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="theme.css?v=d9403508">
+<link rel="stylesheet" href="feedback.css?v=d9403508">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Georgia,serif}
-main{max-width:680px;margin:0 auto;padding:28px 16px 56px}
-h1{font-size:1.8em;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 18px;font-size:.9em}
-#q{width:100%;font:inherit;font-size:.95em;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chip{font:inherit;font-size:.85em;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer}
-.chip span{color:var(--mut)} .chip.on{border-color:var(--acc);color:var(--acc)}
-h2{font-size:1em;color:var(--mut);font-weight:normal;margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-ul{list-style:none;margin:0;padding:0}
-.ed>a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:var(--fg)}
-.ed>a:hover{border-color:var(--acc)}
-.nl{display:block;font:700 .72em/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.ti{display:block;font-size:1.05em;margin-top:2px}
-.heads{margin-top:6px;font-size:.85em;color:var(--mut)} .heads li:before{content:"· "}
-.by{font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--mut)}
-.empty{color:var(--mut)}
+body{margin:0;font:19px/1.5 Georgia,serif}
+html body main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.8em;margin:0}
+.sub{color:var(--mut);margin:2px 0 18px;font-size:.9em}
+.ui,.filtros,.chips{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#q,.filtros select,.entrar input{font:400 20px/1.3 system-ui,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+#q{width:100%;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button,.ui button{font:inherit;font-size:.88em;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 16px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+.filtros{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:.85em;color:var(--mut)}
+.filtros select{font-size:18px;padding:7px 10px}
+.ui{font-size:.85em;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 0}
+.entrar{display:flex;gap:8px;flex-wrap:wrap}
+h2{font-size:1em;color:var(--mut);font-weight:normal;margin:24px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.art{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--box)}
+.art .texto{flex:1}
+.art .faixa{display:block;margin:-14px -16px 0;height:92px;overflow:hidden;border-radius:11px 11px 0 0;background:var(--line)}
+.faixa img{display:block;width:100%;height:100%;object-fit:cover}
+.nl{font:700 .66em/1.4 system-ui,sans-serif;letter-spacing:.03em;color:var(--acc);margin:0}
+.art h3{font-size:1.05em;line-height:1.25;margin:3px 0 5px;overflow-wrap:break-word}
+html body .art h3 a{color:var(--fg);text-decoration:none}
+html body .art h3 a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.art p.res{margin:0;color:var(--fg);font-size:.88em;line-height:1.4}
+.legenda{margin:14px 0 0;font:.85em/1.5 system-ui,sans-serif;color:var(--mut)}
+.legenda summary{cursor:pointer;min-height:32px}
+.legenda ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.legenda li{display:flex;align-items:center;gap:6px}
+.legenda svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#mais{display:block;margin:26px auto 0}
+.vazio{color:var(--mut)}
+/* Com espaço, os botões ficam em duas colunas à direita do texto; as notas, embaixo. */
+@media (min-width:901px){
+.art{display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;grid-template-rows:auto auto 1fr;gap:0 5px;align-items:start}
+.art .faixa{grid-area:1/1/2/4;margin-bottom:12px}
+.art .texto{grid-area:2/1/3/2;padding-right:10px}
+.art .lado,.art .fb{display:contents}
+.art .fb .fb-notas,.art .fb .fb-sinais{grid-template-columns:1fr;gap:5px;margin:0}
+.art .fb .fb-notas{grid-area:2/2/4/3}
+/* Três botões com a mesma altura total dos quatro ao lado: (4 x 34 + 5) / 3. */
+.art .fb .fb-notas button{min-height:47px}
+.art .fb .fb-sinais{grid-area:2/3/4/4}
+html body .art .fb .fb-estado{grid-area:3/1/4/2}
+.art .fb textarea{grid-area:4/1/5/4;margin-top:8px}
+.art .fb-codigo{grid-area:5/1/6/4;margin-top:8px}}
+@media (max-width:600px){
+html body main{padding:20px 12px 50px}
+.grade{gap:8px;margin-top:10px}
+.art{padding:10px 8px;gap:8px}
+.art .faixa{margin:-10px -8px 0;height:70px}
+.art h3{font-size:1em;line-height:1.22}
+.art p.res{font-size:.84em;line-height:1.35}}
 </style></head><body><main>
 <h1>Newsletters</h1>
-<p class="sub">34 editions from 2 newsletters. Newest first.</p>
-<input id="q" type="search" placeholder="Search titles and headlines…" aria-label="Search">
-<div class="chips"><button class="chip on" data-f="*">All</button><button class="chip" data-f="Sisyphe heureux">Sisyphe heureux <span>17</span></button><button class="chip" data-f="The Game Loop">The Game Loop <span>17</span></button></div>
-<section><h2>Friday 25 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — friday 25 december 2026 neon hope: three people from northern germany, sixteen face-down tokens where the crew sheet came from the publisher behind en world goes down to one person"><a href="the-game-loop/2026-12-25.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Friday 25 December 2026</span><ul class=heads><li>Neon Hope: three people from northern Germany, sixteen face-down tokens</li><li>Where the crew sheet came from</li><li>The publisher behind EN World goes down to one person</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — friday 25 december 2026 where is the soul of the toy? thirty millimetres the ant that drew churchill"><a href="sisyphe-heureux/2026-12-25.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Friday 25 December 2026</span><ul class=heads><li>Where is the soul of the toy?</li><li>Thirty millimetres</li><li>The ant that drew Churchill</li></ul></a></li></ul></section><section><h2>Thursday 24 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — thursday 24 december 2026 brotato closes its door to new mods after a wave of malware steam in 2026: 64% more games, 1% more hits 1.15: the small number underneath the games that only go up"><a href="the-game-loop/2026-12-24.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Thursday 24 December 2026</span><ul class=heads><li>Brotato closes its door to new mods after a wave of malware</li><li>Steam in 2026: 64% more games, 1% more hits</li><li>1.15: the small number underneath the games that only go up</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — thursday 24 december 2026 the man who bought the only book in the shop why yesterday is better the butterfly, and what the butterfly didn’t ask"><a href="sisyphe-heureux/2026-12-24.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Thursday 24 December 2026</span><ul class=heads><li>The man who bought the only book in the shop</li><li>Why yesterday is better</li><li>The butterfly, and what the butterfly didn’t ask</li></ul></a></li></ul></section><section><h2>Wednesday 23 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — wednesday 23 december 2026 how packing a bag stopped being a chore and became the game pick it up, put it down: drag-and-drop for yesterday’s bag from a long stream to a short clip, with obs and the free davinci resolve"><a href="the-game-loop/2026-12-23.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Wednesday 23 December 2026</span><ul class=heads><li>How packing a bag stopped being a chore and became the game</li><li>Pick it up, put it down: drag-and-drop for yesterday’s bag</li><li>From a long stream to a short clip, with OBS and the free DaVinci Resolve</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — wednesday 23 december 2026 the test that nobody can give thirty-six plus fifty-nine what the door says"><a href="sisyphe-heureux/2026-12-23.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Wednesday 23 December 2026</span><ul class=heads><li>The test that nobody can give</li><li>Thirty-six plus fifty-nine</li><li>What the door says</li></ul></a></li></ul></section><section><h2>Tuesday 22 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — tuesday 22 december 2026 pocket legend: the bag is also your energy bar perennial: rabbits look along the row, owls look all around defilade: a musician’s godot strategy game goes to number one on steam"><a href="the-game-loop/2026-12-22.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Tuesday 22 December 2026</span><ul class=heads><li>Pocket Legend: the bag is also your energy bar</li><li>Perennial: rabbits look along the row, owls look all around</li><li>Defilade: a musician’s Godot strategy game goes to number one on Steam</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — tuesday 22 december 2026 the princess asks how the arm moves the tree nobody cut down every emerald you have seen is grue"><a href="sisyphe-heureux/2026-12-22.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Tuesday 22 December 2026</span><ul class=heads><li>The princess asks how the arm moves</li><li>The tree nobody cut down</li><li>Every emerald you have seen is grue</li></ul></a></li></ul></section><section><h2>Monday 21 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — monday 21 december 2026 megabonk’s masked creator was a famous youtuber, testing whether fame was the reason his games sold hooded horse: “we don’t really see other companies as rivals” the renegade x team releases firestorm, a free 48-player tiberian sun shooter"><a href="the-game-loop/2026-12-21.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Monday 21 December 2026</span><ul class=heads><li>Megabonk’s masked creator was a famous YouTuber, testing whether fame was the reason his games sold</li><li>Hooded Horse: “we don’t really see other companies as rivals”</li><li>The Renegade X team releases Firestorm, a free 48-player Tiberian Sun shooter</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — monday 21 december 2026 what did mary learn when she saw red? decreation, or how to step out of the way al-ghazali and the cotton that does not have to burn"><a href="sisyphe-heureux/2026-12-21.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Monday 21 December 2026</span><ul class=heads><li>What did Mary learn when she saw red?</li><li>Decreation, or how to step out of the way</li><li>Al-Ghazali and the cotton that does not have to burn</li></ul></a></li></ul></section><section><h2>Sunday 20 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — sunday 20 december 2026 dean hall ships a game nine years in the making, on a store he built himself steam says no to “next fest replacement” demo events short: three destiny fan restorations stop after a meeting with bungie"><a href="the-game-loop/2026-12-20.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Sunday 20 December 2026</span><ul class=heads><li>Dean Hall ships a game nine years in the making, on a store he built himself</li><li>Steam says no to “Next Fest replacement” demo events</li><li>Short: three Destiny fan restorations stop after a meeting with Bungie</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — sunday 20 december 2026 what does a soul need? would you take the money you can see? when nostalgia could kill you"><a href="sisyphe-heureux/2026-12-20.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Sunday 20 December 2026</span><ul class=heads><li>What does a soul need?</li><li>Would you take the money you can see?</li><li>When nostalgia could kill you</li></ul></a></li></ul></section><section><h2>Saturday 19 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — saturday 19 december 2026 no pun included: ten years, 200 videos, a day job that paid the rent, and not one review copy the long dark 2 shows twenty minutes of play, and its early access moves to 2027 sony says it is in no hurry to replace the ps5"><a href="the-game-loop/2026-12-19.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Saturday 19 December 2026</span><ul class=heads><li>No Pun Included: ten years, 200 videos, a day job that paid the rent, and not one review copy</li><li>The Long Dark 2 shows twenty minutes of play, and its early access moves to 2027</li><li>Sony says it is in no hurry to replace the PS5</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — saturday 19 december 2026 when does a heap begin? gravity and grace can a machine surprise the person who built it?"><a href="sisyphe-heureux/2026-12-19.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Saturday 19 December 2026</span><ul class=heads><li>When does a heap begin?</li><li>Gravity and Grace</li><li>Can a machine surprise the person who built it?</li></ul></a></li></ul></section><section><h2>Friday 18 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — friday 18 december 2026 myst’s co-creator rand miller retires after nearly 40 years at cyan gamemaker restructures and lays off staff, two weeks before its new runtime goes free for commercial use short: two more game unions, and the d&amp;d vote count is out"><a href="the-game-loop/2026-12-18.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Friday 18 December 2026</span><ul class=heads><li>Myst’s co-creator Rand Miller retires after nearly 40 years at Cyan</li><li>GameMaker restructures and lays off staff, two weeks before its new runtime goes free for commercial use</li><li>Short: two more game unions, and the D&amp;D vote count is out</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — friday 18 december 2026 why do we cry for people who never existed? “the iliad, or the poem of force” “the unexamined life is not worth living”"><a href="sisyphe-heureux/2026-12-18.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Friday 18 December 2026</span><ul class=heads><li>Why do we cry for people who never existed?</li><li>“The Iliad, or the Poem of Force”</li><li>“The unexamined life is not worth living”</li></ul></a></li></ul></section><section><h2>Thursday 17 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — thursday 17 december 2026 the playdate gets cheaper, and its makers hand the hardware to teenage engineering it’s official: ea and savvy games merge into “savvy entertainment” short: the game awards reportedly asked saber to pay to keep its leaked kotor trailer in a prime slot"><a href="the-game-loop/2026-12-17.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Thursday 17 December 2026</span><ul class=heads><li>The Playdate gets cheaper, and its makers hand the hardware to Teenage Engineering</li><li>It’s official: EA and Savvy Games merge into “Savvy Entertainment”</li><li>Short: The Game Awards reportedly asked Saber to pay to keep its leaked KOTOR trailer in a prime slot</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — thursday 17 december 2026 arendt’s three ways of being busy, and why they are not the same “do what you love, and you’ll never work a day in your life” what would we do if the machines took the work?"><a href="sisyphe-heureux/2026-12-17.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Thursday 17 December 2026</span><ul class=heads><li>Arendt’s three ways of being busy, and why they are not the same</li><li>“Do what you love, and you’ll never work a day in your life”</li><li>what would we do if the machines took the work?</li></ul></a></li></ul></section><section><h2>Wednesday 16 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — wednesday 16 december 2026 the splitgate studio went from about 200 people to 25, and promises only finished, buy-once games from now on thomas westin, one of the people who put accessibility on game developers’ agenda, has died short: why nobody outside rockstar can tell you what gta vi cost"><a href="the-game-loop/2026-12-16.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Wednesday 16 December 2026</span><ul class=heads><li>The Splitgate studio went from about 200 people to 25, and promises only finished, buy-once games from now on</li><li>Thomas Westin, one of the people who put accessibility on game developers’ agenda, has died</li><li>Short: why nobody outside Rockstar can tell you what GTA VI cost</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — wednesday 16 december 2026 frankfurt’s willing addict, and the freedom to want what you want to want “i’ve got nothing to hide” winning the score, missing the point"><a href="sisyphe-heureux/2026-12-16.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Wednesday 16 December 2026</span><ul class=heads><li>Frankfurt’s willing addict, and the freedom to want what you want to want</li><li>“I’ve got nothing to hide”</li><li>winning the score, missing the point</li></ul></a></li></ul></section><section><h2>Tuesday 15 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — tuesday 15 december 2026 nintendo writes down what counts as a &quot;low-effort&quot; game, and says it can pull them a $5 drinking game cancelled its demo for fear of ai clones, then sold a million copies in a day short: nway, the power rangers fighting game studio, is closing"><a href="the-game-loop/2026-12-15.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Tuesday 15 December 2026</span><ul class=heads><li>Nintendo writes down what counts as a &quot;low-effort&quot; game, and says it can pull them</li><li>A $5 drinking game cancelled its demo for fear of AI clones, then sold a million copies in a day</li><li>Short: nWay, the Power Rangers fighting game studio, is closing</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — tuesday 15 december 2026 parfit’s teletransporter, and why identity may not be what matters “just be true to yourself” who are you talking to?"><a href="sisyphe-heureux/2026-12-15.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Tuesday 15 December 2026</span><ul class=heads><li>Parfit’s teletransporter, and why identity may not be what matters</li><li>“just be true to yourself”</li><li>who are you talking to?</li></ul></a></li></ul></section><section><h2>Monday 14 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — monday 14 december 2026 a well-reviewed game, a famous founder, and a studio closed eleven days after launch arkane lyon: xbox&#x27;s deadline has passed, and the studio is still waiting for its buyer two small developers, two real-life constraints: a day job, and military service"><a href="the-game-loop/2026-12-14.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Monday 14 December 2026</span><ul class=heads><li>A well-reviewed game, a famous founder, and a studio closed eleven days after launch</li><li>Arkane Lyon: Xbox&#x27;s deadline has passed, and the studio is still waiting for its buyer</li><li>Two small developers, two real-life constraints: a day job, and military service</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — monday 14 december 2026 gauguin’s gamble and the problem of moral luck “taste is just subjective” the responsibility gap"><a href="sisyphe-heureux/2026-12-14.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Monday 14 December 2026</span><ul class=heads><li>Gauguin’s gamble and the problem of moral luck</li><li>“taste is just subjective”</li><li>the responsibility gap</li></ul></a></li></ul></section><section><h2>Sunday 13 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — sunday 13 december 2026 hachette buys into game park, a small french rival to board game arena the video game industry asks washington for a tax credit (france has had one for years) wizards of the coast&#x27;s first big original video game has a free demo"><a href="the-game-loop/2026-12-13.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Sunday 13 December 2026</span><ul class=heads><li>Hachette buys into Game Park, a small French rival to Board Game Arena</li><li>The video game industry asks Washington for a tax credit (France has had one for years)</li><li>Wizards of the Coast&#x27;s first big original video game has a free demo</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — sunday 13 december 2026 heschel and the cathedral made of time “boredom is a problem to be solved” would you plug in?"><a href="sisyphe-heureux/2026-12-13.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Sunday 13 December 2026</span><ul class=heads><li>Heschel and the cathedral made of time</li><li>“boredom is a problem to be solved”</li><li>would you plug in?</li></ul></a></li></ul></section><section><h2>Saturday 12 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — saturday 12 december 2026 godot 4.8 is out camouflaj, the batman: arkham shadow studio, is independent again a crowdfunded pathfinder video game loses its studio"><a href="the-game-loop/2026-12-12.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Saturday 12 December 2026</span><ul class=heads><li>Godot 4.8 is out</li><li>Camouflaj, the Batman: Arkham Shadow studio, is independent again</li><li>A crowdfunded Pathfinder video game loses its studio</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — saturday 12 december 2026 hartmut rosa and the snow you cannot order “if only we had more free time” where does your mind stop?"><a href="sisyphe-heureux/2026-12-12.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Saturday 12 December 2026</span><ul class=heads><li>Hartmut Rosa and the snow you cannot order</li><li>“if only we had more free time”</li><li>where does your mind stop?</li></ul></a></li></ul></section><section><h2>Friday 11 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — friday 11 december 2026 the game awards&#x27; indie prizes: a veteran studio&#x27;s long bet, and a support studio&#x27;s first game the people who make d&amp;d and magic now have a union esoteric ebb: eight years, 1.25 million words, and a month without rent money"><a href="the-game-loop/2026-12-11.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Friday 11 December 2026</span><ul class=heads><li>The Game Awards&#x27; indie prizes: a veteran studio&#x27;s long bet, and a support studio&#x27;s first game</li><li>The people who make D&amp;D and Magic now have a union</li><li>Esoteric Ebb: eight years, 1.25 million words, and a month without rent money</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — friday 11 december 2026 iris murdoch, the kestrel, and the moral life that happens between choices was camus too heroic about sisyphus? humble about the bat, certain about the bot?"><a href="sisyphe-heureux/2026-12-11.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Friday 11 December 2026</span><ul class=heads><li>Iris Murdoch, the kestrel, and the moral life that happens between choices</li><li>was Camus too heroic about Sisyphus?</li><li>humble about the bat, certain about the bot?</li></ul></a></li></ul></section><section><h2>Thursday 10 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — thursday 10 december 2026 d&amp;d&#x27;s publisher buys hero forge, the custom-miniature maker asmodee buys cocktail games, the six-person publisher of bomb busters and trio godot&#x27;s console porting tools will become free in 2027"><a href="the-game-loop/2026-12-10.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Thursday 10 December 2026</span><ul class=heads><li>D&amp;D&#x27;s publisher buys Hero Forge, the custom-miniature maker</li><li>Asmodee buys Cocktail Games, the six-person publisher of Bomb Busters and Trio</li><li>Godot&#x27;s console porting tools will become free in 2027</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux gemini sisyphe heureux — issue 002 · 10 december 2026 bernard suits and the lusory attitude byung-chul han and the achievement society the orthogonality thesis and instrumental convergence"><a href="sisyphe-heureux/2026-12-10-gemini.html"><span class="nl">Sisyphe heureux <span class="by">by Gemini</span></span><span class="ti">Sisyphe heureux — Issue 002 · 10 December 2026</span><ul class=heads><li>Bernard Suits and the Lusory Attitude</li><li>Byung-Chul Han and the Achievement Society</li><li>The Orthogonality Thesis and Instrumental Convergence</li></ul></a></li></ul></section><section><h2>Wednesday 9 December 2026</h2><ul><li class="ed" data-n="The Game Loop" data-s="the game loop  the game loop — wednesday 9 december 2026 game developers use generative ai more than ever, and like it less than ever arkham horror: the card game is going digital, card for card godot 4.8 is one step from stable"><a href="the-game-loop/2026-12-09.html"><span class="nl">The Game Loop</span><span class="ti">The Game Loop — Wednesday 9 December 2026</span><ul class=heads><li>Game developers use generative AI more than ever, and like it less than ever</li><li>Arkham Horror: The Card Game is going digital, card for card</li><li>Godot 4.8 is one step from stable</li></ul></a></li><li class="ed" data-n="Sisyphe heureux" data-s="sisyphe heureux  sisyphe heureux — issue 001 attention is a form of generosity is leisure becoming morally suspicious? can ai actually be conscious?"><a href="sisyphe-heureux/2026-12-09.html"><span class="nl">Sisyphe heureux</span><span class="ti">Sisyphe heureux — Issue 001</span><ul class=heads><li>Attention is a form of generosity</li><li>Is leisure becoming morally suspicious?</li><li>Can AI actually be conscious?</li></ul></a></li></ul></section>
-<p class="empty" id="none" hidden>Nothing matches.</p>
+<p class="sub"><span id="total"></span> <a href="edicoes.html">Ver por edição</a></p>
+<input id="q" type="search" placeholder="Buscar nos títulos e resumos" aria-label="Buscar nos títulos e resumos">
+<div class="chips" id="chips"></div>
+<div class="filtros">
+<label>Avaliação <select id="fav"><option value="">Todas</option><option>Adorei</option><option>Gostei</option><option>Não gostei</option><option value="sem">Sem avaliação</option></select></label>
+<label>Leitura <select id="flido"><option value="">Todos</option><option value="sim">Lidos</option><option value="nao">Não lidos</option></select></label>
+<label><input type="checkbox" id="fnotas"> Com notas</label>
+</div>
+<div class="ui" id="conta"></div>
+<details class="legenda"><summary>O que cada ícone quer dizer</summary><ul id="icones"></ul></details>
+<div id="lista"></div>
+<p class="vazio" id="nada" hidden>Nenhum artigo com esses filtros.</p>
+<div class="ui"><button id="mais" type="button" hidden>Mostrar mais</button></div>
+<noscript><p>Esta página precisa de JavaScript. <a href="edicoes.html">Ver a lista de edições</a>.</p></noscript>
 </main>
+<script src="artigos.js?v=fc338af6"></script>
+<script src="feedback.js?v=d9403508"></script>
 <script>
-var f='*',q=document.getElementById('q');
-function apply(){
- var t=q.value.trim().toLowerCase(),shown=0;
- document.querySelectorAll('li.ed').forEach(function(li){
-  var ok=(f==='*'||li.dataset.n===f)&&(!t||li.dataset.s.indexOf(t)>=0);li.hidden=!ok;if(ok)shown++});
- document.querySelectorAll('section').forEach(function(s){
-  s.hidden=![].some.call(s.querySelectorAll('li.ed'),function(li){return !li.hidden})});
- document.getElementById('none').hidden=shown>0||!document.querySelector('li.ed');
-}
-document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
- document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');f=b.dataset.f;apply()})});
-q.addEventListener('input',apply);
+(function () {
+  var A = window.NL_ARTIGOS, $ = function (i) { return document.getElementById(i); };
+  var PASSO = 40, grupo = '*', mostrar = PASSO;
+  var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var DIAS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  function limpo(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+  function dia(d) { var p = d.split('-').map(Number), x = new Date(p[0], p[1] - 1, p[2]); return DIAS[x.getDay()] + ', ' + p[2] + ' de ' + MESES[p[1] - 1] + ' de ' + p[0]; }
+  A.forEach(function (a) { a.busca = limpo([a.titulo, a.resumo, a.secao, a.newsletter, a.modelo].join(' ')); });
+
+  var nomes = [];
+  A.forEach(function (a) { if (nomes.indexOf(a.newsletter) < 0) nomes.push(a.newsletter); });
+  nomes.sort(function (a, b) { return a.localeCompare(b, 'pt'); });
+  // The Game Loop foi dividida nestas cinco; o filtro dela reúne o arquivo e as cinco.
+  var JOGOS = ['The Game Loop', 'TTRPG', 'Jogos de tabuleiro', 'Video game', 'Gamedev', 'Programação'];
+  function doGrupo(n) { return grupo === '*' || n === grupo || (grupo === 'The Game Loop' && JOGOS.indexOf(n) >= 0); }
+  var opcoes = [['*', 'Todas']].concat(nomes.map(function (n) { return [n, n]; }));
+  opcoes.forEach(function (o) {
+    var b = el('button', '', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(o[0] === '*'));
+    b.onclick = function () {
+      grupo = o[0]; [].forEach.call($('chips').children, function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+      mostrar = PASSO; listar();
+    };
+    $('chips').appendChild(b);
+  });
+
+  function filtrar() {
+    var q = limpo($('q').value.trim()), av = $('fav').value, lido = $('flido').value, notas = $('fnotas').checked;
+    return A.filter(function (a) {
+      if (!doGrupo(a.newsletter)) return false;
+      if (q && a.busca.indexOf(q) < 0) return false;
+      var v = av ? NLFB.valor(a.id, 'avaliacao') : '';
+      if (av && (av === 'sem' ? v : v !== av)) return false;
+      if (lido && (lido === 'sim') !== !!NLFB.valor(a.id, 'lido')) return false;
+      return !notas || !!NLFB.valor(a.id, 'notas');
+    });
+  }
+  function listar() {
+    var r = filtrar(), L = $('lista'), ult = '', G;
+    L.textContent = '';
+    r.slice(0, mostrar).forEach(function (a) {
+      if (a.data !== ult) { L.appendChild(el('h2', '', dia(a.data))); G = el('div', 'grade'); L.appendChild(G); ult = a.data; }
+      var art = el('article', 'art'), t = el('div', 'texto'), h = el('h3'), k = el('a', '', a.titulo), lado = el('div', 'lado');
+      k.href = a.link; h.appendChild(k);
+      t.appendChild(el('p', 'nl', a.newsletter + (a.modelo ? ' · por ' + a.modelo : '')));
+      t.appendChild(h);
+      if (a.resumo) t.appendChild(el('p', 'res', a.resumo));
+      if (a.img) {
+        // A imagem repete o link do título, então fica fora da leitura de tela e do Tab.
+        var f = el('a', 'faixa'), g = el('img');
+        f.href = a.link; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+        g.loading = 'lazy'; g.alt = ''; g.src = 'img/' + a.img; g.style.objectPosition = a.pos;
+        f.appendChild(g); art.appendChild(f);
+      }
+      art.appendChild(t); art.appendChild(lado); G.appendChild(art);
+      NLFB.montar(lado, a, true);
+    });
+    $('mais').hidden = r.length <= mostrar; $('nada').hidden = r.length > 0;
+    $('total').textContent = r.length === A.length ? A.length + ' artigos.' : r.length + ' de ' + A.length + ' artigos.';
+  }
+  $('mais').onclick = function () { mostrar += PASSO; listar(); };
+  var t; $('q').oninput = function () { clearTimeout(t); t = setTimeout(function () { mostrar = PASSO; listar(); }, 150); };
+  $('fav').onchange = $('flido').onchange = $('fnotas').onchange = function () { mostrar = PASSO; listar(); };
+
+  NLFB.nomes.forEach(function (n) { var i = el('li'); i.appendChild(NLFB.icone(n)); i.appendChild(el('span', '', n)); $('icones').appendChild(i); });
+
+  var antes = null;
+  function conta() {
+    var agora = NLFB.ligada() ? (NLFB.conectado() ? 'dentro' : 'fora-' + NLFB.estado()) : 'desligada';
+    if (agora === antes) return; antes = agora;
+    var c = $('conta'); c.textContent = '';
+    // Já conectado, só resta o botão de sair: vai para o fim e os artigos sobem.
+    if (agora === 'dentro') $('lista').parentNode.appendChild(c); else $('lista').parentNode.insertBefore(c, document.querySelector('.legenda'));
+    if (agora === 'dentro') {
+      c.appendChild(el('span', '', 'Suas avaliações sincronizam entre aparelhos.'));
+      var s = el('button', '', 'Sair deste aparelho'); s.type = 'button';
+      s.onclick = function () { if (!NLFB.sair()) s.textContent = 'Há avaliações ainda não enviadas. Tente quando houver conexão.'; };
+      c.appendChild(s);
+    } else if (NLFB.ligada()) {
+      var f = el('form', 'entrar'), i = el('input'), b = el('button', '', 'Entrar');
+      i.type = 'password'; i.placeholder = 'Seu código'; i.setAttribute('aria-label', 'Seu código de acesso'); i.autocomplete = 'current-password';
+      f.appendChild(i); f.appendChild(b);
+      f.onsubmit = function (e) { e.preventDefault(); if (i.value.trim()) NLFB.entrar(i.value.trim()); };
+      c.appendChild(f);
+      if (NLFB.estado() === 'codigo') c.appendChild(el('span', '', 'Código incorreto.'));
+      if (NLFB.estado() === 'configurar') c.appendChild(el('span', '', 'A planilha ainda está sem o seu código.'));
+    }
+  }
+  NLFB.aoMudar(conta); conta(); listar();
+})();
 </script>
 </body></html>
