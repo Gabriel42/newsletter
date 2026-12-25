@@ -4,14 +4,14 @@
   'use strict';
   var URL_PLANILHA = '';
   var K_DADOS = 'nl-fb-dados', K_FILA = 'nl-fb-fila', K_CODIGO = 'nl-fb-codigo';
-  var NOTAS = ['Adorei', 'Gostei', 'Indiferente', 'Não gostei'];
+  // Artigo sem nenhuma destas marcas conta como indiferente.
+  var NOTAS = ['Adorei', 'Gostei', 'Não gostei'];
   var SINAIS = [['lido', 'Lido'], ['quero_mais', 'Quero mais'], ['ja_conhecia', 'Já conhecia']];
 
   // Ícones de 24 x 24, só traço. O nome continua em aria-label e title.
   var ICONES = {
     'Adorei': 'M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z',
     'Gostei': 'M7 11l4-7c1.5 0 2.4 1 2.1 2.5L12.5 10H18a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 17 20H7zM7 11H4v9h3',
-    'Indiferente': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 15h7M9 9.5v.5M15 9.5v.5',
     'Não gostei': 'M17 13l-4 7c-1.5 0-2.4-1-2.1-2.5L11.5 14H6a2 2 0 0 1-2-2.3l1-6A2 2 0 0 1 7 4h10zM17 13h3V4h-3',
     'Lido': 'M4.5 12.5l5 5L19.5 7',
     'Quero mais': 'M12 5v14M5 12h14',
@@ -45,6 +45,11 @@
   var recentes = {};
 
   function valor(id, campo) {
+    var v = guardado(id, campo);
+    // O antigo botão Indiferente equivale a não marcar nada.
+    return campo === 'avaliacao' && NOTAS.indexOf(v) < 0 ? '' : v;
+  }
+  function guardado(id, campo) {
     var f = ler(K_FILA, {})[id];
     if (f && f.campos[campo]) return f.campos[campo].valor;
     var d = ler(K_DADOS, {})[id];

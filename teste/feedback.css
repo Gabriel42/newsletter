@@ -4,8 +4,7 @@
 .fb-slot>.fb{background:var(--box);border-radius:12px;padding:14px}
 .fb-slot.ao-lado{height:0;margin:0}
 .fb-slot.ao-lado>.fb{position:absolute;top:-34px;left:calc(100% + 28px);width:240px}
-.fb-notas,.fb-sinais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
-.fb-sinais{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fb-notas,.fb-sinais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
 .fb svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .fb button{font:inherit;min-height:50px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);cursor:pointer}
 .fb button:hover{border-color:var(--acc)}
@@ -21,9 +20,10 @@ html body .fb-estado{margin:6px 0 0;font-size:16px;color:var(--mut)}
 .fb-codigo button{padding:4px 14px}
 @media (hover:hover) and (min-width:900px){.fb button{min-height:38px}.fb textarea{font-size:17px}}
 @media print{.fb-slot{display:none}}
-/* Nos cartões do agregador: duas linhas de quatro ícones, com o lápis das notas. */
+/* Nos cartões do agregador: uma linha de três notas e uma de quatro ícones, com o lápis. */
 .fb.compacto{position:relative}
-.fb.compacto .fb-notas,.fb.compacto .fb-sinais{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.fb.compacto .fb-notas,.fb.compacto .fb-sinais{gap:4px;margin-bottom:4px}
+.fb.compacto .fb-sinais{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fb.compacto button{min-height:46px;padding:2px}
 .fb.compacto .tem{color:var(--acc);border-color:var(--acc)}
 .fb.compacto .fb-codigo{grid-template-columns:minmax(0,1fr)}
