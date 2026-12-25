@@ -4,8 +4,8 @@
 <title>Newsletters</title>
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="theme.css?v=39b31b66">
-<link rel="stylesheet" href="feedback.css?v=39b31b66">
+<link rel="stylesheet" href="theme.css?v=4ff69c10">
+<link rel="stylesheet" href="feedback.css?v=4ff69c10">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:19px/1.5 Georgia,serif}
@@ -22,16 +22,28 @@ h1{font-size:1.8em;margin:0}
 .filtros select{font-size:18px;padding:7px 10px}
 .ui{font-size:.85em;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 0}
 .entrar{display:flex;gap:8px;flex-wrap:wrap}
-h2{font-size:1em;color:var(--mut);font-weight:normal;margin:34px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
-.art{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:10px 36px;padding:22px 0;border-bottom:1px solid var(--line)}
-.nl{font:700 .72em/1.4 system-ui,sans-serif;letter-spacing:.05em;color:var(--acc);margin:0}
-.art h3{font-size:1.22em;line-height:1.3;margin:4px 0 6px}
+h2{font-size:1em;color:var(--mut);font-weight:normal;margin:24px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.art{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--box)}
+.art>div:first-child{flex:1}
+.nl{font:700 .66em/1.4 system-ui,sans-serif;letter-spacing:.03em;color:var(--acc);margin:0}
+.art h3{font-size:1.05em;line-height:1.25;margin:3px 0 5px;overflow-wrap:break-word}
 html body .art h3 a{color:var(--fg);text-decoration:none}
 html body .art h3 a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
-.art p.res{margin:0;color:var(--fg)}
+.art p.res{margin:0;color:var(--fg);font-size:.88em;line-height:1.4}
+.legenda{margin:14px 0 0;font:.85em/1.5 system-ui,sans-serif;color:var(--mut)}
+.legenda summary{cursor:pointer;min-height:32px}
+.legenda ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.legenda li{display:flex;align-items:center;gap:6px}
+.legenda svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #mais{display:block;margin:26px auto 0}
 .vazio{color:var(--mut)}
-@media (max-width:900px){.art{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+html body main{padding:20px 12px 50px}
+.grade{gap:8px;margin-top:10px}
+.art{padding:10px 8px}
+.art h3{font-size:1em;line-height:1.22}
+.art p.res{font-size:.84em;line-height:1.35}}
 </style></head><body><main>
 <h1>Newsletters</h1>
 <p class="sub"><span id="total"></span> <a href="edicoes.html">Ver por edição</a></p>
@@ -43,17 +55,18 @@ html body .art h3 a:hover{text-decoration:underline;text-decoration-color:var(--
 <label><input type="checkbox" id="fnotas"> Com notas</label>
 </div>
 <div class="ui" id="conta"></div>
+<details class="legenda"><summary>O que cada ícone quer dizer</summary><ul id="icones"></ul></details>
 <div id="lista"></div>
 <p class="vazio" id="nada" hidden>Nenhum artigo com esses filtros.</p>
 <div class="ui"><button id="mais" type="button" hidden>Mostrar mais</button></div>
 <noscript><p>Esta página precisa de JavaScript. <a href="edicoes.html">Ver a lista de edições</a>.</p></noscript>
 </main>
 <script src="artigos.js?v=3694f741"></script>
-<script src="feedback.js?v=39b31b66"></script>
+<script src="feedback.js?v=4ff69c10"></script>
 <script>
 (function () {
   var A = window.NL_ARTIGOS, $ = function (i) { return document.getElementById(i); };
-  var PASSO = 25, grupo = '*', mostrar = PASSO;
+  var PASSO = 40, grupo = '*', mostrar = PASSO;
   var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var DIAS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
   function limpo(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
@@ -86,17 +99,17 @@ html body .art h3 a:hover{text-decoration:underline;text-decoration-color:var(--
     });
   }
   function listar() {
-    var r = filtrar(), L = $('lista'), ult = '';
+    var r = filtrar(), L = $('lista'), ult = '', G;
     L.textContent = '';
     r.slice(0, mostrar).forEach(function (a) {
-      if (a.data !== ult) { L.appendChild(el('h2', '', dia(a.data))); ult = a.data; }
+      if (a.data !== ult) { L.appendChild(el('h2', '', dia(a.data))); G = el('div', 'grade'); L.appendChild(G); ult = a.data; }
       var art = el('article', 'art'), t = el('div'), h = el('h3'), k = el('a', '', a.titulo), lado = el('div');
       k.href = a.link; h.appendChild(k);
-      t.appendChild(el('p', 'nl', a.newsletter + (a.modelo ? ' · por ' + a.modelo : '') + (a.secao ? ' · ' + a.secao : '')));
+      t.appendChild(el('p', 'nl', a.newsletter + (a.modelo ? ' · por ' + a.modelo : '')));
       t.appendChild(h);
       if (a.resumo) t.appendChild(el('p', 'res', a.resumo));
-      art.appendChild(t); art.appendChild(lado); L.appendChild(art);
-      NLFB.montar(lado, a);
+      art.appendChild(t); art.appendChild(lado); G.appendChild(art);
+      NLFB.montar(lado, a, true);
     });
     $('mais').hidden = r.length <= mostrar; $('nada').hidden = r.length > 0;
     $('total').textContent = r.length === A.length ? A.length + ' artigos.' : r.length + ' de ' + A.length + ' artigos.';
@@ -105,11 +118,15 @@ html body .art h3 a:hover{text-decoration:underline;text-decoration-color:var(--
   var t; $('q').oninput = function () { clearTimeout(t); t = setTimeout(function () { mostrar = PASSO; listar(); }, 150); };
   $('fav').onchange = $('flido').onchange = $('fnotas').onchange = function () { mostrar = PASSO; listar(); };
 
+  NLFB.nomes.forEach(function (n) { var i = el('li'); i.appendChild(NLFB.icone(n)); i.appendChild(el('span', '', n)); $('icones').appendChild(i); });
+
   var antes = null;
   function conta() {
     var agora = NLFB.ligada() ? (NLFB.conectado() ? 'dentro' : 'fora-' + NLFB.estado()) : 'desligada';
     if (agora === antes) return; antes = agora;
     var c = $('conta'); c.textContent = '';
+    // Já conectado, só resta o botão de sair: vai para o fim e os artigos sobem.
+    if (agora === 'dentro') $('lista').parentNode.appendChild(c); else $('lista').parentNode.insertBefore(c, document.querySelector('.legenda'));
     if (agora === 'dentro') {
       c.appendChild(el('span', '', 'Suas avaliações sincronizam entre aparelhos.'));
       var s = el('button', '', 'Sair deste aparelho'); s.type = 'button';

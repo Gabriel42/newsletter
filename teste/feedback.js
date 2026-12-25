@@ -7,6 +7,30 @@
   var NOTAS = ['Adorei', 'Gostei', 'Indiferente', 'Não gostei'];
   var SINAIS = [['lido', 'Lido'], ['quero_mais', 'Quero mais'], ['ja_conhecia', 'Já conhecia']];
 
+  // Ícones de 24 x 24, só traço. O nome continua em aria-label e title.
+  var ICONES = {
+    'Adorei': 'M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z',
+    'Gostei': 'M7 11l4-7c1.5 0 2.4 1 2.1 2.5L12.5 10H18a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 17 20H7zM7 11H4v9h3',
+    'Indiferente': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 15h7M9 9.5v.5M15 9.5v.5',
+    'Não gostei': 'M17 13l-4 7c-1.5 0-2.4-1-2.1-2.5L11.5 14H6a2 2 0 0 1-2-2.3l1-6A2 2 0 0 1 7 4h10zM17 13h3V4h-3',
+    'Lido': 'M4.5 12.5l5 5L19.5 7',
+    'Quero mais': 'M12 5v14M5 12h14',
+    'Já conhecia': 'M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4.5l3 1.8',
+    'Minhas notas': 'M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5'
+  };
+  function icone(nome) {
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', ICONES[nome]); s.appendChild(p);
+    return s;
+  }
+  function botao(nome, aoClicar) {
+    var bt = document.createElement('button');
+    bt.type = 'button'; bt.title = nome; bt.setAttribute('aria-label', nome);
+    bt.appendChild(icone(nome)); bt.addEventListener('click', aoClicar);
+    return bt;
+  }
+
   var memoria = {};
   function ler(k, padrao) {
     try { var t = localStorage.getItem(k); return t === null ? (k in memoria ? memoria[k] : padrao) : JSON.parse(t); }
@@ -96,20 +120,19 @@
   }
 
   var seq = 0;
-  function montar(lugar, artigo) {
+  // Com compacto, a caixa de notas abre pelo lápis; já fica aberta se houver uma nota.
+  function montar(lugar, artigo, compacto) {
     var b = { artigo: artigo, raiz: el('div', 'fb'), notas: {}, sinais: {} };
     b.raiz.setAttribute('role', 'group');
     b.raiz.setAttribute('aria-label', 'Avaliar: ' + artigo.titulo);
     var linha = el('div', 'fb-notas');
     NOTAS.forEach(function (n) {
-      var bt = el('button', '', n); bt.type = 'button';
-      bt.addEventListener('click', function () { mudar(artigo, 'avaliacao', valor(artigo.id, 'avaliacao') === n ? '' : n); });
+      var bt = botao(n, function () { b.ultimo = n; mudar(artigo, 'avaliacao', valor(artigo.id, 'avaliacao') === n ? '' : n); });
       b.notas[n] = bt; linha.appendChild(bt);
     });
     var linha2 = el('div', 'fb-sinais');
     SINAIS.forEach(function (s) {
-      var bt = el('button', '', s[1]); bt.type = 'button';
-      bt.addEventListener('click', function () { mudar(artigo, s[0], valor(artigo.id, s[0]) ? '' : 'sim'); });
+      var bt = botao(s[1], function () { b.ultimo = s[1]; mudar(artigo, s[0], valor(artigo.id, s[0]) ? '' : 'sim'); });
       b.sinais[s[0]] = bt; linha2.appendChild(bt);
     });
     var rotulo = el('label', 'fb-rotulo', 'Minhas notas');
@@ -117,6 +140,12 @@
     rotulo.htmlFor = b.texto.id;
     b.texto.addEventListener('input', function () { crescer(b.texto); mudar(artigo, 'notas', b.texto.value, 1200); });
     b.texto.addEventListener('blur', function () { pintar(); if (ler(K_FILA, {})[artigo.id]) agendar(0); });
+    b.texto.addEventListener('input', function () { b.ultimo = 'Minhas notas'; });
+    if (compacto) {
+      b.raiz.classList.add('compacto');
+      b.lapis = botao('Minhas notas', function () { abrir(b, b.texto.hidden); if (!b.texto.hidden) b.texto.focus(); });
+      linha2.appendChild(b.lapis); abrir(b, false);
+    }
     b.estado = el('p', 'fb-estado'); b.estado.setAttribute('aria-live', 'polite');
     b.entrada = el('form', 'fb-codigo'); b.entrada.hidden = true;
     var campo = el('input'); campo.type = 'password'; campo.placeholder = 'Seu código'; campo.setAttribute('aria-label', 'Seu código de acesso');
@@ -135,6 +164,11 @@
     return b;
   }
 
+  function abrir(b, sim) {
+    b.texto.hidden = !sim; b.lapis.setAttribute('aria-expanded', String(sim));
+    if (sim) crescer(b.texto);
+  }
+
   function crescer(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, 220) + 'px'; }
 
   function pintarBloco(b, fila) {
@@ -142,7 +176,11 @@
     NOTAS.forEach(function (n) { b.notas[n].setAttribute('aria-pressed', String(av === n)); });
     SINAIS.forEach(function (s) { b.sinais[s[0]].setAttribute('aria-pressed', String(!!valor(id, s[0]))); });
     var nota = valor(id, 'notas');
-    if (b.texto.value !== nota && document.activeElement !== b.texto) { b.texto.value = nota; crescer(b.texto); }
+    if (b.texto.value !== nota && document.activeElement !== b.texto) {
+      b.texto.value = nota;
+      if (b.lapis && nota) abrir(b, true); else crescer(b.texto);
+    }
+    if (b.lapis) b.lapis.classList.toggle('tem', !!nota);
     var pendente = !!fila[id], semCodigo = !ler(K_CODIGO, ''), msg = '';
     b.entrada.hidden = !(pendente && semCodigo && URL_PLANILHA && estado !== 'configurar');
     if (pendente) {
@@ -152,6 +190,8 @@
       else if (estado === 'falha') msg = 'Sem conexão: guardado neste aparelho, envio depois.';
       else msg = 'Salvando…';
     } else if (recentes[id]) msg = 'Salvo ✓';
+    // Diz o nome do ícone tocado, já que no telefone não há dica ao passar o mouse.
+    if (msg && b.ultimo && b.entrada.hidden) msg = b.ultimo + ' · ' + msg;
     if (b.estado.textContent !== msg) b.estado.textContent = msg;
   }
 
@@ -167,7 +207,7 @@
   window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('nl-fb-') === 0) pintar(); });
 
   window.NLFB = {
-    montar: montar, valor: valor, sincronizar: sincronizar,
+    montar: montar, valor: valor, icone: icone, nomes: Object.keys(ICONES), sincronizar: sincronizar,
     aoMudar: function (f) { ouvintes.push(f); },
     conectado: function () { return !!ler(K_CODIGO, ''); },
     ligada: function () { return !!URL_PLANILHA; },
