@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop — Friday 25 December 2026</title>
+<style>
+  header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  header { padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid currentColor; }
+  h1 { line-height: 1.2; margin: 0 0 4px; }
+  .tag { font-style: italic; margin: 0; }
+  h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .9em; margin: 38px 0 10px; }
+  h3 { line-height: 1.3; margin: 0 0 6px; }
+  article { margin: 0 0 28px; }
+  .meta { font-size: .85em; opacity: .75; margin: 0 0 8px; }
+  .label { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-right: 4px; }
+  .pull { font-style: italic; border-left: 3px solid currentColor; padding-left: 10px; margin: 12px 0; }
+  table.split { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .9em; }
+  table.split th, table.split td { border: 1px solid currentColor; padding: 4px 7px; text-align: left; vertical-align: top; }
+  details { margin: 6px 0; font-size: .9em; }
+  summary { cursor: pointer; font-weight: 600; }
+  details li { margin-bottom: 6px; }
+  pre { overflow-x: auto; font-size: .85em; padding: 10px; border: 1px solid currentColor; border-radius: 6px; }
+  .note { font-size: .85em; opacity: .8; }
+  footer { margin-top: 36px; font-size: .8em; opacity: .75; }
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"></head>
+<body data-newsletter="the-game-loop"><nav class="site-home"><a href="../index.html">← All newsletters</a></nav>
+<header>
+  <h1>The Game Loop — Friday 25 December 2026</h1>
+  <p class="tag">Gamedev, board games, TTRPGs, technology and AI.</p>
+  <p class="meta">Edition #17 · about a 12-minute read (plus the Sources boxes). Today: cards that set off other cards, and who gets to go first.</p>
+</header>
+
+<main>
+
+<h2>The tabletop table</h2>
+
+<article>
+  <h3>Neon Hope: three people from northern Germany, sixteen face-down tokens</h3>
+  <p class="meta"><span class="label">Board game</span><span class="label">Made by people like you</span><span class="label">Small team</span> Reviewed 15 Dec 2026</p>
+  <p>Most campaign card games settle a test with a dice roll or a token drawn from a bag. <strong><em>Neon Hope</em></strong> lays <strong>sixteen tokens face down in a 4 × 4 grid</strong>. When you try something risky you play cards to improve your odds, then turn one over: anything from +3 to −3, with one automatic success and one automatic failure somewhere among them. The token then <strong>stays face up</strong>. Each test tells the whole table a little more about the next one.</p>
+  <p>It’s a cooperative game for 1 to 4 players about resisting a corporation in a cyberpunk city, told over five sessions. A “surveillance” track is the clock, and choices are written into a log: Board Game Quest counted 25 possible setups for the last mission and 33 epilogues. Its reviewer gave it 4 stars and found it less punishing than <em>Arkham Horror: The Card Game</em>, with two complaints: enemies that pin you to one place, above all when playing solo, and a slow setup without dividers for the cards.</p>
+  <p><strong>Who made it.</strong> <strong>Dominik Schönleben</strong> wrote about technology for WIRED and worked at Niantic; <strong>Francesco Grothe</strong> programs robots part-time; <strong>Torben Ratzlaff</strong> is a freelance designer who had already made <em>Beacon Patrol</em>. They had been at it for four years when they went to Kickstarter in April 2025, asking for €30,000. That target, they said, wouldn’t cover what they had already spent. Their own hours were in none of the budgets, and they didn’t plan to pay themselves even if it worked. The largest cost was art: more than 400 illustrated cards, none made with AI. The page now shows <strong>€117,260 from 947 backers</strong>.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.boardgamequest.com/neon-hope-review/">Neon Hope Review</a> · Tony Mastrangeli · Board Game Quest · 15 Dec 2026 · review · tests, surveillance, log, setups and epilogues, 4 stars, complaints</li>
+    <li><a href="https://www.boardseyeview.net/post/neon-hope">Neon Hope</a> · no author named · Board’s Eye View · 14 Mar 2025 · preview of a prototype · the 4 × 4 grid, tokens staying face up</li>
+    <li><a href="https://kulturgutspiel.de/en/economy/neon-hope-a-look-behind-the-scenes-of-a-crowdfunding-campaign">Neon Hope: a look behind the scenes of a crowdfunding campaign</a> · Sebastian Wenzel · kulturgutspiel · 8 Apr 2025, updated 13 May 2025 · report · four years, target, unpaid hours, art, AI</li>
+    <li><a href="https://neonhopegame.com/meet-the-team/">Meet the Team!</a> · Hopeful Games · date not shown · primary (publisher’s site) · who they are and what else they do</li>
+    <li><a href="https://www.kickstarter.com/projects/hopefulgames/neon-hope-cyberpunk-meets-solarpunk/posts/4366844">NEON HOPE</a> · Hopeful Games · Kickstarter · page last updated 20 Nov 2026 · primary (campaign page) · total and backers</li>
+    <li><a href="https://tabletopgamesblog.com/2025/02/15/neon-hope-saturday-review">Neon Hope (Saturday Review)</a> · no author named · Tabletop Games Blog · 15 Feb 2025 (from the address) · review · number of players</li>
+  </ul>
+  <p class="note">The grid is described from a prototype; Board Game Quest confirms a grid in the finished game but not its size. The remark that each test informs the next is mine. The updated total is higher than the €104,000 reported in May 2025; I don’t know what was added since.</p></details>
+</article>
+
+<article>
+  <h3>Where the crew sheet came from</h3>
+  <p class="meta"><span class="label">TTRPG</span><span class="label">Rules design</span> Published 14 Dec 2026</p>
+  <p>In <strong><em>Blades in the Dark</em></strong>, players make their gang as well as their characters. The crew has a type, a reputation and a sheet of its own. On Rascal’s podcast, its designer <strong>John Harper</strong> says that this came partly from running about <strong>100 sessions of another game</strong>, Kevin Crawford’s space sandbox <strong><em>Stars Without Number</em></strong>.</p>
+  <p>That book is famous for its tables: roll, and you have a planet with two problems. What it doesn’t ask, says Harper, is <em>what kind of crew</em> is landing on it. Smugglers, doctors and mercenaries all get the same tools, so the person running the game has to do the fitting every week. “It’s GM work all the way down.” A crew sheet moves that decision to the players and to the first evening.</p>
+  <p>Host Thomas Manuel adds a second mismatch: people think of it as a game of exploration, while most of what the tables produce is inhabited, with governments and quarrels. Harper’s suggestion is a mandate to help the worlds you visit, one planet a week. The reading club goes on with <em>Wildsea</em> in January and <em>Blades ’68</em> in February.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.rascal.news/talkback-stars-without-number/">Talkback: Stars Without Number</a> · Thomas Manuel · Rascal · 14 Dec 2026 · podcast page with summary · everything in this item</li>
+  </ul>
+  <p class="note">I read the page and didn’t listen to the episode. That the crew sheet “moves the decision to the first evening” is my way of putting it.</p></details>
+</article>
+
+<article>
+  <h3>The publisher behind EN World goes down to one person</h3>
+  <p class="meta"><span class="label">TTRPG</span><span class="label">Business</span> Posted 22 Dec 2026</p>
+  <p><strong>Russ “Morrus” Morrissey</strong> has run the role-playing site EN World for 27 years, and calls 2026 the worst of them. He gives figures, which publishers rarely do:</p>
+  <ul>
+    <li>EN Publishing’s payroll was about <strong>£30,000 a month</strong>. It has used up two thirds of savings built over two decades.</li>
+    <li>Its crowdfunding campaigns bring in about <strong>a third</strong> of what they used to. The latest, a <em>Level Up</em> book, just passed £30,000, where he would have expected £100,000 two years ago.</li>
+    <li>Advertising on the site is also down to about a third.</li>
+    <li>At the Dragonmeet convention the stand made <strong>£300</strong>, less than the hotel.</li>
+    <li>From March 2027 the company will have <strong>one employee: him</strong>.</li>
+  </ul>
+  <p>He names US tariffs, new EU rules, the price of paper, shipping and storage, and customers with less money. About AI he says that he has no data, but would be amazed if it weren’t part of it. The fighter’s guide <em>Steel &amp; Skill</em> is still planned.</p>
+  <p>The 16 December edition listed a <em>Level Up</em> Kickstarter at about 594% of its goal. That is the same kind of figure seen from outside: a small goal, passed many times, on a book that he says lost money.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.enworld.org/threads/its-a-relief-to-see-the-back-of-2026-a-sobering-reflection-on-our-little-corner-of-the-ttrpg-industry.721844/">It’s a relief to see the back of 2026… a sobering reflection on our little corner of the TTRPG industry</a> · Morrus · EN World · 22 Dec 2026 (shown as “Tuesday”) · primary (his own post) · all figures and causes</li>
+  </ul>
+  <p class="note">All figures are his own and unaudited. He refers to the campaign as the <em>Level Up</em> tome; I take it to be the one listed on 16 December.</p></details>
+</article>
+
+<h2>Deep dive</h2>
+
+<article>
+  <h3>Who goes first? The waiting line under every chain reaction</h3>
+  <p class="meta"><span class="label">Card games</span><span class="label">Mechanics</span><span class="label">Rules design</span></p>
+  <p>You place a card. It sets off the two beside it. One of those sets off a third. <strong>Which goes next?</strong> It sounds like a detail for the rulebook’s last page, but the answer can change the score, and every game built on chain reactions has had to choose one.</p>
+  <p>Take four cards. <em>Bell</em> is worth 1 and rings its left and right neighbours. <em>Drum</em>, on the left, adds 3 and rings <em>Flute</em>. <em>Mirror</em>, on the right, doubles the score. <em>Flute</em> adds 5.</p>
+  <table class="split">
+    <tr><th>Rule</th><th>Order</th><th>Score</th></tr>
+    <tr><td><strong>Wait your turn:</strong> new effects join the end of the line</td><td>Bell 1, Drum 4, Mirror 8, Flute</td><td><strong>13</strong></td></tr>
+    <tr><td><strong>Follow the thread:</strong> finish everything a card started before moving on</td><td>Bell 1, Drum 4, Flute 9, Mirror</td><td><strong>18</strong></td></tr>
+  </table>
+  <p>Same cards, same places. Here is what some well-known games do.</p>
+
+  <p><strong><em>Magic</em>: the last to arrive goes first.</strong> Spells and abilities pile up on <em>the stack</em>, and the top one is dealt with first, so an answer always comes before the thing it answers. If several abilities trigger at the same moment, the player whose turn it is puts theirs at the bottom, and the opponent’s happen first. The stack arrived with the Sixth Edition rules. Before it there was <em>the batch</em>, which head designer <strong>Mark Rosewater</strong> remembers as having an internal logic but being “very hard to follow”.</p>
+
+  <p><strong><em>Slay the Spire</em>: one line with two doors.</strong> Everything that happens in a fight is an action in a queue. The wiki that modders use gives the two commands: <code>addToBottom()</code> to go to the back of the line, <code>addToTop()</code> to push in at the front. Each card’s author picks a door for each effect. It is less a rule than a way of making exceptions cheap.</p>
+
+  <p><strong><em>Hearthstone</em>: follow the thread, oldest first.</strong> Blizzard has never published the full procedure, so players worked it out by experiment and wrote their own “advanced rulebook”. Things react in the order in which they came into play. If a reaction causes something else, that is settled completely before the next one gets its turn. And the dead wait: a minion at zero health stays on the board, still reacting, until the whole sequence is over.</p>
+
+  <p><strong><em>Balatro</em>: the player is the queue.</strong> Jokers fire from left to right, and you can drag them. In one guide’s example a Polychrome joker (×1.5) stands second from the left and the hand scores 9,200. Move it to the end and the same hand scores 11,700. The multiplier now applies to everything that was added before it. Sorting the row <em>is</em> the skill. The game won’t tell you the result beforehand, on purpose: its creator, LocalThunk, prefers that you “set up your Rube Goldberg machine and watch it go”. Mark Brown of Game Maker’s Toolkit thinks that’s a flaw, since the answer can be worked out by anyone with a spreadsheet and enough patience.</p>
+
+  <p><strong>And if it never stops?</strong> Two cards that set each other off will go on for ever, and each game needs a way out. <em>Magic</em> has the driest: if a loop contains only mandatory actions, <strong>the game is a draw</strong>. If a player could stop, they must name a number of repetitions. In <em>Hearthstone</em>, it appears, a trigger can’t go off inside itself; the extra ones are paid out afterwards. A simpler rule, common in small designs, is that each card fires <strong>once per chain</strong>.</p>
+
+  <p>When a game doesn’t say, players notice. In January 2022 a group of <em>Super Auto Pets</em> fans tried to deduce why their animals acted in the order they did. Highest attack first, said one. That doesn’t explain these cases, said another. The thread ends with someone deciding to wait for word from the developers.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://mtg.wiki/page/Stack">Stack</a> · wiki contributors · MTG Wiki · date not shown · community wiki citing the official rules · last in, first out; order of simultaneous abilities (rule 405.3)</li>
+    <li><a href="https://magic.wizards.com/en/news/making-magic/stack-2006-11-20">On the Stack</a> · Mark Rosewater · Wizards of the Coast · 20 Nov 2006 · primary (designer’s column) · the batch, Sixth Edition, the quote</li>
+    <li><a href="https://mtg-rules.vercel.app/chapters/722">Magic: The Gathering Comprehensive Rules, “Taking Shortcuts”</a> · Wizards of the Coast, unofficial copy · edition not shown · primary text on a third-party site · mandatory loops and the draw</li>
+    <li><a href="https://mtg.wiki/page/Loop">Loop</a> · wiki contributors · MTG Wiki · date not shown · community wiki · naming a number, the draw (second source)</li>
+    <li><a href="https://github-wiki-see.page/m/daviscook477/BaseMod/wiki/Base-Game-Information">Base Game Information</a> · daviscook477 and contributors · BaseMod wiki (mirror of GitHub) · date not shown · modding documentation · the action queue and its two commands</li>
+    <li><a href="https://hearthstone.wiki.gg/wiki/Sequence">Advanced rulebook: Sequence</a> · wiki contributors · Hearthstone Wiki · date not shown · community wiki, by experiment · order of play, resolving in depth, deaths, self-triggering</li>
+    <li><a href="https://progameguides.com/balatro/best-joker-order-in-balatro/">Best Joker Order in Balatro</a> · Krista McCay · Pro Game Guides · 14 Mar 2024, updated 16 Mar 2024 · guide · the 9,200 and 11,700 example</li>
+    <li><a href="https://gmtk.substack.com/p/balatros-cursed-design-problem">Balatro’s “Cursed” Design Problem</a> · Mark Brown · GMTK · 2 Apr 2024 · design essay · the missing preview, LocalThunk’s reasons and quote</li>
+    <li><a href="https://steamcommunity.com/app/1714040/discussions/0/3198118348349750330">Super Auto Pets discussion</a> · several players · Steam · 4–6 Jan 2022 · forum · the attempts to work out the order</li>
+  </ul>
+  <p class="note">The four cards are my invention and were run in Godot (see below). The guide’s <em>Balatro</em> figures fit together: a multiplier of 14 × 1.5 + 25 = 46, against (14 + 25) × 1.5 = 58.5, on 200 chips. The 14 and the 25 are my reconstruction. The <em>Slay the Spire</em> page describes the first game; I haven’t checked the second. <em>Hearthstone</em> patches may have changed details, as that wiki itself warns. “Common in small designs” is my impression, not a count.</p></details>
+</article>
+
+<h2>The Godot corner</h2>
+
+<article>
+  <h3>A chain reaction that can’t get stuck, with both orders in it</h3>
+  <p class="meta"><span class="label">Godot 4.8</span><span class="label">GDScript</span><span class="label">Grid</span></p>
+  <p>The tempting way to write “this card sets off its neighbours” is a function that calls itself. It works, until two cards point at each other and the game freezes, or until you want a pause between two effects. The alternative is to keep the waiting line yourself, as an array of cells:</p>
+<pre>
+class_name Chain
+
+enum Order { WAIT_YOUR_TURN, FOLLOW_THE_THREAD }
+
+# cards: Vector2i -&gt; { name, add, times, rings: Array[Vector2i] }
+static func resolve(cards: Dictionary, start: Vector2i, order: Order) -&gt; Array[Dictionary]:
+    var line: Array[Vector2i] = [start]
+    var done := {}
+    var steps: Array[Dictionary] = []
+    var score := 0
+    while not line.is_empty():
+        var cell: Vector2i = line.pop_front()
+        if done.has(cell) or not cards.has(cell):
+            continue
+        done[cell] = true
+        var card: Dictionary = cards[cell]
+        score = (score + card.get("add", 0)) * card.get("times", 1)
+        steps.append({ "cell": cell, "name": card["name"], "score": score })
+        var next: Array[Vector2i] = []
+        for offset: Vector2i in card.get("rings", []):
+            next.append(cell + offset)
+        if order == Order.WAIT_YOUR_TURN:
+            line = line + next
+        else:
+            line = next + line
+    return steps
+</pre>
+  <ul>
+    <li><strong>One line decides the order.</strong> <code>line + next</code> sends the new cells to the back. <code>next + line</code> lets them in at the front, in the order in which they were written. That is the whole difference between 13 and 18.</li>
+    <li><strong><code>done</code> is the way out of loops.</strong> Each cell fires once. When I made <em>Flute</em> ring <em>Drum</em> again, the result didn’t change. To allow several goes, store a counter in place of <code>true</code>, with a limit.</li>
+    <li><strong>Empty squares cost nothing.</strong> A card may ring a cell off the edge; <code>cards.has()</code> throws it away.</li>
+  </ul>
+  <p>The board is a dictionary, and each card a small one inside it:</p>
+<pre>
+var cards := {
+    Vector2i(1, 1): { "name": "Bell", "add": 1, "rings": [Vector2i.LEFT, Vector2i.RIGHT] },
+    Vector2i(0, 1): { "name": "Drum", "add": 3, "rings": [Vector2i.UP] },
+    Vector2i(2, 1): { "name": "Mirror", "times": 2 },
+    Vector2i(0, 0): { "name": "Flute", "add": 5 },
+}
+</pre>
+  <p><strong>Work it out first, show it afterwards.</strong> The function doesn’t touch the screen. It returns a list of what happened, with the running score, and something else plays that list back:</p>
+<pre>
+for entry in Chain.resolve(cards, Vector2i(1, 1), Chain.Order.FOLLOW_THE_THREAD):
+    label.text = "%s: %d" % [entry["name"], entry["score"]]
+    await get_tree().create_timer(0.3).timeout
+</pre>
+  <p>Because the result is known before the animation starts, the player can skip it, or you can speed it up as the chain gets longer, and the score can’t come out differently.</p>
+  <p><strong>A bigger example.</strong> A developer called <strong>sparepartsstudio</strong> described the same split on the Godot forum in November, for a template that scores poker hands. Each step is recorded as an event and the interface replays them. The scoring order is fixed, and 39 of its 40 “charms” are plain data files (when it fires, under what condition, what it does) read by one general function. A bot plays whole runs without a screen to check that saving and loading don’t change the result.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://github.com/godotengine/godot/blob/master/doc/classes/Array.xml">Array class reference (source)</a> · Godot contributors · GitHub, godotengine/godot · read 25 Dec 2026 · primary (documentation) · <code>pop_front()</code> and its cost</li>
+    <li><a href="https://forum.godotengine.org/t/balatro-style-scoring-in-gdscript-poker-hands-as-data-a-fixed-scoring-order-and-charms-with-no-code/146384">Balatro-style scoring in GDScript: poker hands as data, a fixed scoring order, and charms with no code</a> · sparepartsstudio · Godot Forum · 3 Nov 2026 · primary (developer’s post) · events, 39 of 40 charms, the bot</li>
+  </ul>
+  <p class="note">I ran <code>resolve()</code> in Godot 4.8 stable on the four cards, with both orders, with a loop and with a cell off the board. The playback was run from a test script, which uses <code>create_timer()</code> directly; inside a node, write it as shown. The documentation warns that <code>pop_front()</code> shifts every other element, which matters for very long arrays and not for a small board. The forum post presents a template distributed on itch.io; I haven’t tried it.</p></details>
+</article>
+
+<h2>The video bench</h2>
+
+<article>
+  <h3>Six seconds of your trailer that you don’t get to choose</h3>
+  <p class="meta"><span class="label">Video</span><span class="label">Steam</span><span class="label">Marketing</span></p>
+  <p>Steam cuts a second trailer out of yours. It’s called a <strong>microtrailer</strong>: a six-second loop, made automatically from the first trailer on the page. Valve’s documentation is clear that you can’t customise it. What you can control is the film it’s cut from.</p>
+  <p><strong>What Valve asks for.</strong> The first trailer should be “primarily gameplay”. Assume that a visitor may give it less than ten seconds, or watch it <strong>without sound</strong>. Leaving the interface on the screen often helps. The two first trailers appear ahead of the screenshots.</p>
+  <p><strong>What a trailer editor adds.</strong> <strong>Derek Lieu</strong>, who cut trailers for <em>Spelunky 2</em>, wrote a guide to “the simplest trailer to make”, for a first game with no audience yet. He calls it a glorified animated GIF:</p>
+  <ul>
+    <li>Shots of about <strong>3 to 5 seconds</strong>, so that somebody dragging the progress bar can’t miss one.</li>
+    <li>The game loop first, with the dull parts cut. New places and enemies later.</li>
+    <li>Interface on. People read the genre from it. He says that this is the one case where he recommends it.</li>
+    <li>No logos, no slow camera moves, no title cards, no voice-over. In his research those were what made people impatient.</li>
+    <li><strong>90 to 180 seconds</strong> in all, less if the game is small.</li>
+  </ul>
+  <p>He limits the advice to the Steam page. A video for YouTube or social media has another job, and somebody who already has a following shouldn’t announce a game this plainly.</p>
+  <p><strong>Export settings,</strong> for DaVinci Resolve or anything else: 1920 × 1080, 30 or 60 frames a second, H.264 video at 5,000 Kbps or more, AAC sound at 44.1 or 48 kHz, in an .mp4 or .mov. A page can’t be released without a trailer, or while one is still being converted.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://partner.steamgames.com/doc/store/trailer">Trailers</a> · Valve · Steamworks Documentation · date not shown · primary (documentation) · microtrailers, requirements, recommendations</li>
+    <li><a href="https://gamedeveloper.com/business/the-simplest-trailer-to-make-for-your-steam-page">The simplest trailer to make for your Steam page</a> · Derek Lieu · Game Developer · 19 Apr 2021 · blog · all of the editing advice</li>
+  </ul>
+  <p class="note">Lieu’s guide is five years old; Steam’s pages have changed since, and the copy of Valve’s documentation that I read dates from October 2026. I haven’t tested an export. Which six seconds Steam picks is not explained.</p></details>
+</article>
+
+<h2>Around the industry</h2>
+
+<article>
+  <h3>Team Cherry: a second free expansion, and three games by other people</h3>
+  <p class="meta"><span class="label">Video games</span><span class="label">Indie</span><span class="label">Publishing</span> Announced 23 Dec 2026</p>
+  <p>Less than two weeks after <em>Sea of Sorrow</em>, <strong><em>Hollow Knight: Silksong</em></strong> has a second expansion on the way. <strong><em>Steelslayer</em></strong> is due in 2027, free like the first, and stars Steel Assassin Sharpe, a character first thought up by a backer of the original Kickstarter, Jaspal Boodram.</p>
+  <p>The same post points to the studio’s other new activity. Since 27 November it has been a publisher, <strong>Team Cherry Presents</strong>, with three first games, none dated:</p>
+  <ul>
+    <li><strong><em>The Botanist and the Translator</em></strong>, by <strong>Makoto Koji</strong>, the voice of Hornet: you talk to animals on another planet by matching the rhythm of four languages.</li>
+    <li><strong><em>Blokkan: Secret of the Walking City</em></strong>, by <strong>Rohan Fraser</strong>: a detective story in a city of robots that walks. Christopher Larkin, who scored <em>Silksong</em>, writes the music.</li>
+    <li><strong><em>Radio Rain</em></strong>, by <strong>Studio Stobie</strong>: a platform adventure in endless rain, with a radio station for a soundtrack.</li>
+  </ul>
+  <p>What the label offers includes a person: <strong>Huy Le</strong>, Team Cherry’s fourth member, is technical director, building tools and helping out when a developer is stuck. The contracts’ terms aren’t public.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.pcgamer.com/games/action/team-cherry-delivers-for-the-holidays-a-new-silksong-expansion-is-coming-next-year/">Team Cherry delivers for the holidays: a new Silksong expansion is coming next year</a> · Andy Chalk · PC Gamer · 23 Dec 2026 · news report · <em>Steelslayer</em>, Sharpe, the links to the three games</li>
+    <li><a href="https://mixed-news.com/en/team-cherry-presents-three-indie-games-blokkan-radio-rain-botanist/">Silksong’s developer is publishing three games from indie creators</a> · Michael Zelich · MIXED News · 1 Dec 2026 · news report · Huy Le’s role, the three games</li>
+    <li><a href="https://kicksandgrips.com/news/team-cherry-launches-indie-label-with-a-game-from-hornet-s-voice-actor">Team Cherry launches indie label with a game from Hornet’s voice actor</a> · Darryl Polo · Kicks &amp; Grips · 27 Nov 2026 · news report · date of the label, Koji as Hornet</li>
+    <li><a href="https://www.gematsu.com/2026/11/team-cherry-presents-and-studio-stobie-announce-moody-platform-adventure-game-radio-rain-for-pc">Radio Rain announced for PC</a> · Sal Romano · Gematsu · 27 Nov 2026 · news report · Studio Stobie, the game</li>
+  </ul></details>
+</article>
+
+<article>
+  <h3>Why System Shock 2’s mutants shoot like that</h3>
+  <p class="meta"><span class="label">Video games</span><span class="label">Animation</span><span class="label">History</span> Reported 24 Dec 2026</p>
+  <p>In <strong><em>System Shock 2</em></strong>, the hybrids fire a shotgun with one hand, at shoulder height. It is unsettling, and it was an accident. Looking Glass had recorded the motion capture for that game and for <em>Thief</em> in <strong>a single session with a single actor</strong>, says <em>Thief</em>’s producer <strong>Josh Randall</strong> in an interview with Nightdive. They either forgot the shooting or didn’t record enough of it. So a <em>Thief</em> guard’s movement with a <strong>sword</strong> was given a different hand position and a gun.</p>
+  <p>The studio had been chosen partly because it was within walking distance. Its main business was optics.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.pcgamer.com/games/fps/system-shock-2s-npcs-had-such-unusual-shooting-animations-because-the-developers-forgot-to-record-mocap-for-enemies-with-guns/">System Shock 2’s NPCs had such unusual shooting animations because the developers forgot to record mocap for enemies with guns</a> · Jody Macgregor · PC Gamer · 24 Dec 2026 · news report on the Nightdive interview · everything in this item</li>
+  </ul>
+  <p class="note">One person’s memory, more than 25 years later. I haven’t seen the interview itself.</p></details>
+</article>
+
+<h2>Around Grenoble and Lyon</h2>
+
+<article>
+  <h3>A Smash evening on the 30th, and what PIXEL has on besides the tournament</h3>
+  <p class="meta"><span class="label">Local</span></p>
+  <ul>
+    <li><strong>Wednesday 30 December, 20:00, Grenoble:</strong> another open-table evening at <strong>K fée des jeux</strong>, 1 quai Stéphane Jay, registration required, as on Monday 28. No price shown.</li>
+    <li><strong>Wednesday 30 December, 19:30, Lyon 2e:</strong> <strong>Sauria #28</strong>, a <em>Super Smash Bros. Ultimate</em> tournament at 22 quai Perrache, no price shown (aggregator only). Another page of the same site gave 23 December, as reported that day, so check with the organisers.</li>
+    <li><strong>Saturday 9 January, 14:00, Lyon:</strong> <strong>Arca-Sys #19</strong>, a video game tournament at 49 rue des Antonins, no price shown (aggregator only). On the same weekend, the <strong>Festival des Jeux</strong> in Villefranche-sur-Saône.</li>
+    <li><strong>22 January to 6 February, Villard-Bonnot:</strong> <strong>PIXEL 2027</strong>, Espace Aragon, 19 boulevard Jules Ferry. The exhibition <em>Sous la map</em>, by the collective Sous les Néons, is about how maps in indie games shape their stories: free, every day from 14:00 to 20:30. <strong>Saturday 6 February, 19:00:</strong> a concert of video game music by local music schools, arranged by Robin Melchior, free with booking.</li>
+    <li><strong>Saturday 30 January, 10:00–14:00:</strong> also for PIXEL, a free workshop on <strong>how a video game is made</strong>, at the Médiathèque Jean Pellerin (aggregator only).</li>
+  </ul>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.kfeedesjeux.com/">K fée des jeux</a> · no author named · venue website · read 25 Dec 2026 · primary · the evening of 30 December</li>
+    <li><a href="https://oazis.app/sorties/lyon/jeux">Jeux &amp; soirées ludiques à Lyon</a> · no author named · Oazis · copy of 21 Dec 2026 · event listing (aggregator) · Sauria, Arca-Sys, Villefranche</li>
+    <li><a href="https://oazis.app/sorties/grenoble/jeux">Jeux &amp; soirées ludiques à Grenoble</a> · no author named · Oazis · copy of 11 Dec 2026 · event listing (aggregator) · the workshop</li>
+    <li><a href="https://www.echosciences-grenoble.fr/evenements/pixel-2027-festival-de-jeux-video">PIXEL 2027: festival de jeux vidéo</a> · no author named · Echosciences Grenoble · date not shown · event page · exhibition, concert, address</li>
+  </ul>
+  <p class="note">The aggregator copies are a few days to two weeks old. PIXEL’s page promised its detailed programme for November and I read a version without it. It doesn’t give a booking link for the concert.</p></details>
+</article>
+
+</main>
+
+<footer>
+  The Game Loop · Edition #17 · Researched and written by Claude on 25 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. Facts, claims, my calculations and my interpretations are labelled in the Sources boxes; the Godot script was run in Godot 4.8.
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All newsletters</a></nav></body>
+</html>
