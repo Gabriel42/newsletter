@@ -4,8 +4,8 @@
 <title>Newsletters</title>
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="theme.css?v=4ff69c10">
-<link rel="stylesheet" href="feedback.css?v=4ff69c10">
+<link rel="stylesheet" href="theme.css?v=f2f1f3aa">
+<link rel="stylesheet" href="feedback.css?v=f2f1f3aa">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:19px/1.5 Georgia,serif}
@@ -25,7 +25,9 @@ h1{font-size:1.8em;margin:0}
 h2{font-size:1em;color:var(--mut);font-weight:normal;margin:24px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .art{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--box)}
-.art>div:first-child{flex:1}
+.art .texto{flex:1}
+.art .faixa{display:block;margin:-14px -16px 0;height:92px;overflow:hidden;border-radius:11px 11px 0 0;background:var(--line)}
+.faixa img{display:block;width:100%;height:100%;object-fit:cover}
 .nl{font:700 .66em/1.4 system-ui,sans-serif;letter-spacing:.03em;color:var(--acc);margin:0}
 .art h3{font-size:1.05em;line-height:1.25;margin:3px 0 5px;overflow-wrap:break-word}
 html body .art h3 a{color:var(--fg);text-decoration:none}
@@ -38,10 +40,22 @@ html body .art h3 a:hover{text-decoration:underline;text-decoration-color:var(--
 .legenda svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #mais{display:block;margin:26px auto 0}
 .vazio{color:var(--mut)}
+/* Com espaço, os botões ficam em duas linhas de quatro à direita do texto; notas e avisos, embaixo. */
+@media (min-width:901px){
+.art{display:grid;grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:auto auto 1fr;gap:4px 16px;align-items:start}
+.art .faixa{grid-area:1/1/2/3;margin-bottom:8px}
+.art .texto{grid-area:2/1/4/2}
+.art .lado,.art .fb{display:contents}
+.art .fb .fb-notas{grid-area:2/2;margin:0}
+.art .fb .fb-sinais{grid-area:3/2;margin:0}
+.art .fb textarea{grid-area:4/1/5/3}
+.art .fb-estado{grid-area:5/1/6/3}
+.art .fb-codigo{grid-area:6/1/7/3}}
 @media (max-width:600px){
 html body main{padding:20px 12px 50px}
 .grade{gap:8px;margin-top:10px}
-.art{padding:10px 8px}
+.art{padding:10px 8px;gap:8px}
+.art .faixa{margin:-10px -8px 0;height:70px}
 .art h3{font-size:1em;line-height:1.22}
 .art p.res{font-size:.84em;line-height:1.35}}
 </style></head><body><main>
@@ -62,7 +76,7 @@ html body main{padding:20px 12px 50px}
 <noscript><p>Esta página precisa de JavaScript. <a href="edicoes.html">Ver a lista de edições</a>.</p></noscript>
 </main>
 <script src="artigos.js?v=3694f741"></script>
-<script src="feedback.js?v=4ff69c10"></script>
+<script src="feedback.js?v=f2f1f3aa"></script>
 <script>
 (function () {
   var A = window.NL_ARTIGOS, $ = function (i) { return document.getElementById(i); };
@@ -103,11 +117,18 @@ html body main{padding:20px 12px 50px}
     L.textContent = '';
     r.slice(0, mostrar).forEach(function (a) {
       if (a.data !== ult) { L.appendChild(el('h2', '', dia(a.data))); G = el('div', 'grade'); L.appendChild(G); ult = a.data; }
-      var art = el('article', 'art'), t = el('div'), h = el('h3'), k = el('a', '', a.titulo), lado = el('div');
+      var art = el('article', 'art'), t = el('div', 'texto'), h = el('h3'), k = el('a', '', a.titulo), lado = el('div', 'lado');
       k.href = a.link; h.appendChild(k);
       t.appendChild(el('p', 'nl', a.newsletter + (a.modelo ? ' · por ' + a.modelo : '')));
       t.appendChild(h);
       if (a.resumo) t.appendChild(el('p', 'res', a.resumo));
+      if (a.img) {
+        // A imagem repete o link do título, então fica fora da leitura de tela e do Tab.
+        var f = el('a', 'faixa'), g = el('img');
+        f.href = a.link; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+        g.loading = 'lazy'; g.alt = ''; g.src = 'img/' + a.img; g.style.objectPosition = a.pos;
+        f.appendChild(g); art.appendChild(f);
+      }
       art.appendChild(t); art.appendChild(lado); G.appendChild(art);
       NLFB.montar(lado, a, true);
     });

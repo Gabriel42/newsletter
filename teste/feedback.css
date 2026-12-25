@@ -29,6 +29,10 @@ html body .fb-estado{margin:6px 0 0;font-size:16px;color:var(--mut)}
 .fb.compacto .fb-codigo{grid-template-columns:minmax(0,1fr)}
 html body .fb.compacto .fb-estado{font-size:15px;line-height:1.3}
 @media (hover:hover) and (min-width:900px){
-.fb.compacto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}
-.fb.compacto button{min-height:36px}
-.fb.compacto textarea,.fb.compacto .fb-estado,.fb.compacto .fb-codigo{grid-column:1/-1}}
+.fb.compacto button{min-height:34px}
+.fb.compacto svg{width:21px;height:21px}}
+/* Banner de cada artigo, acima do título. */
+html body .banner{margin:26px 0 12px;padding:0}
+.banner img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:10px;background:var(--line)}
+html body .banner figcaption{margin:4px 0 0;font:400 13px/1.35 system-ui,sans-serif;color:var(--mut);text-align:right}
+html body .banner figcaption a{color:inherit}

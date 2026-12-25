@@ -184,7 +184,7 @@
     var pendente = !!fila[id], semCodigo = !ler(K_CODIGO, ''), msg = '';
     b.entrada.hidden = !(pendente && semCodigo && URL_PLANILHA && estado !== 'configurar');
     if (pendente) {
-      if (!URL_PLANILHA) msg = 'Guardado só neste aparelho: a planilha ainda não está ligada.';
+      if (!URL_PLANILHA) msg = 'Guardado só neste aparelho.';
       else if (estado === 'configurar') msg = 'A planilha ainda está sem o seu código.';
       else if (semCodigo) msg = estado === 'codigo' ? 'Código incorreto. Tente de novo.' : 'Digite seu código uma vez para salvar neste aparelho.';
       else if (estado === 'falha') msg = 'Sem conexão: guardado neste aparelho, envio depois.';
