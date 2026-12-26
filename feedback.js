@@ -174,7 +174,17 @@
     if (sim) crescer(b.texto);
   }
 
-  function crescer(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, 220) + 'px'; }
+  // A caixa acompanha o texto até o limite; depois disso, a nota rola dentro dela.
+  // Ao lado do artigo, o limite é o espaço até o próximo bloco (ver arrumar).
+  var LIMITE = 400;
+  function crescer(t) {
+    if (t.hidden) return;
+    t.style.height = 'auto';
+    t.style.height = Math.min(t.scrollHeight + 4, t.limite || LIMITE) + 'px';
+  }
+  window.addEventListener('resize', function () {
+    Object.keys(blocos).forEach(function (id) { blocos[id].forEach(function (b) { crescer(b.texto); }); });
+  });
 
   function pintarBloco(b, fila) {
     var id = b.artigo.id, av = valor(id, 'avaliacao');
@@ -232,20 +242,33 @@
       var l = document.querySelector('[data-fb="' + a.id + '"]');
       if (l) { montar(l, a); lugares.push(l); }
     });
+    // O tamanho da nota nunca muda o lugar dos botões: o lugar é escolhido com a
+    // caixa de uma linha, e só depois ela cresce até onde houver espaço.
     var arrumar = function () {
       var z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      var caixas = lugares.map(function (l) { return l.querySelector('textarea'); });
       lugares.forEach(function (l) { l.classList.remove('ao-lado'); });
-      var largura = document.documentElement.clientWidth;
-      if (!lugares.length || largura - lugares[0].getBoundingClientRect().right < 290 * z) return;
-      lugares.forEach(function (l) { l.classList.add('ao-lado'); });
-      lugares.forEach(function (l, i) {
-        var fim = lugares[i + 1] ? lugares[i + 1].getBoundingClientRect().top - 36 * z : Infinity;
-        if (l.firstChild.getBoundingClientRect().bottom + 12 > fim) l.classList.remove('ao-lado');
-      });
+      caixas.forEach(function (t) { t.limite = 0; });
+      var margem = lugares.length ? (document.documentElement.clientWidth - lugares[0].getBoundingClientRect().right) / z : 0;
+      lugares.forEach(function (l) { l.style.setProperty('--fb-largura', Math.min(400, margem - 50) + 'px'); });
+      if (margem >= 290) {
+        caixas.forEach(function (t) { t.style.height = 'auto'; });
+        lugares.forEach(function (l) { l.classList.add('ao-lado'); });
+        lugares.forEach(function (l, i) {
+          var fim = lugares[i + 1] ? lugares[i + 1].getBoundingClientRect().top - 36 * z : Infinity;
+          var sobra = fim - l.firstChild.getBoundingClientRect().bottom - 12;
+          if (sobra < 0) { l.classList.remove('ao-lado'); return; }
+          // Guarda o lugar da linha "Salvo", que aparece embaixo da caixa.
+          if (l.querySelector('.fb-estado').textContent === '') sobra -= 32 * z;
+          caixas[i].limite = Math.min(LIMITE, caixas[i].offsetHeight + Math.max(0, sobra / z));
+        });
+      }
+      caixas.forEach(crescer);
     };
     arrumar();
     var t2; var depois = function () { clearTimeout(t2); t2 = setTimeout(arrumar, 150); };
     window.addEventListener('resize', depois); window.addEventListener('load', depois);
+    document.addEventListener('toggle', depois, true); // abrir ou fechar as fontes muda o espaço
     lugares.forEach(function (l) { l.addEventListener('focusout', depois); });
   }
   agendar(0);

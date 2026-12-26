@@ -3,7 +3,7 @@
 .fb{font:500 17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);text-align:left}
 .fb-slot>.fb{background:var(--box);border-radius:12px;padding:14px}
 .fb-slot.ao-lado{height:0;margin:0}
-.fb-slot.ao-lado>.fb{position:absolute;top:-34px;left:calc(100% + 28px);width:240px}
+.fb-slot.ao-lado>.fb{position:absolute;top:-34px;left:calc(100% + 28px);width:var(--fb-largura,240px)}
 .fb-notas,.fb-sinais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
 .fb svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .fb button{font:inherit;min-height:50px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);cursor:pointer}
