@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programação — Sunday 27 December 2026</title>
+<style>
+  header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  header { padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid currentColor; }
+  h1 { line-height: 1.2; margin: 0 0 4px; }
+  .tag { font-style: italic; margin: 0; }
+  h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .9em; margin: 38px 0 10px; }
+  h3 { line-height: 1.3; margin: 0 0 6px; }
+  article { margin: 0 0 28px; }
+  .meta { font-size: .85em; opacity: .75; margin: 0 0 8px; }
+  .label { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-right: 4px; }
+  .pull { font-style: italic; border-left: 3px solid currentColor; padding-left: 10px; margin: 12px 0; }
+  table.split { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .9em; }
+  table.split th, table.split td { border: 1px solid currentColor; padding: 4px 7px; text-align: left; vertical-align: top; }
+  details { margin: 6px 0; font-size: .9em; }
+  summary { cursor: pointer; font-weight: 600; }
+  details li { margin-bottom: 6px; }
+  pre { overflow-x: auto; font-size: .85em; padding: 10px; border: 1px solid currentColor; border-radius: 6px; }
+  .note { font-size: .85em; opacity: .8; }
+  footer { margin-top: 36px; font-size: .8em; opacity: .75; }
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"><link rel="stylesheet" href="../feedback.css?v=e4b0584c"><meta name="robots" content="noindex"></head>
+<body data-newsletter="programacao"><nav class="site-home"><a href="../index.html">← All magazines</a></nav>
+<header>
+  <h1>Programação — Sunday 27 December 2026</h1>
+  <p class="tag">Ideas in code, with scripts that have been run.</p>
+  <p class="meta">Edition #2 · about a 6-minute read. Today: one map for a thousand walkers, numbers too big for the computer, and a save file that can’t bite. Everything here ran in Godot 4.8.</p>
+</header>
+
+<main>
+
+<h2>Finding the way</h2>
+
+<article>
+  <a id="a1"></a><h3 data-summary="Flow fields: search once from the goal, and every walker on the map knows its next step. Measured against Godot’s built-in A*.">A thousand walkers, one search</h3><div class="fb-slot" data-fb="programacao/2026-12-27#1"></div>
+  <p class="meta"><span class="label">Pathfinding</span><span class="label">Tested in Godot 4.8</span></p>
+  <p>Picture a crowd of enemies that all want to reach the same door. The usual way is to compute a path for each of them, from where it stands to the door. With a hundred enemies you ask a hundred questions, and the answers overlap almost entirely, since they all end in the same corridor.</p>
+  <p>Turn the question around. Start at the <strong>door</strong> and spread outwards like water, writing on each cell how many steps away it is. When the water has reached everywhere, you’re finished with searching. A walker anywhere on the map looks at its four neighbours and moves to the one with the smallest number.</p>
+<pre><code>class_name FlowField
+extends RefCounted
+
+const SIDES: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]
+
+var steps := {}   # Vector2i -&gt; how many steps to the goal
+
+func build(goal: Vector2i, size: Vector2i, walls: Dictionary) -&gt; void:
+    var area := Rect2i(Vector2i.ZERO, size)
+    var queue: Array[Vector2i] = [goal]
+    var head := 0
+    steps = {goal: 0}
+    while head &lt; queue.size():
+        var here := queue[head]
+        head += 1
+        for side in SIDES:
+            var there := here + side
+            if area.has_point(there) and not walls.has(there) and not steps.has(there):
+                steps[there] = steps[here] + 1
+                queue.append(there)
+
+func next(from: Vector2i) -&gt; Vector2i:
+    var best := from
+    for side in SIDES:
+        var there := from + side
+        if steps.get(there, INF) &lt; steps.get(best, INF):
+            best = there
+    return best</code></pre>
+  <p>The line that does the work is <code>not steps.has(there)</code>. The search spreads evenly, so the first time it touches a cell it has come by a shortest way, and there’s never a reason to come back.</p>
+  <p>I compared it with <code>AStarGrid2D</code>, the pathfinder that is built into Godot, on a map of 80 by 45 cells with about 800 walls. The number of steps agreed from every one of the 2,781 cells that could reach the goal. The times are more interesting, because the simple idea <strong>loses</strong> at first:</p>
+  <table class="split">
+    <tr><th>Walkers</th><th>One A* path each</th><th>One flow field for all</th></tr>
+    <tr><td>10</td><td>0.11 ms</td><td>2.40 ms</td></tr>
+    <tr><td>100</td><td>1.22 ms</td><td>2.46 ms</td></tr>
+    <tr><td>500</td><td>6.28 ms</td><td>2.79 ms</td></tr>
+    <tr><td>1,000</td><td>13.47 ms</td><td>3.10 ms</td></tr>
+  </table>
+  <p>Godot’s version is compiled code, and mine is a script, so it starts far behind and only wins from about two hundred walkers. But its cost hardly moves as the crowd grows. And as long as the door and the walls stay where they are, you don’t have to build it again: a thousand walkers asking for their next step took 0.66 ms.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://redblobgames.com/pathfinding/tower-defense">Flow Field Pathfinding for Tower Defense</a> · Amit Patel · Red Blob Games · Feb 2014, updated 2020 · interactive tutorial · the idea of searching from the goal</li>
+  </ul>
+  <p class="note">My script and my measurements: median of seven runs, Godot 4.8 without a window, on a Linux server with four cores. “About two hundred” is my estimate from the table. Another map will give other times. Walkers move in four directions only.</p></details>
+</article>
+
+<h2>Counting</h2>
+
+<article>
+  <a id="a2"></a><h3 data-summary="Past 1.8e308 a float becomes infinity. Forty lines that keep a number and its power of ten apart, with what that costs in speed.">What comes after infinity</h3><div class="fb-slot" data-fb="programacao/2026-12-27#2"></div>
+  <p class="meta"><span class="label">Big numbers</span><span class="label">Tested in Godot 4.8</span></p>
+  <p>An incremental game with prices that grow by 15 per cent runs along happily until, one day, the player’s gold is <code>inf</code>. For a price that starts at 10, it happens at purchase number 5,063. A float can’t hold anything longer than 309 digits, and after that the arithmetic turns strange: infinity minus infinity is <code>nan</code>, which isn’t even equal to itself.</p>
+  <p>The remedy is the notation that you learned at school. After ten thousand purchases that price is 9.51 × 10<sup>607</sup>. Store the two parts <strong>separately</strong>: 9.51 in a float, 607 in an integer. To multiply, you multiply the first parts and add the second ones. All that’s left is to tidy up, so that the first part stays between 1 and 10.</p>
+<pre><code>class_name Big
+extends RefCounted
+
+var m := 0.0      # between 1 and 10, or 0
+var e := 0        # power of ten
+
+static func of(mantissa: float, exponent := 0) -&gt; Big:
+    var b := Big.new()
+    if mantissa != 0.0:
+        var shift := floori(log(absf(mantissa)) / log(10.0))
+        b.m = mantissa / pow(10.0, shift)
+        b.e = exponent + shift
+        if absf(b.m) &gt;= 10.0:       # rounding can land just outside
+            b.m /= 10.0
+            b.e += 1
+        elif absf(b.m) &lt; 1.0:
+            b.m *= 10.0
+            b.e -= 1
+    return b
+
+func times(o: Big) -&gt; Big:
+    return Big.of(m * o.m, e + o.e)
+
+func plus(o: Big) -&gt; Big:
+    if m == 0.0: return o
+    if o.m == 0.0: return self
+    if e &lt; o.e: return o.plus(self)
+    if e - o.e &gt; 16: return self    # too small to be noticed
+    return Big.of(m + o.m * pow(10.0, o.e - e), e)
+
+func at_least(o: Big) -&gt; bool:
+    return plus(Big.of(-o.m, o.e)).m &gt;= 0.0
+
+func _to_string() -&gt; String:
+    return "%.2fe%d" % [m, e]</code></pre>
+  <p>Adding is where you have to think. Before two numbers can be added they need the same power of ten, and if one is more than sixteen powers smaller, a float has no digits left in which to notice it. So <code>plus</code> gives up and returns the larger one. It looks like a shortcut, but it’s the truth: next to 10<sup>40</sup>, a million gold is nothing.</p>
+<pre><code>print(Big.of(5, 400).times(Big.of(4, 600)))   # 2.00e1001</code></pre>
+  <p>The price is speed. A hundred thousand multiplications took 192 ms, against 1.2 ms with plain floats, because each result is a new object. That is about two millionths of a second apiece: invisible for a shop with forty buttons, and a bad idea for ten thousand bullets. The well-known JavaScript library <strong>break_infinity.js</strong>, written for incremental games, uses the same split and makes the same bargain, giving up some accuracy to be quick.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://npmjs.com/package/break_infinity.js">break_infinity.js</a> · Patashu · npm · date not shown · library page · number and exponent kept apart, speed preferred to accuracy</li>
+  </ul>
+  <p class="note">My script. I checked 100,000 random multiplications, additions and comparisons, and found no wrong result. The purchase number comes from 10 × 1.15ⁿ, run until it overflowed. The random tests used positive amounts only.</p></details>
+</article>
+
+<h2>Trusting nobody</h2>
+
+<article>
+  <a id="a3"></a><h3 data-summary="Godot’s resource files can carry a script that runs when loaded. A JSON save that checks every value, and what still goes wrong.">The save file that says hello</h3><div class="fb-slot" data-fb="programacao/2026-12-27#3"></div>
+  <p class="meta"><span class="label">Saving</span><span class="label">Security</span><span class="label">Tested in Godot 4.8</span></p>
+  <p>The most comfortable way to save a game in Godot is to put everything in a <code>Resource</code> and write it to disk as a <code>.tres</code> file. Loading it takes one line. I wrote such a file by hand, with 50 gold in it and a small script that nobody would expect in a save. Then I loaded it, and Godot printed:</p>
+<pre><code>I ran, and nobody asked me to</code></pre>
+  <p>A resource is allowed to contain code, and loading it is enough to run it. That doesn’t matter while the only saves are your own. It matters on the day when a player downloads somebody else’s “100% complete” file.</p>
+  <p>JSON can’t do that, because it has no way to say “run this”. It has a duller fault: it’ll hand you <em>anything</em>. The level may be 400, or a word, or missing. So the reader below never takes a value directly. It asks for a number, gets a default if there isn’t one, and keeps it inside sensible limits.</p>
+<pre><code>class_name SaveFile
+extends RefCounted
+
+static func write(path: String, data: Dictionary) -&gt; Error:
+    var file := FileAccess.open(path + ".new", FileAccess.WRITE)
+    if file == null:
+        return FileAccess.get_open_error()
+    file.store_string(JSON.stringify(data))
+    file.close()
+    return DirAccess.rename_absolute(path + ".new", path)
+
+static func read(path: String) -&gt; Dictionary:
+    var saved = JSON.parse_string(FileAccess.get_file_as_string(path))
+    var raw: Dictionary = saved if saved is Dictionary else {}
+    return {
+        "level": clampi(int(_number(raw, "level", 1)), 1, 99),
+        "gold": maxi(int(_number(raw, "gold", 0)), 0),
+        "at": Vector2i(int(_number(raw, "x", 0)), int(_number(raw, "y", 0))),
+    }
+
+static func _number(raw: Dictionary, key: String, fallback: float) -&gt; float:
+    var value = raw.get(key, fallback)
+    return value if value is float else fallback</code></pre>
+<pre><code>SaveFile.write("user://save.json", {"level": 4, "gold": 120, "x": 3, "y": -7})
+var game := SaveFile.read("user://save.json")   # game.at is Vector2i(3, -7)</code></pre>
+  <p>I fed it an empty file, half a file, a list, words where numbers should be, and no file at all. Each time it came back with a playable level 1. (Godot also prints a parsing error, which is what you want.) The writing half has a precaution of its own: it writes to a second file and then renames it, so a crash in the middle spoils the copy and not the save.</p>
+  <p>Two surprises are left. JSON turns every number into a float, so the integer 9007199254740993 comes back as …992. And a <code>Vector2i</code> is silently saved as the text “(1, 2)”, which is why the position travels as a separate <code>x</code> and <code>y</code>.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://github.com/derkork/godot-safe-resource-loader">Godot Safe Resource Loader</a> · derkork · GitHub · date not shown · add-on and explanation · code hidden in resource files, a filter for those who want to keep them</li>
+    <li><a href="https://openwall.com/lists/oss-security/2026/10/14/8">Report on binary resource files</a> (link text mine) · Tomasz Kaye · oss-security · 14 Oct 2026 · security report · a damaged .res file can write outside its memory, checked in 4.7; says that the project doesn’t treat this as a security issue</li>
+    <li><a href="https://www.openwall.com/lists/oss-security/2026/10/26/19">Report on translation files</a> (link text mine) · Tomasz Kaye · oss-security · 26 Oct 2026 · security report · a .po file can run code in 4.1.0 to 4.7.2, so players’ translations deserve the same care</li>
+  </ul>
+  <p class="note">My scripts, run on Linux; I haven’t tried the renaming on Windows. I didn’t check whether the two October reports still apply to 4.8. This protects the player from the file. It doesn’t stop a player from giving themselves 99 levels.</p></details>
+</article>
+
+</main>
+
+<footer>
+  <p>Programação · Edition #2 · Researched and written by Claude on 27 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. My own calculations and interpretations are labelled as such. All scripts were run in Godot 4.8.</p>
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All magazines</a></nav><script type="application/json" id="nl-artigos">[{"id": "programacao/2026-12-27#1", "titulo": "A thousand walkers, one search", "newsletter": "Programação", "data": "2026-12-27", "link": "programacao/2026-12-27.html#a1"}, {"id": "programacao/2026-12-27#2", "titulo": "What comes after infinity", "newsletter": "Programação", "data": "2026-12-27", "link": "programacao/2026-12-27.html#a2"}, {"id": "programacao/2026-12-27#3", "titulo": "The save file that says hello", "newsletter": "Programação", "data": "2026-12-27", "link": "programacao/2026-12-27.html#a3"}]</script><script src="../feedback.js?v=e4b0584c"></script></body>
+</html>
