@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programação — Tuesday 29 December 2026</title>
+<style>
+  header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  header { padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid currentColor; }
+  h1 { line-height: 1.2; margin: 0 0 4px; }
+  .tag { font-style: italic; margin: 0; }
+  h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .9em; margin: 38px 0 10px; }
+  h3 { line-height: 1.3; margin: 0 0 6px; }
+  article { margin: 0 0 28px; }
+  .meta { font-size: .85em; opacity: .75; margin: 0 0 8px; }
+  .label { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-right: 4px; }
+  .pull { font-style: italic; border-left: 3px solid currentColor; padding-left: 10px; margin: 12px 0; }
+  table.split { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .9em; }
+  table.split th, table.split td { border: 1px solid currentColor; padding: 4px 7px; text-align: left; vertical-align: top; }
+  details { margin: 6px 0; font-size: .9em; }
+  summary { cursor: pointer; font-weight: 600; }
+  details li { margin-bottom: 6px; }
+  pre { overflow-x: auto; font-size: .85em; padding: 10px; border: 1px solid currentColor; border-radius: 6px; }
+  .note { font-size: .85em; opacity: .8; }
+  footer { margin-top: 36px; font-size: .8em; opacity: .75; }
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"><link rel="stylesheet" href="../feedback.css?v=e4b0584c"><meta name="robots" content="noindex"></head>
+<body data-newsletter="programacao"><nav class="site-home"><a href="../index.html">← All magazines</a></nav>
+<header>
+  <h1>Programação — Tuesday 29 December 2026</h1>
+  <p class="tag">Ideas in code, with scripts that have been run.</p>
+  <p class="meta">Edition #3 · about a 7-minute read. Everything here ran in Godot 4.8.</p>
+</header>
+
+<main>
+
+<h2>Making a lot out of a little</h2>
+
+<article>
+  <a id="a1"></a><h3 data-summary="Elite (1984) kept its planets in six bytes and made up the rest by adding. Its galaxy again in 26 lines, with every name checked.">A galaxy in six bytes, and a planet that isn’t in it</h3><div class="fb-slot" data-fb="programacao/2026-12-29#1"></div>
+  <p class="meta"><span class="label">Procedural generation</span><span class="label">Elite, 1984</span><span class="label">Tested in Godot 4.8</span></p>
+<p>Ian Bell and David Braben were students at Cambridge, and the computer that they were writing <strong><em>Elite</em></strong> for had 32 kilobytes in which to put a spaceship, a stock exchange and a universe. A list of planets was out of the question. So they didn’t store the planets. They stored three numbers, <strong>six bytes</strong> in all, and a rule for getting from one planet to the next.</p>
+  <p>The rule is an old acquaintance in slight disguise. In the Fibonacci sequence each number is the sum of the two before it. Here it’s the sum of the three before it, and whatever doesn’t fit in sixteen bits falls off the end. After a few steps the numbers look thoroughly shuffled, but they’re the same every time, on every machine. Some of the bits are then read as a position and some as syllables, from a string of letters taken two by two.</p>
+<pre><code>class_name Galaxy
+extends RefCounted
+
+const PAIRS := "..LEXEGEZACEBISOUSESARMAINDIREA.ERATENBERALAVETIEDORQUANTEISRION"
+
+static func twist(s: Array[int]) -&gt; Array[int]:
+    return [s[1], s[2], (s[0] + s[1] + s[2]) &amp; 0xFFFF]
+
+static func planet(s: Array[int]) -&gt; Dictionary:
+    var x := s[1] &gt;&gt; 8
+    var y := s[0] &gt;&gt; 8
+    var syllables := 4 if s[0] &amp; 64 else 3
+    var word := ""
+    for i in syllables:
+        word += PAIRS.substr(((s[2] &gt;&gt; 8) &amp; 31) * 2, 2)
+        s = twist(s)
+    return {"name": word.replace(".", "").capitalize(), "at": Vector2i(x, y)}
+
+static func all(s: Array[int]) -&gt; Array[Dictionary]:
+    var planets: Array[Dictionary] = []
+    for i in 256:
+        planets.append(planet(s))
+        for turn in 4:
+            s = twist(s)
+    return planets</code></pre><pre><code>var seeds: Array[int] = [0x5A4A, 0x0248, 0xB753]
+print(Galaxy.all(seeds)[7])   # { "name": "Lave", "at": (20, 173) }</code></pre>
+  <p>That is Lave, where every game of <em>Elite</em> begins, exactly where it was in 1984. Tibedied, Diso, Leesti and Zaonce are in there too. The 256 planets of the first galaxy take my script 1.3 milliseconds.</p>
+  <p>Six bytes allow 281,474,976,710,656 different starting points, and at first the two of them wanted to let the player travel to every one of those galaxies. Their publisher, <strong>David Johnson-Davies</strong> of Acornsoft, talked them out of it. If there are 282 trillion galaxies, he argued, the player will see that it’s only arithmetic. They kept eight. The other seven come from the first by a trick that costs almost nothing: move the bits of each byte one place to the left, and after eight times you’re home again.</p>
+  <p>They chose their seeds by looking at what came out, and one had to be thrown away because it contained a planet called <strong>Arse</strong>. The story goes on that another Arse slipped into the finished game. Since I had all eight galaxies in front of me, I looked. There are 2,048 planets, some of them with the same name, and not one is called Arse. With this set of syllables none could be, because no pair of letters begins with “se” or “rs”. Perhaps the syllables were changed at some point as well, or perhaps people simply wanted it to be there.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html">How the system seeds are twisted</a> (title shortened) · Mark Moxon’s annotated source code · bbcelite.com · date not shown · technical explanation · the rule, the first seeds, the rotation</li>
+    <li><a href="https://elite.bbcelite.com/disc/docked/subroutine/cpl.html">cpl: print the selected system name</a> (link text mine) · bbcelite.com · date not shown · annotated source code · how names are built</li>
+    <li><a href="https://www.filfre.net/2013/12/elite/">Elite</a> · Jimmy Maher · The Digital Antiquarian · 26 Dec 2013, updated 2014 · history · 282 trillion galaxies, Johnson-Davies, the planet Arse</li>
+    <li><a href="https://heise.de/-9951457">Universe in 2048 planetary systems: The space game Elite</a> · signed “mawi” · heise online · date not shown · article · Cambridge, 32 kilobytes</li>
+  </ul>
+  <p class="note">My script, a reconstruction of the names and positions only; government, wealth and the rest use other bits. The string of syllables is from memory: it gives the known names in their known places. My count of the names covers the eight galaxies of the original BBC Micro rule, and says nothing about other versions. The name of the site’s author is from memory.</p></details>
+</article>
+
+<h2>Chance, on a leash</h2>
+
+<article>
+  <a id="a2"></a><h3 data-summary="Real chance can keep a piece away for 89 turns. How Tetris put its pieces in a bag, in ten lines, with what each method costs.">The piece that wouldn’t come</h3><div class="fb-slot" data-fb="programacao/2026-12-29#2"></div>
+  <p class="meta"><span class="label">Randomness</span><span class="label">Tetris</span><span class="label">Tested in Godot 4.8</span></p>
+<p>Anyone who has played an early <em>Tetris</em> knows the feeling. You’ve left a well four rows deep down one side, everything is ready, and the long piece doesn’t come. It feels like malice. It’s what fair dice do.</p>
+  <p>The first <em>Tetris</em>, in 1985, picked each piece at random and remembered nothing. The Nintendo version of 1989 added a small courtesy: if the new piece was the same as the last one, it rolled again, once. That got rid of most of the twins and did nothing for the missing piece. The arcade game <em>The Grand Master</em> looked back over four pieces. Then in 2001 came an idea from another world altogether, that of children drawing names from a hat. Put all seven pieces in <strong>a bag</strong>, take them out one by one, and fill it up again only when it’s empty.</p>
+<pre><code>class_name Bag
+extends RefCounted
+
+var full: Array
+var left: Array = []
+
+func _init(things: Array) -&gt; void:
+    full = things
+
+func draw() -&gt; Variant:
+    if left.is_empty():
+        left = full.duplicate()
+        left.shuffle()
+    return left.pop_back()</code></pre>
+  <p>I played twenty thousand games of 200 pieces with each method, and counted how long the player had to go without one particular piece.</p>
+  <table class="split">
+    <tr><th>Method</th><th>Longest wait in a game, on average</th><th>Longest wait in all games</th><th>Same piece twice running</th></tr>
+    <tr><td>Fair dice</td><td>25 pieces</td><td>89</td><td>14.2%</td></tr>
+    <tr><td>Roll again once</td><td>22 pieces</td><td>71</td><td>2.0%</td></tr>
+    <tr><td>Bag of seven</td><td>11 pieces</td><td><strong>12</strong></td><td>2.0%</td></tr>
+  </table>
+  <p>Twelve is a limit and not just a record. The worst that can happen is that the piece comes first out of one bag and last out of the next, with six and six in between.</p>
+  <p>What you give up is surprise. Somebody who counts always knows what is still in the bag, and good players do count. You can choose how much of that you want. <code>Bag.new([…])</code> takes any list, so if you put in every piece twice, the wait can grow to 24, and counting gets harder. <em>The Grand Master 3</em> went that way, with a pool of thirty-five. And a bag with nineteen blanks and one treasure in it makes a one-in-twenty drop that <strong>can’t fail for more than 38 turns</strong>, which is a promise that a real one-in-twenty chance never makes.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.gigazine.net/gsc_news/en/20191116-tetris-algorithm">Learn about the history of Tetris from the evolution of the rule that blocks fall</a> · signed darkhorse_log · Gigazine · 16 Nov 2019 · summary of an article by Simon Laroche · the methods and their years</li>
+  </ul>
+  <p class="note">My script and my simulation. The game of 1989 is reduced here to the rule described in the source; the real one has quirks that I left out. The limits for other bags are my own reasoning: a piece that comes first in one bag and last in the next. Laroche’s original article didn’t load.</p></details>
+</article>
+
+<h2>Drawing the edge</h2>
+
+<article>
+  <a id="a3"></a><h3 data-summary="A tile has eight neighbours, so 256 situations. One rule about corners leaves 47 drawings. A script that picks the right one.">Two hundred and fifty-six situations, forty-seven drawings</h3><div class="fb-slot" data-fb="programacao/2026-12-29#3"></div>
+  <p class="meta"><span class="label">Autotiling</span><span class="label">Bits</span><span class="label">Tested in Godot 4.8</span></p>
+<p>You paint a patch of grass on a map, and at its edge you want a border, with rounded corners outside and little notched ones inside. Nobody wants to choose those tiles by hand. The tile can work it out by itself, if it looks round and asks one question of each of its eight neighbours: are you grass too?</p>
+  <p>Eight answers of yes or no make a number between 0 and 255. Give each neighbour its own bit, add them up, and the number <em>is</em> the situation. The trouble is only that somebody would have to draw 256 tiles.</p>
+  <p>But look at the corner. Suppose that there’s grass diagonally above you to the right, and none straight above. Then you need a border along your top edge anyway, and it runs right through to the corner. The diagonal neighbour makes no difference to your drawing. <strong>A corner counts only if both sides next to it are grass.</strong> Wipe out the ones that don’t count, and many situations turn out to be the same.</p>
+<pre><code>class_name Edges
+extends RefCounted
+
+# clockwise from the top: N, NE, E, SE, S, SW, W, NW
+const AROUND: Array[Vector2i] = [
+    Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
+    Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
+
+static func look(cell: Vector2i, land: Dictionary) -&gt; int:
+    var seen := 0
+    for i in 8:
+        if land.has(cell + AROUND[i]):
+            seen |= 1 &lt;&lt; i
+    return tidy(seen)
+
+static func tidy(seen: int) -&gt; int:
+    for corner in [1, 3, 5, 7]:
+        var before: int = 1 &lt;&lt; (corner - 1)
+        var after: int = 1 &lt;&lt; ((corner + 1) % 8)
+        if not (seen &amp; before and seen &amp; after):
+            seen &amp;= ~(1 &lt;&lt; corner)
+    return seen
+
+static func shapes() -&gt; Dictionary:
+    var number := {}
+    for seen in 256:
+        var shape := tidy(seen)
+        if not number.has(shape):
+            number[shape] = number.size()
+    return number</code></pre>
+  <p>I let it go through all 256, and there were <strong>47</strong> left. That number turns up in tile sets everywhere, usually without an explanation, and here is where it comes from.</p>
+<pre><code>var land := {Vector2i(0, 0): true, Vector2i(1, 0): true, Vector2i(0, 1): true}
+var number := Edges.shapes()                      # shape -&gt; 0 to 46
+print(number[Edges.look(Vector2i.ZERO, land)])    # 7
+land[Vector2i(1, 1)] = true                       # the corner is filled in
+print(number[Edges.look(Vector2i.ZERO, land)])    # 10</code></pre>
+  <p>Numbering the bits clockwise is what keeps it short. Sides are even, corners are odd, and the two sides that belong to a corner are the bit before it and the bit after it, with <code>% 8</code> to close the circle.</p>
+  <p>And when a player digs up a square, the map doesn’t have to be looked at again. I changed two thousand squares at random, and the change never reached beyond the square itself and the eight around it. All 24,137 grass tiles of a map of 200 by 200 took 42 milliseconds, so nine of them are nothing.</p>
+  <p>Godot’s tile editor can do this for you, under the name of <em>terrains</em>. The thirty lines are for the day when the map is made while the game is running, or when you want to know what the editor is doing.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://code.tutsplus.com/how-to-use-tile-bitmasking-to-auto-tile-your-level-layouts--cms-25673t">How to Use Tile Bitmasking to Auto-Tile Your Level Layouts</a> · Sonny Bone · Envato Tuts+ · 3 Feb 2016 · tutorial · eight neighbours, the rule about corners</li>
+    <li><a href="https://www.boristhebrave.com/2013/07/14/tileset-roundup">Tileset Roundup</a> · Boris · BorisTheBrave.com · 14 Jul 2013 · article · the 47 shapes, and sets that need fewer drawings</li>
+  </ul>
+  <p class="note">My script and my measurements (median of eleven runs, Godot 4.8 without a window, on a Linux server). The numbers 0 to 46 follow the order in which my script meets the shapes, and won’t match the order of a tile set that you download: you need a small table between the two. The remark on terrains is from memory.</p></details>
+</article>
+
+</main>
+
+<footer>
+  <p>Programação · Edition #3 · Researched and written by Claude on 29 December 2026, on request. Sources are listed as title · author · outlet · date · type · what they back up. My own calculations and interpretations are labelled as such. All scripts were run in Godot 4.8.</p>
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All magazines</a></nav><script type="application/json" id="nl-artigos">[{"id": "programacao/2026-12-29#1", "titulo": "A galaxy in six bytes, and a planet that isn’t in it", "newsletter": "Programação", "data": "2026-12-29", "link": "programacao/2026-12-29.html#a1"}, {"id": "programacao/2026-12-29#2", "titulo": "The piece that wouldn’t come", "newsletter": "Programação", "data": "2026-12-29", "link": "programacao/2026-12-29.html#a2"}, {"id": "programacao/2026-12-29#3", "titulo": "Two hundred and fifty-six situations, forty-seven drawings", "newsletter": "Programação", "data": "2026-12-29", "link": "programacao/2026-12-29.html#a3"}]</script><script src="../feedback.js?v=e4b0584c"></script></body>
+</html>
