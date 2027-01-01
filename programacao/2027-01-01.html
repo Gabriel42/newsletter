@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programação — Friday 1 January 2027</title>
+<style>
+  header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  header { padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid currentColor; }
+  h1 { line-height: 1.2; margin: 0 0 4px; }
+  .tag { font-style: italic; margin: 0; }
+  h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .9em; margin: 38px 0 10px; }
+  h3 { line-height: 1.3; margin: 0 0 6px; }
+  article { margin: 0 0 28px; }
+  .meta { font-size: .85em; opacity: .75; margin: 0 0 8px; }
+  .label { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-right: 4px; }
+  .pull { font-style: italic; border-left: 3px solid currentColor; padding-left: 10px; margin: 12px 0; }
+  table.split { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .9em; }
+  table.split th, table.split td { border: 1px solid currentColor; padding: 4px 7px; text-align: left; vertical-align: top; }
+  details { margin: 6px 0; font-size: .9em; }
+  summary { cursor: pointer; font-weight: 600; }
+  details li { margin-bottom: 6px; }
+  pre { overflow-x: auto; font-size: .85em; padding: 10px; border: 1px solid currentColor; border-radius: 6px; }
+  .note { font-size: .85em; opacity: .8; }
+  footer { margin-top: 36px; font-size: .8em; opacity: .75; }
+</style>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../theme.css?v=e816bc8b"><link rel="stylesheet" href="../feedback.css?v=e4b0584c"><meta name="robots" content="noindex"></head>
+<body data-newsletter="programacao"><nav class="site-home"><a href="../index.html">← All magazines</a></nav>
+<header>
+  <h1>Programação — Friday 1 January 2027</h1>
+  <p class="tag">Ideas in code, with scripts that have been run.</p>
+  <p class="meta">Edition #4 · about an 8-minute read. The scripts ran in Godot 4.8.</p>
+</header>
+
+<main>
+
+<h2>A date</h2>
+
+<article>
+  <a id="a1"></a><h3 data-summary="On 31 December 2008 one model of music player froze everywhere at once. Its clock couldn’t get past day 366. The loop, and a repair.">The day the Zunes stopped</h3><div class="fb-slot" data-fb="programacao/2027-01-01#1"></div>
+  <p class="meta"><span class="label">Dates</span><span class="label">Loops</span><span class="label">Tested in Godot 4.8</span></p>
+  <p>One minute after midnight, as the last day of 2008 began, Microsoft’s music players started to die. Not one here and there: <strong>the whole 30-gigabyte model</strong>, and none of the others. Microsoft looked into it and published what must be one of the calmest pieces of advice ever given to angry customers. Let the battery run down, wait until it’s tomorrow, and switch it on again.</p>
+  <p>It worked. By noon on New Year’s Day, Greenwich time, the players were fine.</p>
+  <p>The code of the clock driver was soon going round, and the fault is small enough to hold in your hand. The device counted the days since 1 January 1980. To find the year, it took away one year after another for as long as there was more than a year left. Here it is, in GDScript:</p>
+<pre><code># the fault: do not run this on day 10593
+while days &gt; 365:
+    if is_leap(year):
+        if days &gt; 366:
+            days -= 366
+            year += 1
+    else:
+        days -= 365
+        year += 1</code></pre>
+  <p>On 31 December 2008 it came down to 2008 with 366 days left. That’s more than 365, so the loop goes round. It’s a leap year, so it asks whether there are <em>more</em> than 366. There aren’t. So nothing is taken away, and the loop goes round, with the same year and the same 366, until the battery is flat.</p>
+  <p>Two places in that code know how long a year is, and on one day they disagree. The repair is to let only one of them know.</p>
+<pre><code>class_name Calendar
+extends RefCounted
+
+static func days_in(year: int) -&gt; int:
+    var leap := year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+    return 366 if leap else 365
+
+# day 1 is 1 January 1980
+static func year_of(day: int) -&gt; int:
+    var year := 1980
+    while day &gt; days_in(year):
+        day -= days_in(year)
+        year += 1
+    return year</code></pre>
+  <p>Either the loop ends or the day gets smaller. There’s no third way through. I ran it on every day from 1980 to the end of 2100, which is 44,195 days, and compared it with Godot’s own <code>Time</code>, and they never differ. Then I ran the faulty loop on the same days, with a counter to get me out. It gets stuck on <strong>30 of them</strong>, and you can guess which. One is 31 December 1980. The very first leap year on the calendar would have shown it.</p>
+  <p>In a game you’d simply ask <code>Time.get_date_dict_from_system()</code>. But a farm with its own seasons, or a planet with a year of 412 days, has a calendar that nobody has tested for you, and the day to try is always the last one.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://learn.microsoft.com/en-us/archive/blogs/mthree/advisory-30gb-zune-issues-noted-today-related-to-time-and-the-leap-year">Advisory: 30GB Zune issues noted today, related to time and the leap year</a> · no author noted · Microsoft Learn, archived blog · 31 Dec 2008 · primary · the hour, the model, the cause, the advice</li>
+    <li><a href="https://blog.citp.princeton.edu/2009/01/12/debugging-zune-blackout/">Debugging the Zune Blackout</a> · Ed Felten · CITP Blog, Princeton University · 12 Jan 2009 · analysis · how the loop gets stuck</li>
+    <li><a href="https://leancrew.com/all-this/2009/01/leap-year-and-the-zune/">Leap year and the Zune</a> · no author noted · And now it’s all this · Jan 2009 · blog · the loop, days counted from 1980, the repair by one function</li>
+  </ul>
+  <p class="note">The faulty loop is my version in GDScript of the one shown by the last source, and the repair follows its idea. The day number, the counts and the comparison are mine. Microsoft gives no number of players; that the whole model froze follows from a fault that depends only on the date.</p></details>
+</article>
+
+<h2>A table</h2>
+
+<article>
+  <a id="a2"></a><h3 data-summary="The mazes of Entombed (1982) came out of a small table that baffled researchers. The table, a script, and how the mystery ended.">Thirty-two answers that nobody could explain</h3><div class="fb-slot" data-fb="programacao/2027-01-01#2"></div>
+  <p class="meta"><span class="label">Mazes</span><span class="label">Entombed, 1982</span><span class="label">Tested in Godot 4.8</span></p>
+  <p>In <strong><em>Entombed</em></strong>, for the Atari 2600, you run down through a maze that scrolls up at you and never ends. The machine had 128 bytes of memory, so the maze can’t be stored anywhere. It’s made up row by row. In 2018 two researchers, <strong>John Aycock</strong> and <strong>Tara Copplestone</strong>, took the game apart to see how.</p>
+  <p>To decide whether a square is wall or path, the program looks at five neighbours that it has already drawn: two to the left and three above. Five squares, each of them wall or path, make thirty-two situations. And for each there was an entry in a table, which said <em>wall</em>, or <em>path</em>, or <em>toss a coin</em>. That was all. Nobody could find the rule behind the thirty-two answers. They asked one of the people who had made the game, and he told them that he’d never understood it either. He’d got it from somebody who had written it in one night, drunk or worse, and couldn’t remember how it worked.</p>
+  <p>It went round the world as a mystery. Here is the whole of it:</p>
+<pre><code>class_name Maze
+extends RefCounted
+
+# one letter for each of the 32 situations: 1 wall, 0 path, ? toss a coin
+const TABLE := "111?00??1111?000111?0000?01??000"
+
+static func next_row(above: Array) -&gt; Array:
+    var row := []
+    var left2 := 1
+    var left := 0
+    for i in 8:
+        var up_left: int = above[i - 1] if i &gt; 0 else randi() % 2
+        var up_right: int = above[i + 1] if i &lt; 7 else randi() % 2
+        var seen := left2 * 16 + left * 8 + up_left * 4 + int(above[i]) * 2 + up_right
+        var rule := TABLE[seen]
+        var cell := randi() % 2 if rule == "?" else int(rule)
+        row.append(cell)
+        left2 = left
+        left = cell
+    return row
+
+static func draw(row: Array) -&gt; String:
+    var half := ""
+    for cell in row:
+        half += "██" if cell else "  "
+    return "██" + half + half.reverse() + "██"</code></pre>
+  <p>Each row is eight squares wide, and the other half is its reflection. Begin with an empty row, give each new row to the next call, and down it comes:</p>
+<pre>██  ██████  ████    ████  ██████  ██
+██  ██        ██    ██        ██  ██
+██  ██  ████  ██    ██  ████  ██  ██
+██  ██    ██  ██    ██  ██    ██  ██
+██████  ████  ██    ██  ████  ██████
+████          ████████          ████
+████  ██████  ██    ██  ██████  ████
+████    ██    ██    ██    ██    ████
+██████  ██  ████    ████  ██  ██████
+██  ██  ██    ████████    ██  ██  ██
+██  ██  ████  ██    ██  ████  ██  ██
+██  ██    ██  ████████  ██    ██  ██</pre>
+  <p>I made two thousand mazes, and looked for a way through without breaking a wall. Over twenty rows there was one in 66% of them. Over fifty, in 17%. Over a hundred, in fewer than 2%. So the table <strong>makes dead ends</strong>, sooner or later, nearly always. Had the drunken genius got it wrong?</p>
+  <p>There was no drunken genius. In 2022 the real author turned up, as a co-author of the next article. <strong>Paul Allen Newell</strong> had worked it out in 1981 with his friend Duncan Muirhead, over a beer, and he’d kept the floppy disks. The rules were written down in plain words in a printout. The table was only a way to squeeze them into thirty-two bytes, and that was why nobody could read them back out of it. The story of the lost night had been told to the next programmer by way of keeping him from asking.</p>
+  <p>And the mazes did have a way through, in the beginning. There was an easy mode, and a hard one. The game went out with only the hard one in it. To get the other back, says the article, you’d have to change <strong>two bytes</strong>.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://arxiv.org/abs/1811.02035v1">Entombed: An archaeological examination of an Atari 2600 game</a> · John Aycock and Tara Copplestone · arXiv · Nov 2018 · academic article · the five neighbours, the table, the first story of its origin</li>
+    <li><a href="https://intarch.ac.uk/journal/issue59/3/full-text.html">Still <em>Entombed</em> After All These Years</a> · Paul Allen Newell, John Aycock and Katie M. Biittner · Internet Archaeology 59 · 8 Jun 2022 · academic article · the real origin, the disks, easy and hard</li>
+    <li><a href="https://ar5iv.labs.arxiv.org/html/2104.09982">Explaining the Entombed Algorithm</a> · Leon Mächler and David Naccache · arXiv · 2021 · academic article · an attempt to derive the table from three rules</li>
+  </ul>
+  <p class="note">My script, from the published table; I checked it against one of those rules (no two-by-two block all wall or all path). The game also corrects the newest row in two rare cases, which I left out, so my percentages aren’t the game’s. “By way of keeping him from asking” is my wording: the authors read the story as a way to protect the value of the algorithm. I didn’t find out which two bytes. The 128 bytes of memory are from memory of my own.</p></details>
+</article>
+
+<h2>A chain</h2>
+
+<article>
+  <a id="a3"></a><h3 data-summary="In a match-three game one swap can set off a chain. A script that plays it through, and what the number of colours does to it.">You touch the board once, and it goes on without you</h3><div class="fb-slot" data-fb="programacao/2027-01-01#3"></div>
+  <p class="meta"><span class="label">Chains</span><span class="label">Grids</span><span class="label">Tested in Godot 4.8</span></p>
+  <p>Three of a colour in a row vanish, what was above them drops, new ones fall in at the top, and by luck another three are now side by side. So it all happens again. You only made the first move. For the rest you’re a spectator, and it’s the best part.</p>
+  <p>It’s awkward to program for just that reason: <strong>the board changes while you’re still dealing with it</strong>. If you wipe out a row as soon as you find it, you miss the column that crossed it. If you wait for each animation before you work out the next step, the rules of the game end up tangled in the tweens. So do it in two rounds. First look at everything, and only then remove anything. And play the whole chain to its end at once, in memory, keeping a note of each step for the screen to act out later.</p>
+<pre><code>class_name Cascade
+extends RefCounted
+
+const SIZE := 8
+var colours := 6
+var board := {}          # Vector2i -&gt; colour
+
+func fill() -&gt; void:
+    for y in SIZE:
+        for x in SIZE:
+            board[Vector2i(x, y)] = randi() % colours
+
+func matches() -&gt; Dictionary:
+    var found := {}
+    for cell: Vector2i in board:
+        for step: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+            var line := [cell, cell + step, cell + step * 2]
+            if line.all(func(c): return board.get(c, -1) == board[cell]):
+                for c in line:
+                    found[c] = true
+    return found
+
+func fall() -&gt; void:
+    for x in SIZE:
+        var column := []
+        for y in range(SIZE - 1, -1, -1):
+            if board.has(Vector2i(x, y)):
+                column.append(board[Vector2i(x, y)])
+        for i in SIZE:
+            var colour: int = column[i] if i &lt; column.size() else randi() % colours
+            board[Vector2i(x, SIZE - 1 - i)] = colour
+
+func run(limit := 1000) -&gt; Array:
+    var steps := []
+    while steps.size() &lt; limit:
+        var gone := matches()
+        if gone.is_empty():
+            break
+        for cell in gone:
+            board.erase(cell)
+        fall()
+        steps.append({"gone": gone.keys(), "board": board.duplicate()})
+    return steps</code></pre>
+  <p>A dictionary does for a set here: a piece that belongs to a row and to a column goes in twice and is there once. And <code>run()</code> gives back a list of steps, each with the pieces that went and the board as it stood after the fall. The screen can take its time over them.</p>
+  <p>Then I got curious about how long it goes on. The board is eight by eight, and the one thing that matters is how many colours there are.</p>
+  <table class="split">
+    <tr><th>Colours</th><th>Steps set off by one good move, on average</th><th>Longest in 1,000 moves</th></tr>
+    <tr><td>7</td><td>1.3</td><td>5</td></tr>
+    <tr><td>6</td><td>1.5</td><td>7</td></tr>
+    <tr><td>5</td><td>1.7</td><td>9</td></tr>
+    <tr><td>4</td><td>2.5</td><td>20</td></tr>
+  </table>
+  <p>It creeps up, and then it runs away from you. With three colours, a board filled at random took ten steps on average to calm down, and once 46. With <strong>two</strong>, eight boards out of ten were still going after a thousand steps, when I stopped them. Nobody was playing any more. It had turned into a very slow fire.</p>
+  <p>That’s what the <code>limit</code> in <code>run()</code> is for. It looks like the kind of line one puts in out of nerves, and it’s the difference between a generous level and a frozen one.</p>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.jesperjuul.net/text/swapadjacent/">Swap Adjacent Gems to Make Sets of Three: A History of Matching Tile Games</a> · Jesper Juul · Artifact 1(4) · 2007 · academic article · background: the family of games, from <em>Chain Shot!</em> and <em>Tetris</em> on</li>
+  </ul>
+  <p class="note">My script and my measurements. A “good move” is a random swap of two neighbours, sideways, that makes at least one match; a player who looks for chains will get longer ones. Three colours: 400 boards. Two colours: ten boards. Looking over the board once took 0.08 milliseconds on a Linux server, so there’s no need to check only the squares that changed.</p></details>
+</article>
+
+</main>
+
+<footer>
+  <p>Programação · Edition #4 · Researched and written by Claude on 1 January 2027, on request. Sources are listed as title · author · outlet · date · type · what they back up. My own calculations and interpretations are labelled as such.</p>
+</footer>
+<nav class="site-home bottom"><a href="../index.html">← All magazines</a></nav><script type="application/json" id="nl-artigos">[{"id": "programacao/2027-01-01#1", "titulo": "The day the Zunes stopped", "newsletter": "Programação", "data": "2027-01-01", "link": "programacao/2027-01-01.html#a1"}, {"id": "programacao/2027-01-01#2", "titulo": "Thirty-two answers that nobody could explain", "newsletter": "Programação", "data": "2027-01-01", "link": "programacao/2027-01-01.html#a2"}, {"id": "programacao/2027-01-01#3", "titulo": "You touch the board once, and it goes on without you", "newsletter": "Programação", "data": "2027-01-01", "link": "programacao/2027-01-01.html#a3"}]</script><script src="../feedback.js?v=e4b0584c"></script></body>
+</html>
